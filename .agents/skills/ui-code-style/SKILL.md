@@ -239,6 +239,9 @@ N 个需要参与样式重算的内联声明，改一个值还要改 N 处代码
 - [ ] 是「一个组件类一份 sheet」——所有实例 adopt 同一份，没有每个实例建 `<style>` 或新建 sheet。
 - [ ] 被 `:hover` / `:focus-visible` / `@media` 覆盖的属性没有写在内联里。
 - [ ] 组件 sheet 的规则作用域限制在该组件（根 class 前缀或专属 class 名），没有裸标签选择器与全局 class。
+- [ ] 确实要选组件库元素时，规则键是常量：`VaadinTagName.card { … }` / `HtmlTagName.div { … }`
+      （`css.dsl` 的 `TagName.invoke`，调用点 import `…css.dsl.invoke`）；没有 `"vaadin-card" { … }`，
+      也没有重新手写一遍 `TagName("vaadin-card")`。
 - [ ] 共享 sheet 里只有真正必须一起变的规则（reset、主题、父容器布局）。
 - [ ] shadow 树里重新声明了 `box-sizing` 与 `:host { display: block }`；组件里没有 `[data-theme]` 选择器。
 - [ ] Kotlin/JS 项目在 js target 上设了 `target = "es2015"`；产物里 `grep 'HTMLElement.call'` 为 0——否则元素

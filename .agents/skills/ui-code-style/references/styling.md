@@ -154,6 +154,9 @@ private val cardBorderHook = CustomPropertyName<Color>("--ktjs-card-border")
 private val shadowHook = CustomPropertyName<BoxShadow>("--ktjs-shadow")
 private val cardClass = ClassName("ktjs-feature-card")   // 选择器也类型化，invoke 负责补点号
 // 一次性用可写 (ClassName("x")) { … }：不加括号会被当成「工厂调用 + 尾随 lambda」
+// 元素选择器同理：VaadinTagName.card / HtmlTagName.div 直接当规则键（css.dsl 的 TagName.invoke，
+// 调用点同样 import …css.dsl.invoke）。不写 "vaadin-card" { … }，也不在业务代码里重写
+// TagName("vaadin-card") —— wrapper 已经导出那个常量，重写等于第二份真身。
 
 private val SHEET: CSSStyleSheet = cssSheet {          // ktjs-dom-kit：emotion + stylis 序列化
     cardClass {
@@ -225,7 +228,9 @@ internal val BROWSER_SHEET: CSSStyleSheet = cssSheet {
 ```
 
 作用域靠「组件专属 class 名 + 根 class 前缀」而不是全局标签选择器：`.browser .cell` 这类规则只会命中
-这个组件，不会误伤别处同名的 `td`。
+这个组件，不会误伤别处同名的 `td`。唯一允许的元素选择器是**组件库自己的元素**（页面给 `vaadin-card`
+定宽这类宿主级约束），而且名字必须来自常量：`VaadinTagName.card { … }` / `HtmlTagName.div { … }`，
+不是 `"vaadin-card" { … }`。自己造 `TagName("vaadin-…")` 视同硬编码字符串。
 
 **惰性创建是 SSR 的要求**：`CSSStyleSheet` 在 Node 里不存在，模块级 `new CSSStyleSheet()` 会让预渲染
 直接崩。上面两种写法都是第一次用到才建（Kotlin/JS 的顶层 `val` 本身也是惰性初始化，但只在浏览器侧
