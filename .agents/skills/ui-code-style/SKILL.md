@@ -214,7 +214,7 @@ N 个需要参与样式重算的内联声明，改一个值还要改 N 处代码
 | --- | --- | --- |
 | 建节点 | `el('img', {class, alt, width})`（按标签收窄的 helper）；需要反复访问的节点存字段 | `TagName<T>.createElement { … }`；自定义元素继承 element adapter 基类 |
 | 静态规则（默认） | 组件目录里的 `.css` + `?inline`，惰性 `new CSSStyleSheet()`，注入该组件的 shadow root | 同文件里的 `cssSheet { … }`（`ktjs-dom-kit`，类型化 + emotion/stylis 序列化）或 `private const val X_CSS`，模块级 `private val X_SHEET`，`attachStyledShadow(RESET, X_SHEET)`；没有 shadow root 时由页面统一 adopt |
-| 动态值（例外） | 只对需要的那一个属性 `node.style.* = …`，或 `setProperty('--x', …)` 交给 sheet 用 | `inlineStyle.apply { width = … }` 只写动态属性；能变成 class 切换的就不要内联 |
+| 动态值（例外） | 只对需要的那一个属性 `node.style.* = …`，或 `setProperty('--x', …)` 交给 sheet 用 | `inlineStyle.apply { width = … }` 只写动态属性；自定义属性一律 `setCustomProperty(name, value)`（名字、值都保持类型）；能变成 class 切换的就不要内联 |
 | 跨组件共享样式 | 共享入口的 sheet（惰性创建，Node 求值时不碰 `CSSStyleSheet`） | 共享常量 sheet，同样交给 `attachStyledShadow` |
 | 生命周期 | `constructor()` 建树 + `attachShadow()` | 构造函数/`init` 建树；**js target 必须 `compilerOptions { target = "es2015" }`**，ES5 下元素不会升级（见 `references/elements.md` 第 4 节） |
 
@@ -232,6 +232,10 @@ N 个需要参与样式重算的内联声明，改一个值还要改 N 处代码
 - [ ] 每个元素的静态样式都在它自己的组件 sheet 里，节点只带语义 class；没有逐节点重复的 `style=`。
 - [ ] 内联只剩运行时才确定的值（通常个位数），没有把整块样式顺手内联进去。
 - [ ] 两态/多态（选中、可用、成功/失败）用 class 切换，不是内联颜色。
+- [ ] 自定义属性只经 `setCustomProperty` / `getCustomProperty`（或 `cssSheet` 里的类型化下标），值保持类型；
+      没有 `inlineStyle[CustomPropertyName] = …`，也没有 `setProperty("--x", "…")`。
+- [ ] 手写的 CSS 变量名只出现在声明它的常量里；`--lumo-*` / `--vaadin-*` 取 wrapper 的 `XxxCustomProperties`，
+      页面主题用 `pageTheme`，不用 `setAttribute("theme", …)`。
 - [ ] 是「一个组件类一份 sheet」——所有实例 adopt 同一份，没有每个实例建 `<style>` 或新建 sheet。
 - [ ] 被 `:hover` / `:focus-visible` / `@media` 覆盖的属性没有写在内联里。
 - [ ] 组件 sheet 的规则作用域限制在该组件（根 class 前缀或专属 class 名），没有裸标签选择器与全局 class。

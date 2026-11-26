@@ -28,12 +28,25 @@ list.style.setProperty('--progress', `${percent}%`);
 `unsafeCast(style)`——同一个 `CSSStyleDeclaration` 对象，只是换成类型化接口看它）：
 
 ```kotlin
-// 只写动态的那一个属性
-progress.inlineStyle.width = percent.pct
+// 自定义属性名只写一次，类型就是它承载的值类型
+private val PROGRESS: CustomPropertyName<Length> = CustomPropertyName("--progress")
 
-// 动态值经自定义属性传进静态规则
-list.inlineStyle.setProperty(CustomPropertyName<Any>("--progress"), percent.pct.toString())
+fun track(bar: HTMLElement, percent: Length) {
+    // 只写动态的那一个属性
+    bar.inlineStyle.width = percent
+    // 动态值经自定义属性传进静态规则：名字和值都保持类型
+    bar.setCustomProperty(PROGRESS, percent)
+}
 ```
+
+**自定义属性只有 `setCustomProperty` / `getCustomProperty` 这一条路**（`ktjs-dom-kit` 的两个外挂方法）。
+`CustomProperties` 的官方签名 `operator fun set(name, value)` 编译成 `style[name] = value`，而
+`CSSStyleDeclaration` 只对它**支持的属性名**做索引访问——`--*` 的写入会落成对象上的一个 expando：
+同一元素的索引读能原样读回，但声明没变、`style` 属性不序列化、样式不生效。这种「写读自洽、样式无效」
+是最难发现的一类失败。`getCustomProperty` 读的是声明（`getPropertyValue`），没有声明时返回 null。
+
+`cssSheet { }` 里没有这个问题：rules 是普通对象，`this[CustomPropertyName<Color>("--glow")] = NamedColor.red`
+就是一个普通 key，会序列化成 `--glow:#F00`，值也照常序列化。
 
 `inlineStyle` 的价值在于**类型**，不在于让静态样式走内联：`Display.flex`、`Padding(...)` 这些取值词汇
 同样用在 `cssSheet { }` 里（见第 2 节），两边共用一套。
@@ -52,6 +65,22 @@ list.inlineStyle.setProperty(CustomPropertyName<Any>("--progress"), percent.pct.
 | 颜色（含主题变量） | `Color("var(--accent, var(--ifm-color-primary))")`、`Color.transparent`、`Color("inherit")` |
 | 简写 | 单值直接赋长度（`padding = 1.5.rem`）；多值用 `Padding(vertical, horizontal)`、`Padding(top, horizontal, bottom)`、`Padding(top, right, bottom, left)`、`Margin(0.px, Auto.auto)`、`Border(1.px, LineStyle.solid, Color.transparent)` |
 | 阴影 / 滤镜 / 变换 | `dropShadow(0.px, 14.px, 28.px, Color(...))`、`translatex(-50.pct)`（`BoxShadow(...)`、`Transition(...)` 有工厂，但带状态时按下面第 3 条留在 CSS 里） |
+
+数值与关键字同理：`number()` / `integer()` / `important()` 都在，只是**挂在实现者上、不在属性接口里**：
+
+```kotlin
+style.flexGrow = number(1.0)        // FlexGrow 是空 sealed，实现者是 NumberType
+style.fontWeight = integer(600)     // FontWeight 走 IntegerType
+style.padding = important(0.px)     // 优先级用 important(value)，不用三参 setProperty
+```
+
+于是「找不到某个取值的构造函数」几乎总是**查法**的问题，按这个顺序走：① IDEA MCP 的
+`ide_type_hierarchy` 看 `web.cssom.<类型>` 的完整实现链（`skills/intellij-mcp-plugins`，`scope` 取
+`project_and_libraries`）；② 实现者常在 `NumberType` / `IntegerType` / `GlobalsType` / `NoneType` /
+`AutoType` 这几个 umbrella 上，单独打开属性接口只是一副空壳；③ 生成目录之外还有一层手写工厂
+（`src/webMain/kotlin/web/cssom/` 的 `important`、`number`、`integer`、`var`、`inset`、`matchMedia`）；
+④ 四步都没有，才 `unsafeCast` 并在注释里写明原因。**不要**因为属性接口里没有就自己再造一层封装：
+`CustomProperties`、`important`、`matchMedia` 这些都是官方已有的。
 
 闭合联合类型里没有工厂的值（例如 `repeat(auto-fit, minmax(min(17rem, 100%), 1fr))`——cssom 的
 `minmax` 两端要求 `GridAutoTracks`，`min()` 不是），用 `unsafeCast("…")` 并**在注释里写明为什么**。
@@ -242,6 +271,17 @@ run.style.backgroundColor = 'var(--accent)';
 
 ## 5. 主题与边界
 
+- 页面级明暗是 `theme` 属性，值只有三种，用类型化的外挂字段写：`document.documentElement.pageTheme = PageTheme.DARK`
+  （`LIGHT` / `DARK` / `SYSTEM`；`SYSTEM` 是 `light-dark`，跟随浏览器）。不要 `setAttribute("theme", "dark")`
+  或 `removeAttribute("theme")`——属性名与 token 都是字符串，拼错就静默失效；也不要只做两态，
+  `light-dark` 是 Lumo 的第三态，少了它，选过「跟随浏览器」的人下次进来会被拉回浅色。
+- 名字能取官方的就不要手写：Lumo 的 `--lumo-*` 取 `LumoCustomProperties`
+  （`io.github.shijianjs.ktjs.vaadin.lumostyles`，与 Lumo 文件一对一），组件的 `--vaadin-*` 取各自包里的
+  `AppLayoutCustomProperties` / `VerticalLayoutCustomProperties` 一类。只有自己引入的 token
+  （`--ktjs-*`、宿主契约 `--ifm-*`）才在本地写 `CustomPropertyName<T>("…")`，并且只写在常量里一次。
+- `--` 之外同理：`web.storage.localStorage`、`web.cssom.matchMedia(MediaQuery(…))` 都有类型化 API，
+  不要用 `js("…")` 兜底；真正写不出来的（CSS 本身没有类型、DOM 没有属性名字典）才用字符串，
+  并在注释里写明为什么。
 - 主题颜色从页面继承进 shadow 树，所以组件里写 `var(--ifm-*)` / `var(--品牌-*)` 就够；
   `[data-theme]` 选择器留在**文档级**，组件里不要写。
 - 需要给下游留覆盖点时，token 写成 `var(--组件-xxx, 回退值)`，覆盖点写在文档里的一处（例如
