@@ -8,7 +8,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.EventLog
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
@@ -59,7 +59,7 @@ internal class EventsPage : DemoPage() {
         val section = SectionBlock.NAME { show() }
         texts.bind(section.heading, { it.tableHeading })
         texts.bind(section.hint, { it.hint })
-        section.body.append(exampleBox(null, host), log.root)
+        section.body.append(ExampleBox.NAME { add(host) }, log.root)
         body.append(section.root)
         log.root.setAttribute("data-log", "")
 
