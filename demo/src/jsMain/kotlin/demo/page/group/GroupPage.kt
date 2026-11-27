@@ -30,7 +30,7 @@ internal class GroupPage : DemoPage() {
     private var table: BaseTable? = null
 
     private val host: HTMLElement = HtmlTagName.div {
-        setAttribute("data-table", "group")
+        dataset["table"] = "group"
         inlineStyle.apply {
             height = 240.px
         }

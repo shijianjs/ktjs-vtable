@@ -38,7 +38,7 @@ internal class EditPage : DemoPage() {
     private var table: BaseTable? = null
 
     private val host: HTMLElement = HtmlTagName.div {
-        setAttribute("data-table", "edit")
+        dataset["table"] = "edit"
         inlineStyle.apply {
             height = 320.px
         }

@@ -41,7 +41,7 @@ internal class PivotPage : DemoPage() {
     private var table: BaseTable? = null
 
     private val host: HTMLElement = HtmlTagName.div {
-        setAttribute("data-table", "pivot")
+        dataset["table"] = "pivot"
         inlineStyle.apply {
             height = 240.px
         }

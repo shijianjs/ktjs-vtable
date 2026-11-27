@@ -42,7 +42,7 @@ internal class EventsPage : DemoPage() {
     private var table: BaseTable? = null
 
     private val host: HTMLElement = HtmlTagName.div {
-        setAttribute("data-table", "events")
+        dataset["table"] = "events"
         inlineStyle.apply {
             height = 240.px
         }
@@ -56,7 +56,7 @@ internal class EventsPage : DemoPage() {
         eventsTexts.bind(section.hint) { textContent = it.hint }
         section.body.append(ExampleBox.NAME { add(host) }, log.root)
         body.append(section.root)
-        log.root.setAttribute("data-log", "")
+        log.root.dataset["log"] = ""
 
         createOnceMounted()
         eventsTexts {

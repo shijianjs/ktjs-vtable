@@ -37,7 +37,7 @@ internal class BasicPage : DemoPage() {
     private var table: BaseTable? = null
 
     private val host: HTMLElement = HtmlTagName.div {
-        setAttribute("data-table", "basic")
+        dataset["table"] = "basic"
         inlineStyle.apply {
             height = 320.px
         }

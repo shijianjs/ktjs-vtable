@@ -43,15 +43,15 @@ internal class ThemePage : DemoPage() {
     private var table: BaseTable? = null
 
     private val host: HTMLElement = HtmlTagName.div {
-        setAttribute("data-table", "theme")
-        setAttribute("data-theme", themeName)
+        dataset["table"] = "theme"
+        dataset["theme"] = themeName
         inlineStyle.apply {
             height = 320.px
         }
     }
 
     private val buttons: List<ButtonElement> = THEMES.map { name ->
-        VaadinTagName.button { setAttribute("data-theme-action", name) }
+        VaadinTagName.button { dataset["themeAction"] = name }
     }
 
     init {
@@ -88,7 +88,7 @@ internal class ThemePage : DemoPage() {
     private fun select(name: String) {
         if (name == themeName) return
         themeName = name
-        host.setAttribute("data-theme", themeName)
+        host.dataset["theme"] = themeName
         table?.release()
         table = null
         host.replaceChildren()
