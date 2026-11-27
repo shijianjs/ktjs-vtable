@@ -12,8 +12,8 @@ import io.github.shijianjs.ktjs.dom.i18n.Lang
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vtable.BaseTable
 import io.github.shijianjs.ktjs.vtable.ITableThemeDefine
 import io.github.shijianjs.ktjs.vtable.ListTable
@@ -51,7 +51,7 @@ internal class ThemePage : DemoPage() {
     }
 
     private val buttons: List<ButtonElement> = THEMES.map { name ->
-        createButton { setAttribute("data-theme-action", name) }
+        VaadinTagName.button { setAttribute("data-theme-action", name) }
     }
 
     init {
