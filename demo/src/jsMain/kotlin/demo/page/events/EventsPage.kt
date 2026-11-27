@@ -2,10 +2,12 @@ package demo.page.events
 
 import demo.page.samples.people
 import demo.page.samples.toRecords
+import demo.dataTableAttr
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.EventLog
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataLogAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.i18n.Lang
@@ -42,7 +44,7 @@ internal class EventsPage : DemoPage() {
     private var table: BaseTable? = null
 
     private val host: HTMLElement = HtmlTagName.div {
-        dataset["table"] = "events"
+        dataTableAttr.value = "events"
         inlineStyle.apply {
             height = 240.px
         }
@@ -56,7 +58,7 @@ internal class EventsPage : DemoPage() {
         eventsTexts.bind(section.hint) { textContent = it.hint }
         section.body.append(ExampleBox.NAME { add(host) }, log.root)
         body.append(section.root)
-        log.root.dataset["log"] = ""
+        log.root.dataLogAttr.value = true
 
         createOnceMounted()
         eventsTexts {

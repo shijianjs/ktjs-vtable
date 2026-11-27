@@ -21,6 +21,7 @@ import web.animations.requestAnimationFrame
 import web.cssom.px
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import demo.dataTableAttr
 
 /**
  * The grouped-header table: two group headers, five score columns below them.
@@ -30,7 +31,7 @@ internal class GroupPage : DemoPage() {
     private var table: BaseTable? = null
 
     private val host: HTMLElement = HtmlTagName.div {
-        dataset["table"] = "group"
+        dataTableAttr.value = "group"
         inlineStyle.apply {
             height = 240.px
         }

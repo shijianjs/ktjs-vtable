@@ -2,6 +2,9 @@ package demo.page.theme
 
 import demo.page.samples.people
 import demo.page.samples.toRecords
+import demo.dataTableAttr
+import demo.dataThemeActionAttr
+import demo.dataThemeAttr
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
@@ -43,15 +46,15 @@ internal class ThemePage : DemoPage() {
     private var table: BaseTable? = null
 
     private val host: HTMLElement = HtmlTagName.div {
-        dataset["table"] = "theme"
-        dataset["theme"] = themeName
+        dataTableAttr.value = "theme"
+        dataThemeAttr.value = themeName
         inlineStyle.apply {
             height = 320.px
         }
     }
 
     private val buttons: List<ButtonElement> = THEMES.map { name ->
-        VaadinTagName.button { dataset["themeAction"] = name }
+        VaadinTagName.button { dataThemeActionAttr.value = name }
     }
 
     init {
@@ -88,7 +91,7 @@ internal class ThemePage : DemoPage() {
     private fun select(name: String) {
         if (name == themeName) return
         themeName = name
-        host.dataset["theme"] = themeName
+        host.dataThemeAttr.value = themeName
         table?.release()
         table = null
         host.replaceChildren()

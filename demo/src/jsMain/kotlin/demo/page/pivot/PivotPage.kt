@@ -20,6 +20,7 @@ import web.animations.requestAnimationFrame
 import web.cssom.px
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import demo.dataTableAttr
 
 /** Upstream pivot options take dimension/indicator objects; only the fields the demo uses are typed. */
 private external interface PivotDimension {
@@ -41,7 +42,7 @@ internal class PivotPage : DemoPage() {
     private var table: BaseTable? = null
 
     private val host: HTMLElement = HtmlTagName.div {
-        dataset["table"] = "pivot"
+        dataTableAttr.value = "pivot"
         inlineStyle.apply {
             height = 240.px
         }

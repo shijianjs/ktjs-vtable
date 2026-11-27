@@ -2,6 +2,7 @@ package demo.page.basic
 
 import demo.page.samples.people
 import demo.page.samples.toRecords
+import demo.dataTableAttr
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -37,7 +38,7 @@ internal class BasicPage : DemoPage() {
     private var table: BaseTable? = null
 
     private val host: HTMLElement = HtmlTagName.div {
-        dataset["table"] = "basic"
+        dataTableAttr.value = "basic"
         inlineStyle.apply {
             height = 320.px
         }
