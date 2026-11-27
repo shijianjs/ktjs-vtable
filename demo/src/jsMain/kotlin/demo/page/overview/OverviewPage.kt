@@ -29,7 +29,7 @@ internal class OverviewPage : DemoPage() {
         overviewTexts.bind(purpose.heading) { textContent = it.purposeHeading }
         // One bound <li> per bullet, so a language switch rewrites each line in place.
         val bullets = HtmlTagName.ul {
-            List(3) { index -> overviewTexts.bind(+HtmlTagName.li()) { it.bullets.getOrNull(index).orEmpty() } }
+            List(3) { index -> overviewTexts.bind(+HtmlTagName.li()) { textContent = it.bullets.getOrNull(index).orEmpty() } }
         }
         purpose.body.append(overviewTexts.bind(HtmlTagName.p()) { textContent = it.body }, bullets)
 
