@@ -64,6 +64,15 @@ flowchart TD
 - **这个函数不带「对象」也能调用，它才属于单例。**
 - **这份状态交给上一级之后，谁负责清理？** 答不上来，说明作用域提错了。
 
+**文件的顶层只放真正全局的声明**。一个只属于自己的东西（某个站点的版本号与 URL、它的菜单、它的两份文案），
+摊在文件最外层就等于占了一个全局名字：`demo` 包里每个名字都得当全局看，读者无从判断哪个是全站共用、
+哪个是某一处私有。收进同名 `object` 即可 —— `SiteMenu.kt` → `object SiteMenu { object Pages { … }; val menu }`，
+`SiteTexts.kt` → `object SiteTexts { val translations }`，调用点变成 `SiteMenu.menu` / `SiteTexts.translations`。
+排查方式：`rg '^(const val|private val|internal val|val )' <dir> -g '*.kt'`，凡是顶层声明多于一两个的文件都过一遍。
+
+同一类还有**两边都要写的字符串**：页面 id、组 id 这种既出现在菜单里、又出现在文案表的 key 上，
+必须只在一个地方声明（`SiteMenu.Pages.*`），另一处引用常量 —— 否则拼错不报编译错误，只是那一页永远没有标题。
+
 ## 二、对象同时持有状态与方法；参数是没归位的状态
 
 对象的意义是「状态和操作它的方法待在一起」，`this` 是那根隐含的线：方法内部访问字段不用传参。Python / Go 显式写 `self` / `receiver`，恰恰说明**方法就是带上状态的那个函数**，没有状态就没有方法。
