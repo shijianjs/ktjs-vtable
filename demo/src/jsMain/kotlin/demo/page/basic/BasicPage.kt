@@ -1,17 +1,16 @@
 package demo.page.basic
 
-import io.github.shijianjs.ktjs.demo.page.DemoPage
 import demo.page.samples.people
 import demo.page.samples.toRecords
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vtable.BaseTable
 import io.github.shijianjs.ktjs.vtable.ListTable
 import io.github.shijianjs.ktjs.vtable.StandardOrAdaptiveOrAutoWidths
@@ -32,10 +31,6 @@ import web.html.HtmlTagName
  */
 internal class BasicPage : DemoPage() {
 
-    private val texts = Binder(basicTexts)
-
-    private var current: BasicTexts = basicEnglish
-
     /** The language the sample rows are written in; they are part of the content, not of the chrome. */
     private var language: Lang = Langs.EN
 
@@ -50,12 +45,24 @@ internal class BasicPage : DemoPage() {
 
     init {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.tableHeading })
-        texts.bind(section.hint, { it.hint })
+        basicTexts.bind(section.heading) { textContent = it.tableHeading }
+        basicTexts.bind(section.hint) { textContent = it.hint }
         section.body.append(ExampleBox.NAME { add(host) })
         body.append(section.root)
 
         createOnceMounted()
+        basicTexts {
+            val copy = it
+            language = copy.i18nLang
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            // The column headers are baked into the table at construction, so a language switch rebuilds
+            // it; the table is a canvas, there is no header node to rewrite.
+            table?.release()
+            table = null
+            host.replaceChildren()
+            createOnceMounted()
+        }
     }
 
     /** Builds the table once the host is attached and laid out. */
@@ -70,33 +77,20 @@ internal class BasicPage : DemoPage() {
 
     private fun options() = listTableOptions {
         columns(
-            textColumn("name", current.colName, 150.0),
-            textColumn("role", current.colRole, 180.0),
-            textColumn("city", current.colCity, 140.0),
-            textColumn("score", current.colScore, 100.0),
+            textColumn("name", basicTexts.current.colName, 150.0),
+            textColumn("role", basicTexts.current.colRole, 180.0),
+            textColumn("city", basicTexts.current.colCity, 140.0),
+            textColumn("score", basicTexts.current.colScore, 100.0),
         )
         records(*people(language).toRecords())
         frozenColCount = 1.0
         widthMode = StandardOrAdaptiveOrAutoWidths.adaptive
     }
 
-    override fun applyTranslation(lang: Lang) {
-        current = basicTexts[lang]
-        language = lang
-        setTitle(current.title)
-        setSummary(current.summary)
-        texts.apply(lang)
-        // The column headers are baked into the table at construction, so a language switch rebuilds
-        // it; the table is a canvas, there is no header node to rewrite.
-        table?.release()
-        table = null
-        host.replaceChildren()
-        createOnceMounted()
-    }
-
     companion object : BasicPageDefaultReference() {
 
         private val basicEnglish: BasicTexts = BasicTexts(
+            i18nLang = Langs.EN,
             title = "Basic table",
             summary = "Four text columns, one frozen column, adaptive width — everything built with the hand-written " +
                 "DSL on top of the generated declarations.",
@@ -109,6 +103,7 @@ internal class BasicPage : DemoPage() {
             colScore = "Score",
         )
         private val basicChinese: BasicTexts = BasicTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "基础表格",
             summary = "四个文本列、一列冻结、宽度自适应 —— 全部用生成声明之上的手写 DSL 构造。",
             tableHeading = "列表",
@@ -118,9 +113,6 @@ internal class BasicPage : DemoPage() {
             colCity = "城市",
             colScore = "得分",
         )
-        private val basicTexts: Translations<BasicTexts> = texts(
-            Langs.EN to basicEnglish,
-            Langs.ZH_HANS to basicChinese,
-        )
+        private val basicTexts: Translations<BasicTexts> = Translations(basicEnglish, basicChinese)
     }
 }

@@ -1,18 +1,17 @@
 package demo.page.theme
 
-import io.github.shijianjs.ktjs.demo.page.DemoPage
 import demo.page.samples.people
 import demo.page.samples.toRecords
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
 import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vtable.BaseTable
@@ -37,10 +36,6 @@ import web.html.HtmlTagName
  */
 internal class ThemePage : DemoPage() {
 
-    private val texts = Binder(themeTexts)
-
-    private var current: ThemeTexts = themeEnglish
-
     private var language: Lang = Langs.EN
 
     private var themeName: String = "default"
@@ -61,8 +56,8 @@ internal class ThemePage : DemoPage() {
 
     init {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.tableHeading })
-        texts.bind(section.hint, { it.hint })
+        themeTexts.bind(section.heading) { textContent = it.tableHeading }
+        themeTexts.bind(section.hint) { textContent = it.hint }
         section.body.append(
             Row.NAME { add(*buttons.toTypedArray()) },
             ExampleBox.NAME { add(host) },
@@ -74,6 +69,19 @@ internal class ThemePage : DemoPage() {
         }
 
         createOnceMounted()
+        themeTexts {
+            val copy = it
+            language = copy.i18nLang
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            buttons.forEachIndexed { index, button ->
+                button.textContent = copy.labels.getOrElse(index) { "" }
+            }
+            table?.release()
+            table = null
+            host.replaceChildren()
+            createOnceMounted()
+        }
     }
 
     /** Switches the theme and rebuilds the canvas: a theme is resolved when the table is constructed. */
@@ -98,32 +106,18 @@ internal class ThemePage : DemoPage() {
 
     private fun options() = listTableOptions {
         columns(
-            textColumn("name", current.colName, 150.0),
-            textColumn("role", current.colRole, 180.0),
-            textColumn("score", current.colScore, 100.0),
+            textColumn("name", themeTexts.current.colName, 150.0),
+            textColumn("role", themeTexts.current.colRole, 180.0),
+            textColumn("score", themeTexts.current.colScore, 100.0),
         )
         records(*people(language).toRecords())
         widthMode = StandardOrAdaptiveOrAutoWidths.adaptive
         this.theme = VTable.themeOr(themeName).unsafeCast<ITableThemeDefine>()
     }
 
-    override fun applyTranslation(lang: Lang) {
-        current = themeTexts[lang]
-        language = lang
-        setTitle(current.title)
-        setSummary(current.summary)
-        texts.apply(lang)
-        buttons.forEachIndexed { index, button ->
-            button.textContent = current.labels.getOrElse(index) { "" }
-        }
-        table?.release()
-        table = null
-        host.replaceChildren()
-        createOnceMounted()
-    }
-
     companion object : ThemePageDefaultReference() {
         private val themeEnglish: ThemeTexts = ThemeTexts(
+            i18nLang = Langs.EN,
             title = "Themes",
             summary = "Themes are tables of design tokens: the built-in ones ship with the package and the wrapper " +
                 "resolves them by name.",
@@ -135,6 +129,7 @@ internal class ThemePage : DemoPage() {
             colScore = "Score",
         )
         private val themeChinese: ThemeTexts = ThemeTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "主题",
             summary = "主题是一组设计变量；内置主题随包发布，封装层按名字取用。",
             tableHeading = "设计变量",
@@ -144,10 +139,7 @@ internal class ThemePage : DemoPage() {
             colRole = "方向",
             colScore = "得分",
         )
-        private val themeTexts: Translations<ThemeTexts> = texts(
-            Langs.EN to themeEnglish,
-            Langs.ZH_HANS to themeChinese,
-        )
+        private val themeTexts: Translations<ThemeTexts> = Translations(themeEnglish, themeChinese)
         /** The upstream theme names, in the order of the toolbar buttons. */
         private val THEMES: List<String> = listOf("default", "dark", "bright")
     }

@@ -1,7 +1,7 @@
 package demo.page.samples
 
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.code
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.code
 import io.github.shijianjs.ktjs.vtable.dsl.row
 import kotlin.js.JsAny
 

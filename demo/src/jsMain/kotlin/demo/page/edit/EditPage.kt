@@ -1,17 +1,16 @@
 package demo.page.edit
 
-import io.github.shijianjs.ktjs.demo.page.DemoPage
 import demo.page.samples.people
 import demo.page.samples.toRecords
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vtable.BaseTable
 import io.github.shijianjs.ktjs.vtable.IEditor
 import io.github.shijianjs.ktjs.vtable.InputEditor
@@ -34,10 +33,6 @@ import web.html.HtmlTagName
  */
 internal class EditPage : DemoPage() {
 
-    private val texts = Binder(editTexts)
-
-    private var current: EditTexts = editEnglish
-
     private var language: Lang = Langs.EN
 
     private var table: BaseTable? = null
@@ -51,8 +46,8 @@ internal class EditPage : DemoPage() {
 
     init {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.tableHeading })
-        texts.bind(section.hint, { it.hint })
+        editTexts.bind(section.heading) { textContent = it.tableHeading }
+        editTexts.bind(section.hint) { textContent = it.hint }
         section.body.append(ExampleBox.NAME { add(host) })
         body.append(section.root)
 
@@ -60,6 +55,16 @@ internal class EditPage : DemoPage() {
         editor("input", InputEditor(null).unsafeCast<IEditor>())
 
         createOnceMounted()
+        editTexts {
+            val copy = it
+            language = copy.i18nLang
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            table?.release()
+            table = null
+            host.replaceChildren()
+            createOnceMounted()
+        }
     }
 
     private fun createOnceMounted() {
@@ -73,11 +78,11 @@ internal class EditPage : DemoPage() {
 
     private fun options() = listTableOptions {
         columns(
-            textColumn("name", current.colName, 150.0),
-            textColumn("role", current.colRole, 180.0) {
+            textColumn("name", editTexts.current.colName, 150.0),
+            textColumn("role", editTexts.current.colRole, 180.0) {
                 this.editor = "input".unsafeCast<JsAny>()
             },
-            textColumn("city", current.colCity, 140.0) {
+            textColumn("city", editTexts.current.colCity, 140.0) {
                 this.editor = "input".unsafeCast<JsAny>()
             },
         )
@@ -86,21 +91,10 @@ internal class EditPage : DemoPage() {
         widthMode = StandardOrAdaptiveOrAutoWidths.adaptive
     }
 
-    override fun applyTranslation(lang: Lang) {
-        current = editTexts[lang]
-        language = lang
-        setTitle(current.title)
-        setSummary(current.summary)
-        texts.apply(lang)
-        table?.release()
-        table = null
-        host.replaceChildren()
-        createOnceMounted()
-    }
-
     companion object : EditPageDefaultReference() {
 
         private val editEnglish: EditTexts = EditTexts(
+            i18nLang = Langs.EN,
             title = "Editable cells",
             summary = "Columns with an editor open an input when you double-click a cell: the upstream " +
                 "@visactor/vtable-editors input editor, registered by name.",
@@ -111,6 +105,7 @@ internal class EditPage : DemoPage() {
             colCity = "City",
         )
         private val editChinese: EditTexts = EditTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "可编辑单元格",
             summary = "带编辑器的列在双击单元格时弹出输入框：就是上游 @visactor/vtable-editors 的输入编辑器，按名字注册。",
             tableHeading = "原地编辑",
@@ -119,9 +114,6 @@ internal class EditPage : DemoPage() {
             colRole = "方向",
             colCity = "城市",
         )
-        private val editTexts: Translations<EditTexts> = texts(
-            Langs.EN to editEnglish,
-            Langs.ZH_HANS to editChinese,
-        )
+        private val editTexts: Translations<EditTexts> = Translations(editEnglish, editChinese)
     }
 }

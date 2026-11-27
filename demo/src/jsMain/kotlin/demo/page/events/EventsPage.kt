@@ -1,18 +1,17 @@
 package demo.page.events
 
-import io.github.shijianjs.ktjs.demo.page.DemoPage
 import demo.page.samples.people
 import demo.page.samples.toRecords
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.demo.page.EventLog
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
-import io.github.shijianjs.ktjs.demo.page.EventLog
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vtable.BaseTable
 import io.github.shijianjs.ktjs.vtable.ListTable
 import io.github.shijianjs.ktjs.vtable.StandardOrAdaptiveOrAutoWidths
@@ -38,10 +37,6 @@ private external interface ClickedCell {
  */
 internal class EventsPage : DemoPage() {
 
-    private val texts = Binder(eventsTexts)
-
-    private var current: EventsTexts = eventsEnglish
-
     private var language: Lang = Langs.EN
 
     private var table: BaseTable? = null
@@ -57,13 +52,25 @@ internal class EventsPage : DemoPage() {
 
     init {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.tableHeading })
-        texts.bind(section.hint, { it.hint })
+        eventsTexts.bind(section.heading) { textContent = it.tableHeading }
+        eventsTexts.bind(section.hint) { textContent = it.hint }
         section.body.append(ExampleBox.NAME { add(host) }, log.root)
         body.append(section.root)
         log.root.setAttribute("data-log", "")
 
         createOnceMounted()
+        eventsTexts {
+            val copy = it
+            language = copy.i18nLang
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            // The headers are inside the canvas, so the table is rebuilt; the log is the page's own and
+            // keeps what it has, in whatever language those lines were written.
+            table?.release()
+            table = null
+            host.replaceChildren()
+            createOnceMounted()
+        }
     }
 
     private fun createOnceMounted() {
@@ -77,7 +84,7 @@ internal class EventsPage : DemoPage() {
         created.on("click_cell".unsafeCast<JsAny>()) { args ->
             val cell = args.unsafeCast<ClickedCell>()
             log.add(
-                current.hit
+                eventsTexts.current.hit
                     .replace("{row}", cell.row.toInt().toString())
                     .replace("{col}", cell.col.toInt().toString()),
             )
@@ -87,31 +94,18 @@ internal class EventsPage : DemoPage() {
 
     private fun options() = listTableOptions {
         columns(
-            textColumn("name", current.colName, 150.0),
-            textColumn("city", current.colCity, 140.0),
-            textColumn("score", current.colScore, 100.0),
+            textColumn("name", eventsTexts.current.colName, 150.0),
+            textColumn("city", eventsTexts.current.colCity, 140.0),
+            textColumn("score", eventsTexts.current.colScore, 100.0),
         )
         records(*people(language).toRecords())
         widthMode = StandardOrAdaptiveOrAutoWidths.adaptive
     }
 
-    override fun applyTranslation(lang: Lang) {
-        current = eventsTexts[lang]
-        language = lang
-        setTitle(current.title)
-        setSummary(current.summary)
-        texts.apply(lang)
-        // The headers are inside the canvas, so the table is rebuilt; the log is the page's own and
-        // keeps what it has, in whatever language those lines were written.
-        table?.release()
-        table = null
-        host.replaceChildren()
-        createOnceMounted()
-    }
-
     companion object : EventsPageDefaultReference() {
 
         private val eventsEnglish: EventsTexts = EventsTexts(
+            i18nLang = Langs.EN,
             title = "Events",
             summary = "Table events arrive as plain JavaScript arguments: `table.on(\"click_cell\") { args -> … }` " +
                 "hands over the coordinates of the cell that was clicked.",
@@ -124,6 +118,7 @@ internal class EventsPage : DemoPage() {
             hit = "click_cell row {row} col {col}",
         )
         private val eventsChinese: EventsTexts = EventsTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "事件",
             summary = "表格事件以普通 JavaScript 参数传入：`table.on(\"click_cell\") { args -> … }` 给出被点击单元格的坐标。",
             tableHeading = "点一下单元格",
@@ -134,9 +129,6 @@ internal class EventsPage : DemoPage() {
             placeholder = "还没有点击。",
             hit = "click_cell 行 {row} 列 {col}",
         )
-        private val eventsTexts: Translations<EventsTexts> = texts(
-            Langs.EN to eventsEnglish,
-            Langs.ZH_HANS to eventsChinese,
-        )
+        private val eventsTexts: Translations<EventsTexts> = Translations(eventsEnglish, eventsChinese)
     }
 }

@@ -1,15 +1,13 @@
 package demo.page.pivot
 
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vtable.BaseTable
 import io.github.shijianjs.ktjs.vtable.PivotTable
 import io.github.shijianjs.ktjs.vtable.StandardOrAdaptiveOrAutoWidths
@@ -40,10 +38,6 @@ private external interface PivotIndicator {
  */
 internal class PivotPage : DemoPage() {
 
-    private val texts = Binder(pivotTexts)
-
-    private var current: PivotTexts = pivotEnglish
-
     private var table: BaseTable? = null
 
     private val host: HTMLElement = HtmlTagName.div {
@@ -55,12 +49,22 @@ internal class PivotPage : DemoPage() {
 
     init {
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.tableHeading })
-        texts.bind(section.hint, { it.hint })
+        pivotTexts.bind(section.heading) { textContent = it.tableHeading }
+        pivotTexts.bind(section.hint) { textContent = it.hint }
         section.body.append(ExampleBox.NAME { add(host) })
         body.append(section.root)
 
         createOnceMounted()
+        pivotTexts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            // Dimension titles and the record values are baked in at construction: rebuild the canvas.
+            table?.release()
+            table = null
+            host.replaceChildren()
+            createOnceMounted()
+        }
     }
 
     private fun createOnceMounted() {
@@ -74,43 +78,32 @@ internal class PivotPage : DemoPage() {
 
     private fun options() = pivotTableOptions {
         records(
-            row("region" to current.east, "category" to current.categoryA, "sales" to 120.0, "profit" to 30.0),
-            row("region" to current.east, "category" to current.categoryB, "sales" to 90.0, "profit" to 18.0),
-            row("region" to current.west, "category" to current.categoryA, "sales" to 150.0, "profit" to 42.0),
-            row("region" to current.west, "category" to current.categoryB, "sales" to 60.0, "profit" to 12.0),
+            row("region" to pivotTexts.current.east, "category" to pivotTexts.current.categoryA, "sales" to 120.0, "profit" to 30.0),
+            row("region" to pivotTexts.current.east, "category" to pivotTexts.current.categoryB, "sales" to 90.0, "profit" to 18.0),
+            row("region" to pivotTexts.current.west, "category" to pivotTexts.current.categoryA, "sales" to 150.0, "profit" to 42.0),
+            row("region" to pivotTexts.current.west, "category" to pivotTexts.current.categoryB, "sales" to 60.0, "profit" to 12.0),
         )
-        rows = arrayOf<JsAny>(unsafeJso<PivotDimension> { field = "region"; title = current.dimRegion })
-        columns = arrayOf<JsAny>(unsafeJso<PivotDimension> { field = "category"; title = current.dimCategory })
+        rows = arrayOf<JsAny>(unsafeJso<PivotDimension> { field = "region"; title = pivotTexts.current.dimRegion })
+        columns = arrayOf<JsAny>(unsafeJso<PivotDimension> { field = "category"; title = pivotTexts.current.dimCategory })
         indicators = arrayOf<JsAny>(
             unsafeJso<PivotIndicator> {
                 field = "sales"
-                title = current.indSales
+                title = pivotTexts.current.indSales
                 aggregationType = "SUM"
             },
             unsafeJso<PivotIndicator> {
                 field = "profit"
-                title = current.indProfit
+                title = pivotTexts.current.indProfit
                 aggregationType = "SUM"
             },
         )
         widthMode = StandardOrAdaptiveOrAutoWidths.standard
     }
 
-    override fun applyTranslation(lang: Lang) {
-        current = pivotTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        texts.apply(lang)
-        // Dimension titles and the record values are baked in at construction: rebuild the canvas.
-        table?.release()
-        table = null
-        host.replaceChildren()
-        createOnceMounted()
-    }
-
     companion object : PivotPageDefaultReference() {
 
         private val pivotEnglish: PivotTexts = PivotTexts(
+            i18nLang = Langs.EN,
             title = "Pivot table",
             summary = "Rows and columns are dimensions, indicators are aggregated values: the same flat records " +
                 "arranged by region and category.",
@@ -127,6 +120,7 @@ internal class PivotPage : DemoPage() {
             categoryB = "Category B",
         )
         private val pivotChinese: PivotTexts = PivotTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "透视表",
             summary = "行与列是维度，指标是聚合后的数值：同一批平坦记录，按区域与类别重排。",
             tableHeading = "聚合视图",
@@ -140,9 +134,6 @@ internal class PivotPage : DemoPage() {
             categoryA = "类别 A",
             categoryB = "类别 B",
         )
-        private val pivotTexts: Translations<PivotTexts> = texts(
-            Langs.EN to pivotEnglish,
-            Langs.ZH_HANS to pivotChinese,
-        )
+        private val pivotTexts: Translations<PivotTexts> = Translations(pivotEnglish, pivotChinese)
     }
 }
