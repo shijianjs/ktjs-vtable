@@ -1,71 +1,74 @@
 package demo
 
-import io.github.shijianjs.ktjs.demo.i18n.SiteTexts
+import io.github.shijianjs.ktjs.demo.i18n.SiteTexts as Copy
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 
-/**
- * Every string the layout and the navigation show, in English.
- *
- * One object per language, declared once in [siteTexts].
- */
-private val englishSite: SiteTexts = SiteTexts(
-    i18nLang = Langs.EN,
-    siteTitle = "ktjs-vtable",
-    langLabel = "English",
-    languageLabel = "Language",
-    themeLabel = "Theme",
-    docsLabel = "Docs",
-    siteDocsLabel = "Documentation",
-    apiLabel = "API reference",
-    sourceLabel = "GitHub",
-    lightLabel = "Light",
-    darkLabel = "Dark",
-    systemLabel = "Follow browser",
-    groupTitles = mapOf(
-        "start" to "Getting started",
-        "tables" to "Tables",
-        "interaction" to "Interaction",
-    ),
-    pageTitles = mapOf(
-        "overview" to "Overview",
-        "basic" to "Basic table",
-        "group" to "Grouped header",
-        "pivot" to "Pivot table",
-        "edit" to "Editable cells",
-        "theme" to "Themes",
-        "events" to "Events",
-    ),
-)
+object SiteTexts {
 
-private val chineseSite: SiteTexts = SiteTexts(
-    i18nLang = Langs.ZH_HANS,
-    siteTitle = "ktjs-vtable",
-    langLabel = "中文",
-    languageLabel = "语言",
-    themeLabel = "外观",
-    docsLabel = "文档",
-    siteDocsLabel = "使用文档",
-    apiLabel = "API 文档",
-    sourceLabel = "GitHub 仓库",
-    lightLabel = "亮色",
-    darkLabel = "暗色",
-    systemLabel = "跟随浏览器",
-    groupTitles = mapOf(
-        "start" to "开始",
-        "tables" to "表格",
-        "interaction" to "交互",
-    ),
-    pageTitles = mapOf(
-        "overview" to "概览",
-        "basic" to "基础表格",
-        "group" to "分组表头",
-        "pivot" to "透视表",
-        "edit" to "可编辑单元格",
-        "theme" to "主题",
-        "events" to "事件",
-    ),
-)
+    /**
+     * Every string the layout and the navigation show, in English.
+     *
+     * One object per language, declared once in [translations].
+     */
+    private val englishSite: Copy = Copy(
+        i18nLang = Langs.EN,
+        siteTitle = "ktjs-vtable",
+        langLabel = "English",
+        languageLabel = "Language",
+        themeLabel = "Theme",
+        docsLabel = "Docs",
+        siteDocsLabel = "Documentation",
+        apiLabel = "API reference",
+        sourceLabel = "GitHub",
+        lightLabel = "Light",
+        darkLabel = "Dark",
+        systemLabel = "Follow browser",
+        groupTitles = mapOf(
+            SiteMenu.Groups.START to "Getting started",
+            SiteMenu.Groups.TABLES to "Tables",
+            SiteMenu.Groups.INTERACTION to "Interaction",
+        ),
+        pageTitles = mapOf(
+            SiteMenu.Pages.OVERVIEW to "Overview",
+            SiteMenu.Pages.BASIC to "Basic table",
+            SiteMenu.Pages.GROUP to "Grouped header",
+            SiteMenu.Pages.PIVOT to "Pivot table",
+            SiteMenu.Pages.EDIT to "Editable cells",
+            SiteMenu.Pages.THEME to "Themes",
+            SiteMenu.Pages.EVENTS to "Events",
+        ),
+    )
 
-/** The layout's strings, one entry per registered language. */
-val siteTexts: Translations<SiteTexts> = Translations(englishSite, chineseSite)
+    private val chineseSite: Copy = Copy(
+        i18nLang = Langs.ZH_HANS,
+        siteTitle = "ktjs-vtable",
+        langLabel = "中文",
+        languageLabel = "语言",
+        themeLabel = "外观",
+        docsLabel = "文档",
+        siteDocsLabel = "使用文档",
+        apiLabel = "API 文档",
+        sourceLabel = "GitHub 仓库",
+        lightLabel = "亮色",
+        darkLabel = "暗色",
+        systemLabel = "跟随浏览器",
+        groupTitles = mapOf(
+            SiteMenu.Groups.START to "开始",
+            SiteMenu.Groups.TABLES to "表格",
+            SiteMenu.Groups.INTERACTION to "交互",
+        ),
+        pageTitles = mapOf(
+            SiteMenu.Pages.OVERVIEW to "概览",
+            SiteMenu.Pages.BASIC to "基础表格",
+            SiteMenu.Pages.GROUP to "分组表头",
+            SiteMenu.Pages.PIVOT to "透视表",
+            SiteMenu.Pages.EDIT to "可编辑单元格",
+            SiteMenu.Pages.THEME to "主题",
+            SiteMenu.Pages.EVENTS to "事件",
+        ),
+    )
+
+    /** The layout's strings, one entry per registered language. */
+    val translations: Translations<Copy> = Translations(englishSite, chineseSite)
+}

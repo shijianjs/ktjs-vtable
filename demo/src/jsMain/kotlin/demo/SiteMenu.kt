@@ -12,37 +12,57 @@ import io.github.shijianjs.ktjs.demo.nav.Entry
 import io.github.shijianjs.ktjs.demo.nav.Group
 import io.github.shijianjs.ktjs.dom.element.invoke
 
-/** The VTable version this demo is built against; the navbar shows it under the site name. */
-const val SITE_VERSION: String = "1.26.8"
+object SiteMenu {
 
-/** The documentation site. */
-const val DOCS_URL: String = "https://shijianjs.github.io/ktjs-vtable/"
+    /** The VTable version this demo is built against; the navbar shows it under the site name. */
+    const val VERSION: String = "1.26.8"
 
-/** Dokka reference assembled by `pagesSite` next to the demo. */
-const val API_URL: String = "https://shijianjs.github.io/ktjs-vtable/api/"
+    /** The documentation site. */
+    const val DOCS_URL: String = "https://shijianjs.github.io/ktjs-vtable/"
 
-/** Source repository, linked from the navbar's link menu. */
-const val SOURCE_URL: String = "https://github.com/shijianjs/ktjs-vtable"
+    /** Dokka reference assembled by `pagesSite` next to the demo. */
+    const val API_URL: String = "https://shijianjs.github.io/ktjs-vtable/api/"
 
-internal val START: Group = Group("start", "lucide:sparkles")
+    /** Source repository, linked from the navbar's link menu. */
+    const val SOURCE_URL: String = "https://github.com/shijianjs/ktjs-vtable"
 
-internal val TABLES: Group = Group("tables", "lucide:table")
+    /** Group ids; `SiteTexts.groupTitles` is keyed by these. */
+    object Groups {
+        const val INTERACTION: String = "interaction"
+        const val START: String = "start"
+        const val TABLES: String = "tables"
+    }
 
-internal val INTERACTION: Group = Group("interaction", "lucide:mouse-pointer-click")
+    /** Page ids; the router keys pages by them, `SiteTexts.pageTitles` is keyed by these. */
+    object Pages {
+        const val BASIC: String = "basic"
+        const val EDIT: String = "edit"
+        const val EVENTS: String = "events"
+        const val GROUP: String = "group"
+        const val OVERVIEW: String = "overview"
+        const val PIVOT: String = "pivot"
+        const val THEME: String = "theme"
+    }
 
-/**
- * The site: one entry per page.
- *
- * Adding a page means adding one entry here and its titles in [siteTexts].
- */
-fun siteMenu(): DemoMenu = DemoMenu(
-    listOf(
-        Entry("overview", START) { OverviewPage.NAME() },
-        Entry("basic", TABLES) { BasicPage.NAME() },
-        Entry("group", TABLES) { GroupPage.NAME() },
-        Entry("pivot", TABLES) { PivotPage.NAME() },
-        Entry("edit", INTERACTION) { EditPage.NAME() },
-        Entry("theme", INTERACTION) { ThemePage.NAME() },
-        Entry("events", INTERACTION) { EventsPage.NAME() },
-    ),
-)
+    private val start: Group = Group(Groups.START, "lucide:sparkles")
+
+    private val tables: Group = Group(Groups.TABLES, "lucide:table")
+
+    private val interaction: Group = Group(Groups.INTERACTION, "lucide:mouse-pointer-click")
+
+    /**
+     * The site: one entry per page. Adding a page means one entry here and its titles in
+     * [SiteTexts]; the sidebar, the breadcrumb and the router all derive from this list.
+     */
+    val menu: DemoMenu = DemoMenu(
+        listOf(
+            Entry(Pages.OVERVIEW, start) { OverviewPage.NAME() },
+            Entry(Pages.BASIC, tables) { BasicPage.NAME() },
+            Entry(Pages.GROUP, tables) { GroupPage.NAME() },
+            Entry(Pages.PIVOT, tables) { PivotPage.NAME() },
+            Entry(Pages.EDIT, interaction) { EditPage.NAME() },
+            Entry(Pages.THEME, interaction) { ThemePage.NAME() },
+            Entry(Pages.EVENTS, interaction) { EventsPage.NAME() },
+        ),
+    )
+}

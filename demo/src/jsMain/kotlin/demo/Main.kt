@@ -28,14 +28,14 @@ fun main() {
 
     layout.mount(
         LayoutConfig(
-            menu = siteMenu(),
+            menu = SiteMenu.menu,
             language = language,
             theme = theme,
-            texts = siteTexts,
-            siteVersion = SITE_VERSION,
-            docsUrl = DOCS_URL,
-            apiUrl = API_URL,
-            sourceUrl = SOURCE_URL,
+            texts = SiteTexts.translations,
+            siteVersion = SiteMenu.VERSION,
+            docsUrl = SiteMenu.DOCS_URL,
+            apiUrl = SiteMenu.API_URL,
+            sourceUrl = SiteMenu.SOURCE_URL,
             logoSrc = "img/ktjs-vtable-logo.png",
         ),
     )

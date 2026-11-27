@@ -1,8 +1,5 @@
 package demo.page.overview
 
-import demo.API_URL
-import demo.DOCS_URL
-import demo.SOURCE_URL
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -14,6 +11,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
 import web.html.HtmlTagName
+import demo.SiteMenu
 
 /**
  * Landing page: what the library wraps, how it is consumed, where the reference lives.
@@ -21,9 +19,9 @@ import web.html.HtmlTagName
 internal class OverviewPage : DemoPage() {
 
     init {
-        addLink(overviewTexts.bind(HtmlTagName.a { textContent = ""; href = DOCS_URL; opensInNewTab() }) { textContent = it.docsLink })
-        addLink(overviewTexts.bind(HtmlTagName.a { textContent = ""; href = API_URL; opensInNewTab() }) { textContent = it.apiLink })
-        addLink(overviewTexts.bind(HtmlTagName.a { textContent = ""; href = SOURCE_URL; opensInNewTab() }) { textContent = it.sourceLink })
+        addLink(overviewTexts.bind(HtmlTagName.a { textContent = ""; href = SiteMenu.DOCS_URL; opensInNewTab() }) { textContent = it.docsLink })
+        addLink(overviewTexts.bind(HtmlTagName.a { textContent = ""; href = SiteMenu.API_URL; opensInNewTab() }) { textContent = it.apiLink })
+        addLink(overviewTexts.bind(HtmlTagName.a { textContent = ""; href = SiteMenu.SOURCE_URL; opensInNewTab() }) { textContent = it.sourceLink })
 
         val purpose = SectionBlock.NAME { show() }
         overviewTexts.bind(purpose.heading) { textContent = it.purposeHeading }
