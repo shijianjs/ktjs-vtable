@@ -129,6 +129,7 @@ flowchart TD
 - 建元素用现成 DSL（kotlin-wrappers 的 `HtmlTagName.script { … }`、`TagName<T>.invoke`），不要 `createElement("div").apply { … }` 和 DSL 混着用。
 - 写之前先查依赖里有没有：查源码、查类型（IDE 的类型继承 / 索引）、查生成代码。**「找不到」通常是查法不对，不是库没提供**；宁可多查一轮，也不要 `unsafeCast` 过去。
 - 查清边界再动笔：哪些成员是 `internal`、尾随 lambda 会不会被当成最后一个参数。查到的结论写进仓库 `AGENTS.md`，别让下一个人再踩一遍。
+- **平台类型是 union 时，补构造函数，别造布尔视图**。`element.hidden` 的类型是 `boolean | "until-found"`，手里的 `Boolean` 赋不进去；这时该做的是 `fun Hidden(value: Boolean): Hidden = unsafeCast(value)`，让调用点是 `element.hidden = Hidden(condition)`——写下去的是平台 property，`Hidden(true)` 与 `Hidden.true` 逐字节相同。反过来做一个 `hiddenAttr: Attribute<Boolean>`（「属性在不在」），`until-found` 就只能读成 `true`，写 `true` 又被归一成 `hidden=""`：**视图丢的是 union 其余成员，不是语法糖**。同理，`slot` / `aria-*` / 任何 `A | B | C` 的平台类型，缺的都是「把 Kotlin 值包成某一支」的入口。
 
 ## 十、依赖传递别猜，去查
 
