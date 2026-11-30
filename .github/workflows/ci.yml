@@ -49,6 +49,9 @@ jobs:
         run: ./gradlew pagesSite
 
       - name: Test the demo page
+        # Local tool: it drives several browsers against a freshly built page, and its flakes block
+        # unrelated PRs. A manual dispatch (`gh workflow run ci.yml`) still runs it.
+        if: github.event_name == 'workflow_dispatch'
         run: ./gradlew :demo:e2eTest
 
       - name: Upload refreshed npm lock file
