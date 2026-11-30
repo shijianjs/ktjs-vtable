@@ -32,7 +32,10 @@ hutool = "5.8.48"
 ktjs-docusaurus = "3.10.2-kt.3-SNAPSHOT"
 ktjs-docusaurus-kit = "0.1.0-SNAPSHOT"
 ktjs-demo-kit = "0.1.0-SNAPSHOT"
-ktjs-dom-kit = "0.1.0-SNAPSHOT"
+ktjs-dom-kit = "0.2.0-SNAPSHOT"
+# The kit's KSP processor carries its own version in that build (0.1.0 while the klib is 0.2.0),
+# so it needs a ref of its own; one shared ref would pin the klib back to the older build.
+ktjs-dom-kit-ksp = "0.1.0-SNAPSHOT"
 
 # ktjs-docusaurus's Gradle plugin: its own `-kt.N` revision.
 ktjs-docusaurus-gradle-plugin = "3.10.2-kt.1-SNAPSHOT"
@@ -57,9 +60,9 @@ ktjs-docusaurus = { module = "io.github.shijianjs:ktjs-docusaurus", version.ref 
 ktjs-docusaurus-kit = { module = "io.github.shijianjs:ktjs-docusaurus-kit", version.ref = "ktjs-docusaurus-kit" }
 ktjs-demo-kit-js = { module = "io.github.shijianjs:ktjs-demo-kit-js", version.ref = "ktjs-demo-kit" }
 ktjs-dom-kit = { module = "io.github.shijianjs:ktjs-dom-kit", version.ref = "ktjs-dom-kit" }
-# The element processor shares the kit's version; `processor` rather than `ksp` so the
-# accessor cannot be confused with the KSP plugin extension.
-ktjs-dom-kit-processor = { module = "io.github.shijianjs:ktjs-dom-kit-ksp", version.ref = "ktjs-dom-kit" }
+# The element processor keeps its own version in the kit's build; `processor` rather than `ksp`
+# so the accessor cannot be confused with the KSP plugin extension.
+ktjs-dom-kit-processor = { module = "io.github.shijianjs:ktjs-dom-kit-ksp", version.ref = "ktjs-dom-kit-ksp" }
 # The kit's browser half is a klib resource, not a type anyone compiles against:
 # resolved with `@klib` from the `-js` coordinate, which the catalog cannot express.
 ktjs-docusaurus-kit-js = { module = "io.github.shijianjs:ktjs-docusaurus-kit-js", version.ref = "ktjs-docusaurus-kit" }
