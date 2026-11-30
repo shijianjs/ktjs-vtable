@@ -29,16 +29,16 @@ hutool = "5.8.48"
 # ktjs siblings from this account, consumed as SNAPSHOTs from `mavenLocal` while the
 # kit and its consumers are changed together. `ktjs-docusaurus` is the docs wrapper,
 # `ktjs-docusaurus-kit` the toolbox whose home sections the landing page uses.
-ktjs-docusaurus = "3.10.2-kt.3-SNAPSHOT"
-ktjs-docusaurus-kit = "0.1.0-SNAPSHOT"
-ktjs-demo-kit = "0.1.0-SNAPSHOT"
-ktjs-dom-kit = "0.2.0-SNAPSHOT"
+ktjs-docusaurus = "3.10.2-kt.3"
+ktjs-docusaurus-kit = "0.1.1"
+ktjs-demo-kit = "0.1.0"
+ktjs-dom-kit = "0.2.0"
 # The kit's KSP processor carries its own version in that build (0.1.0 while the klib is 0.2.0),
 # so it needs a ref of its own; one shared ref would pin the klib back to the older build.
-ktjs-dom-kit-ksp = "0.1.0-SNAPSHOT"
+ktjs-dom-kit-ksp = "0.1.0"
 
 # ktjs-docusaurus's Gradle plugin: its own `-kt.N` revision.
-ktjs-docusaurus-gradle-plugin = "3.10.2-kt.1-SNAPSHOT"
+ktjs-docusaurus-gradle-plugin = "3.10.2-kt.1"
 
 # npm versions Gradle has to know about (the npm list itself is `package.json`):
 # `@docusaurus/theme-mermaid` stays on the wrapper's `@docusaurus/*` line, and the npm
