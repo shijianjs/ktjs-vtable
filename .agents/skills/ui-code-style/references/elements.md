@@ -80,8 +80,9 @@ Kotlin 类**不能**直接 `: HTMLElement` 走官方写法，前两条都会炸�
 
 1. **目标级别低于 ES2015 时**，`class X : HTMLElement()` 编译成
    `function X() { HTMLElement.call(this); }`，DOM 构造函数只接受 `new`，浏览器抛
-   `Please use the 'new' operator`。最低要 `target = "es2015"`（更高档位在 2.5 之前不支持）。
-2. **升到 es2015 之后**，Kotlin 会给继承来的 external 成员生成**自递归转发方法**：
+   `Please use the 'new' operator`。最低要一个能表达类的档位：Kotlin 2.5 起写 `target = "es2020"`
+   （2.4 及之前只接受 `es5`/`es2015`，`es2020` 会直接报 `Unsupported ECMA version`）。
+2. **升到 es2020 之后**，Kotlin 会给继承来的 external 成员生成**自递归转发方法**：
 
    ```js
    querySelector(selectors) { return this.querySelector(selectors); }
