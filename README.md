@@ -1,6 +1,6 @@
 # ktjs-vtable
 
-<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-vtable-logo.png" width="120" alt="ktjs-vtable"></p>
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-vtable-logo.svg" width="120" alt="ktjs-vtable"></p>
 
 A Kotlin/JS wrapper for the open-source packages of
 [VisActor VTable](https://github.com/VisActor/VTable) — the canvas table library behind

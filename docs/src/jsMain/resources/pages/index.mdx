@@ -4,14 +4,15 @@ description: A Kotlin/JS wrapper for the open-source packages of VisActor VTable
 hide_table_of_contents: true
 ---
 
-import logo from '@site/static/img/ktjs-vtable-logo.png';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 {/* The `<ktjs-…>` sections come from the ktjs-docusaurus kit: the Gradle plugin publishes its bundle
     under `static/ktjs-client/`, and `ClientModule.kt` loads it once the page is hydrated. `href`s stay
-    relative so the same page works under both locale prefixes; `logo` is imported so the URL carries
-    whatever `baseUrl` this site is deployed under. */}
+    relative so the same page works under both locale prefixes; `useBaseUrl` builds the logo URL so
+    it carries whatever `baseUrl` this site is deployed under. The SVG is not imported: this site
+    runs SVGR, so an import would hand the hero a React component instead of a URL. */}
 
-<ktjs-hero logo-src={logo} title="ktjs-vtable" tagline="VisActor VTable in Kotlin/JS, typed from the upstream declarations">
+<ktjs-hero logo-src={useBaseUrl('/img/ktjs-vtable-logo.svg')} title="ktjs-vtable" tagline="VisActor VTable in Kotlin/JS, typed from the upstream declarations">
 
 <ktjs-action kind="primary" href="guide/getting-started">Get started</ktjs-action>
 

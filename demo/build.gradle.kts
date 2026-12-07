@@ -40,12 +40,19 @@ val copyLumoStyles = tasks.register<Copy>("copyLumoStyles") {
 // The brand image lives with the site's static files and is copied in here, so the demo and the
 // documentation cannot drift apart. `srcDir(task)` only contributes the directory, not the
 // dependency, hence the explicit wiring below.
+val brandTarget = layout.buildDirectory.dir("generated/brand")
+
 val brandAssets = tasks.register<Copy>("brandAssets") {
     from(rootProject.file("docs/src/jsMain/resources/static/img")) {
-        // Keep the same `img/` layout the site uses, so both pages reference `img/<logo>.png`.
+        // Keep the same `img/` layout the site uses, so both pages reference `img/<logo>.svg`.
         into("img")
     }
-    into(layout.buildDirectory.dir("generated/brand"))
+    into(brandTarget)
+    // A copy task leaves behind what the source no longer has, so a renamed brand asset would
+    // survive in the demo resources and ship on Pages.
+    doFirst {
+        brandTarget.get().asFile.deleteRecursively()
+    }
 }
 
 kotlin {

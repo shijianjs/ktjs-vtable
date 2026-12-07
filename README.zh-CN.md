@@ -1,6 +1,6 @@
 # ktjs-vtable
 
-<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-vtable-logo.png" width="120" alt="ktjs-vtable"></p>
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-vtable-logo.svg" width="120" alt="ktjs-vtable"></p>
 
 [VisActor VTable](https://github.com/VisActor/VTable) 开源部分的 Kotlin/JS 封装。声明由上游
 `.d.ts` 生成，日常用法再由一层手写 DSL 兜住。

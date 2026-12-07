@@ -4,13 +4,14 @@ description: VisActor VTable 开源部分的 Kotlin/JS 封装
 hide_table_of_contents: true
 ---
 
-import logo from '@site/static/img/ktjs-vtable-logo.png';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 {/* `<ktjs-…>` 分区来自 ktjs-docusaurus 的工具箱：Gradle 插件把它的 bundle 放到 `static/ktjs-client/`，
     `ClientModule.kt` 在页面 hydrate 之后加载它。`href` 写成相对路径，两种 locale 前缀下都能用；
-    `logo` 用 import 取，这样 URL 会带上本站实际的 `baseUrl`。 */}
+    `logo` 用 `useBaseUrl` 取，这样 URL 会带上本站实际的 `baseUrl`
+    （这个 SVG 不能 import：本站启用了 SVGR，拿到的是 React 组件）。 */}
 
-<ktjs-hero logo-src={logo} title="ktjs-vtable" tagline="用上游声明生成的 Kotlin/JS 版 VisActor VTable">
+<ktjs-hero logo-src={useBaseUrl('/img/ktjs-vtable-logo.svg')} title="ktjs-vtable" tagline="用上游声明生成的 Kotlin/JS 版 VisActor VTable">
 
 <ktjs-action kind="primary" href="guide/getting-started">开始阅读</ktjs-action>
 

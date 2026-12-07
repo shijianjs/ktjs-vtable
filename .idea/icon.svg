@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" role="img" aria-label="ktjs-vtable logo">
+  <title>ktjs-vtable logo</title>
+  <defs>
+    <linearGradient id="folderBack" x1="184" y1="160" x2="360" y2="732" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#32d5f6"/>
+      <stop offset=".3" stop-color="#1767f7"/>
+      <stop offset=".63" stop-color="#082cf4"/>
+      <stop offset="1" stop-color="#0014d5"/>
+    </linearGradient>
+    <linearGradient id="folderBackEdge" x1="100" y1="204" x2="336" y2="508" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a0f6ff" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#4b8bff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="folderFace" x1="556" y1="228" x2="556" y2="772" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00d9f4"/>
+      <stop offset=".25" stop-color="#007afa"/>
+      <stop offset=".57" stop-color="#d5e6ff"/>
+      <stop offset="1" stop-color="#e8eaff"/>
+    </linearGradient>
+    <linearGradient id="calendarHeader" x1="556" y1="328" x2="556" y2="436" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0089ff"/>
+      <stop offset="1" stop-color="#0067f4"/>
+    </linearGradient>
+    <linearGradient id="calendarCells" x1="552" y1="432" x2="552" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f9fcff"/>
+      <stop offset="1" stop-color="#e9eaff"/>
+    </linearGradient>
+    <linearGradient id="calendarEdge" x1="560" y1="328" x2="560" y2="772" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7ec1ff"/>
+      <stop offset="1" stop-color="#4d72ff"/>
+    </linearGradient>
+    <linearGradient id="bottomFold" x1="244" y1="600" x2="420" y2="844" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0033e6"/>
+      <stop offset=".42" stop-color="#006dfb"/>
+      <stop offset="1" stop-color="#00e5ee"/>
+    </linearGradient>
+    <linearGradient id="bottomFoldLight" x1="204" y1="664" x2="516" y2="784" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0075ff"/>
+      <stop offset="1" stop-color="#00e8f5"/>
+    </linearGradient>
+    <linearGradient id="diagonalEdge" x1="124" y1="720" x2="660" y2="164" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6b4aff"/>
+      <stop offset=".35" stop-color="#d56bff"/>
+      <stop offset=".7" stop-color="#ff7a9f"/>
+      <stop offset="1" stop-color="#ffd600"/>
+    </linearGradient>
+    <linearGradient id="diagonalFace" x1="112" y1="684" x2="604" y2="208" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9050ff"/>
+      <stop offset=".35" stop-color="#c34cff"/>
+      <stop offset=".68" stop-color="#ff58b7"/>
+      <stop offset="1" stop-color="#ffdb00"/>
+    </linearGradient>
+    <linearGradient id="pointerFill" x1="768" y1="620" x2="896" y2="788" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f5ffff"/>
+      <stop offset="1" stop-color="#f0f4ff"/>
+    </linearGradient>
+    <linearGradient id="pointerEdge" x1="736" y1="620" x2="928" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00c8ff"/>
+      <stop offset=".5" stop-color="#0078ff"/>
+      <stop offset="1" stop-color="#003aff"/>
+    </linearGradient>
+  </defs>
+
+
+
+  <g id="folder-back">
+    <path fill="url(#folderBack)" stroke="#4b9aff" d="M100 524V268C100 200 144 156 208 156H288C332 156 356 184 356 228V280H880C924 280 956 312 956 360V684C956 740 924 776 872 776H168C116 776 100 748 100 700Z" stroke-width="4"/>
+    <path fill="url(#folderBackEdge)" d="M104 516V268C104 204 148 160 208 160H288C324 160 348 180 352 216 336 184 316 172 284 172H208C152 172 116 212 116 272V508Z"/>
+  </g>
+
+  <g id="calendar">
+    <path fill="url(#calendarFace)" stroke="url(#calendarEdge)" d="M424 328H936C948 328 952 336 952 348V748C952 764 944 772 928 772H424C412 772 408 764 408 752V348C408 336 412 328 424 328Z" stroke-width="5"/>
+    <g id="calendar-header">
+      <path fill="url(#calendarHeader)" d="M424 332H936C944 332 948 336 948 348V432H412V348C412 336 416 332 424 332Z"/>
+      <path fill="#8bc9ff" opacity=".55" d="M424 328H936C944 328 948 332 948 336H424C416 336 416 344 416 352V428H412V348C412 336 416 328 424 328Z"/>
+    </g>
+    <g id="calendar-column-dividers" fill="#b8cff1">
+      <path d="M600 336H604V756H600Z"/>
+      <path d="M772 336H776V756H772Z"/>
+    </g>
+    <g id="calendar-row-dividers" fill="#c2d3f4">
+      <path d="M412 428H948V432H412Z"/>
+      <path d="M412 536H948V540H412Z"/>
+      <path d="M412 644H948V648H412Z"/>
+    </g>
+    <g id="calendar-slots" fill="#9fc6f5">
+      <path d="M476 368H556C564 368 568 372 568 384 568 392 564 396 556 396H476C468 396 464 392 464 384 464 372 468 368 476 368Z"/>
+      <path d="M652 368H724C732 368 740 372 740 384 740 392 732 396 724 396H652C644 396 636 392 636 384 636 372 644 368 652 368Z"/>
+      <path d="M824 368H896C904 368 912 372 912 384 912 392 904 396 896 396H824C816 396 808 392 808 384 808 372 816 368 824 368Z"/>
+      <path d="M472 476H556C564 476 572 484 572 492 572 500 564 508 556 508H472C464 508 456 500 456 492 456 484 464 476 472 476Z"/>
+      <path d="M472 580H556C564 580 572 588 572 596 572 604 564 612 556 612H472C464 612 456 604 456 596 456 588 464 580 472 580Z"/>
+      <path d="M472 688H556C564 688 572 696 572 704 572 712 564 720 556 720H472C464 720 456 712 456 704 456 696 464 688 472 688Z"/>
+    </g>
+    <g id="selected-calendar-day">
+      <path fill="#008aff" d="M612 536H764C772 536 776 540 776 548V640C776 648 772 652 764 652H612C604 652 600 648 600 640V548C600 540 604 536 612 536Z"/>
+      <path fill="#9ed2ff" d="M612 544H764C768 544 768 544 768 548V640C768 644 768 644 764 644H612C608 644 608 644 608 640V548C608 544 608 544 612 544Z"/>
+      <path fill="#d5eaff" opacity=".65" d="M612 544H764V548H612V640H608V548C608 544 608 544 612 544Z"/>
+    </g>
+  </g>
+
+  <g id="folder-front-flap">
+    <path fill="url(#bottomFold)" stroke="#004dff" d="M156 664 328 512 588 772C608 792 612 812 596 828 588 840 576 844 556 844H384C348 844 324 836 300 812Z" stroke-width="5"/>
+    <path fill="url(#bottomFoldLight)" d="M164 668 328 520 584 776C600 792 604 808 596 820 588 832 576 836 556 836H388C352 836 328 828 308 808Z"/>
+    <path fill="#b8eaff" opacity=".7" d="M168 672 308 804C332 828 356 836 392 836H556C576 836 588 832 596 824 588 840 572 844 552 844H384C348 844 324 836 300 812Z"/>
+  </g>
+
+  <g id="diagonal-cast-shadow">
+    <path fill="#001b8e" opacity=".2" d="M116 700 440 276 496 244 552 256 172 744C156 764 136 768 116 752 100 740 100 720 116 700Z"/>
+    <path fill="#0031b7" opacity=".18" d="M124 688 444 268 488 252 532 272 156 740C140 760 116 756 108 736 100 720 108 704 124 688Z"/>
+  </g>
+
+  <g id="diagonal-triangular-panel">
+    <path fill="url(#diagonalFace)" stroke="url(#diagonalEdge)" d="M108 512 464 184C492 160 520 148 560 148H668C700 148 712 164 688 192L128 712C108 732 92 736 84 712 76 692 80 664 80 632V580C80 552 88 532 108 512Z" stroke-width="4"/>
+    <path fill="#fff" opacity=".4" d="M88 580C88 552 96 532 116 512L472 188C500 164 524 156 560 156H664C688 156 696 160 696 168 688 160 676 160 664 160H560C528 160 500 172 476 192L120 516C100 536 92 556 88 580Z"/>
+  </g>
+
+  <g id="pointer-shadow">
+    <path fill="#5c72d1" opacity=".12" d="M784 612 912 660C944 672 948 696 920 716L888 736 932 780C948 796 944 812 928 824 916 836 900 832 888 820L844 776 828 804C816 828 792 828 780 804L736 656C728 628 752 600 784 612Z"/>
+  </g>
+
+  <g id="mouse-pointer">
+    <path fill="url(#pointerFill)" stroke="url(#pointerEdge)" stroke-linejoin="round" d="M776 612 912 660C932 668 936 680 920 692L880 720 928 768C940 780 936 792 924 804L912 812C900 820 892 816 880 804L840 764 820 796C808 812 796 808 788 792L744 648C736 624 748 604 776 612Z" stroke-width="20"/>
+    <path fill="#fff" opacity=".8" d="M764 624C756 624 756 632 760 644L800 780C804 792 808 796 812 788L832 756 804 780 760 640C756 628 760 620 772 620L900 668 772 624Z"/>
+  </g>
+</svg>
