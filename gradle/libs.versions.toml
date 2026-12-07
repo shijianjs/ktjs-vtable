@@ -31,7 +31,7 @@ hutool = "5.8.48"
 # `ktjs-docusaurus-kit` the toolbox whose home sections the landing page uses.
 ktjs-docusaurus = "3.10.2-kt.3"
 ktjs-docusaurus-kit = "0.1.1-SNAPSHOT"
-ktjs-demo-kit = "0.1.0-SNAPSHOT"
+ktjs-demo-kit = "0.1.0"
 ktjs-dom-kit = "0.2.0-SNAPSHOT"
 # The kit's KSP processor carries its own version in that build (0.1.0 while the klib is 0.2.0),
 # so it needs a ref of its own; one shared ref would pin the klib back to the older build.
