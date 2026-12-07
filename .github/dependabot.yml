@@ -14,11 +14,6 @@ updates:
       # 找不到 kotlinInstallPlaywrightBrowsers 安装的浏览器。KGP 2.4.21 内置 1.61.0，等它升到
       # 带 1.64 的版本后再放开。
       - dependency-name: "com.microsoft.playwright:playwright"
-      # kotlin-wrappers 2026.11.5 删掉了 web.cssom.CustomProperties，而 Central 上的 kotlin-csstype
-      # 还停在 2026.11.4-3.2.4，升上去 csstype.Properties 的父类型就解析不到（编译失败）。
-      # 等 JetBrains 发布配套的 csstype 之后删掉这条，再让 dependabot 重新开 PR。
-      - dependency-name: "org.jetbrains.kotlin-wrappers:*"
-        versions: [">= 2026.11.5"]
     groups:
       kotlin:
         patterns:
