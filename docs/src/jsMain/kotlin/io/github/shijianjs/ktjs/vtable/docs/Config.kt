@@ -85,17 +85,9 @@ fun docusaurusConfig(): Config = unsafeJso {
     }
 
     // The kit's element bundle is loaded from here after every route change; see `ClientModule.kt`.
-    //
-    // `d3-transition` is imported for its side effect, not its exports: it is what puts `transition()`
-    // on d3 selections, and mermaid calls it for the flowchart node tooltips. Mermaid only reaches it
-    // through `d3`'s re-exports, and `d3` declares `sideEffects: false`, so webpack drops the module
-    // and hovering any flowchart node throws "tooltipElem.transition is not a function". Importing the
-    // package itself keeps it (its own package.json says `sideEffects: true`). The path is relative to
-    // the site directory, which the Gradle plugin fixes at `<root>/build/js/docusaurus/<module>`.
-    clientModules = arrayOf(
-        "./client-module.mjs",
-        "../../node_modules/d3-transition",
-    )
+    // Mermaid 13 draws its SVG through its own writer and no longer depends on `d3` /
+    // `d3-transition`, so no side-effect import is needed alongside it.
+    clientModules = arrayOf("./client-module.mjs")
 
     // English is the source language; every page under `src/jsMain/resources` has a translation in
     // `i18n/zh-Hans/`, in the directory owned by the plugin that serves it.
