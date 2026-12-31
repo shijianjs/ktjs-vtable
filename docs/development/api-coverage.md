@@ -12,8 +12,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 总计 | 27 |
-| 已完成 | 23 |
+| 总计 | 33 |
+| 已完成 | 29 |
 | 明确不做 | 3 |
 | 待完成 | 1 |
 
@@ -45,7 +45,7 @@
 | API surface 报告 | 已完成 | [api-surface-report.md](api-surface-report.md)，随生成脚本更新 |
 | 生成脚本默认读 `node_modules` | 已完成 | 已验证 `build/js/node_modules/@visactor/*/es` 可用，重跑结果与提交的声明一致 |
 
-## 3. Demo（7）
+## 3. Demo（13）
 
 | Demo | 状态 | 说明 |
 |---|---|---|
@@ -56,6 +56,12 @@
 | 可编辑单元格 | 已完成 | 注册 `InputEditor` + 列的 `editor` |
 | 主题 | 已完成 | `VTable.themeOr` 切换内置 `default` / `dark` / `bright`；自定义主题注册 API 已封装，demo 未展示 |
 | 事件 | 已完成 | `on("click_cell")` + 事件日志面板 |
+| CSV 导出 | 已完成 | `export` 子包页：`exportVTableToCsv` 预览 + `downloadCsv` 下载 |
+| 搜索 | 已完成 | `search` 子包页：输入框调 `SearchComponent.search`，显示命中数并在画布高亮 |
+| 插件 | 已完成 | `plugins` 子包页：通过 `plugins` 选项挂上 `ContextMenuPlugin` / `TableExportPlugin` / `HistoryPlugin`，右键弹出菜单 |
+| 甘特图 | 已完成 | `gantt` 子包页：`Gantt(host, options)` + 任务列表 + 月/周/日刻度 |
+| 电子表格 | 已完成 | `sheet` 子包页：`VTableSheet` 公式栏、网格与 sheet 定义 |
+| 日历 | 已完成 | `calendar` 子包页：`Calendar` 月视图网格 |
 
 ## 4. 文档与站点（4）
 
@@ -70,5 +76,5 @@
 
 - 8 个开源 npm 包的声明与编译（核心 + editors + export / search / plugins / gantt / sheet / calendar）
 - 生成脚本 + API surface 报告 + 技术决策文档
-- 6 个 demo + 中英切换 + Playwright 端到端套件（`./gradlew :demo:e2eTest` 通过）
+- 12 个 demo + 中英切换 + Playwright 端到端套件（`./gradlew :demo:e2eTest` 通过）
 - 双语文档站（8 个英文页 + 8 个中文页，导航分用户指南与开发指南）

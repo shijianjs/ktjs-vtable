@@ -22,3 +22,19 @@ val HTMLElement.dataThemeAttr: Attribute<String>
 /** Which theme a theme button switches to. */
 val HTMLElement.dataThemeActionAttr: Attribute<String>
     get() = dataAttribute("themeAction")
+
+/** Which export action an export button triggers. */
+val HTMLElement.dataExportActionAttr: Attribute<String>
+    get() = dataAttribute("exportAction")
+
+/** The element an export page writes its preview into. */
+val HTMLElement.dataExportOutputAttr: Attribute<String>
+    get() = dataAttribute("exportOutput")
+
+/** The search field of the search page. */
+val HTMLElement.dataSearchInputAttr: Attribute<String>
+    get() = dataAttribute("searchInput")
+
+/** The readout that reports how many cells the search matched. */
+val HTMLElement.dataSearchResultAttr: Attribute<String>
+    get() = dataAttribute("searchResult")

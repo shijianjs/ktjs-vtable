@@ -27,6 +27,7 @@ object SiteTexts {
         groupTitles = mapOf(
             SiteMenu.Groups.START to "Getting started",
             SiteMenu.Groups.TABLES to "Tables",
+            SiteMenu.Groups.PACKAGES to "Packages",
             SiteMenu.Groups.INTERACTION to "Interaction",
         ),
         pageTitles = mapOf(
@@ -34,6 +35,12 @@ object SiteTexts {
             SiteMenu.Pages.BASIC to "Basic table",
             SiteMenu.Pages.GROUP to "Grouped header",
             SiteMenu.Pages.PIVOT to "Pivot table",
+            SiteMenu.Pages.EXPORT to "CSV export",
+            SiteMenu.Pages.SEARCH to "Search",
+            SiteMenu.Pages.PLUGINS to "Plugins",
+            SiteMenu.Pages.GANTT to "Gantt",
+            SiteMenu.Pages.SHEET to "Spreadsheet",
+            SiteMenu.Pages.CALENDAR to "Calendar",
             SiteMenu.Pages.EDIT to "Editable cells",
             SiteMenu.Pages.THEME to "Themes",
             SiteMenu.Pages.EVENTS to "Events",
@@ -56,6 +63,7 @@ object SiteTexts {
         groupTitles = mapOf(
             SiteMenu.Groups.START to "开始",
             SiteMenu.Groups.TABLES to "表格",
+            SiteMenu.Groups.PACKAGES to "子包",
             SiteMenu.Groups.INTERACTION to "交互",
         ),
         pageTitles = mapOf(
@@ -63,6 +71,12 @@ object SiteTexts {
             SiteMenu.Pages.BASIC to "基础表格",
             SiteMenu.Pages.GROUP to "分组表头",
             SiteMenu.Pages.PIVOT to "透视表",
+            SiteMenu.Pages.EXPORT to "CSV 导出",
+            SiteMenu.Pages.SEARCH to "搜索",
+            SiteMenu.Pages.PLUGINS to "插件",
+            SiteMenu.Pages.GANTT to "甘特图",
+            SiteMenu.Pages.SHEET to "电子表格",
+            SiteMenu.Pages.CALENDAR to "日历",
             SiteMenu.Pages.EDIT to "可编辑单元格",
             SiteMenu.Pages.THEME to "主题",
             SiteMenu.Pages.EVENTS to "事件",

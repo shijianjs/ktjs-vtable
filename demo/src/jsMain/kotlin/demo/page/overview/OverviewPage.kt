@@ -75,8 +75,9 @@ internal class OverviewPage : DemoPage() {
                 "construction and paints at that size. A host that is still zero-width when the table is built " +
                 "produces an empty canvas that never fills in, so every page here waits for `clientWidth >= 200`.",
             nextHeading = "Reading order",
-            nextBody = "The overview, then the tables: basic, grouped header and pivot; then the interaction " +
-                "pages — editing, themes and events.",
+            nextBody = "The overview, then the tables: basic, grouped header and pivot; then the sibling packages — " +
+                "export, search, plugins, Gantt, spreadsheet and calendar; then the interaction pages — editing, " +
+                "themes and events.",
         )
         private val overviewChinese: OverviewTexts = OverviewTexts(
             i18nLang = Langs.ZH_HANS,
@@ -99,7 +100,8 @@ internal class OverviewPage : DemoPage() {
             optionsBody = "canvas 没有自己的布局：表在构造时测量它拿到的元素、并按那个尺寸作画。宿主在创建时宽度还是 0，" +
                 "画出来的就是一张永远不会补上的空白，所以这里每个页面都等 `clientWidth >= 200`。",
             nextHeading = "建议顺序",
-            nextBody = "先看概览，再看表格：基础、分组表头、透视表；然后是交互页 —— 编辑、主题与事件。",
+            nextBody = "先看概览，再看表格：基础、分组表头、透视表；然后是子包页 —— 导出、搜索、插件、甘特图、电子表格与" +
+                "日历；最后是交互页 —— 编辑、主题与事件。",
         )
         private val overviewTexts: Translations<OverviewTexts> = Translations(overviewEnglish, overviewChinese)
     }

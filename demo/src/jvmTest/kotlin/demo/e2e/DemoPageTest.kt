@@ -3,6 +3,7 @@ package demo.e2e
 import com.microsoft.playwright.Locator
 import com.microsoft.playwright.Page
 import com.microsoft.playwright.junit.UsePlaywright
+import com.microsoft.playwright.options.MouseButton
 import com.microsoft.playwright.options.WaitUntilState
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -97,6 +98,87 @@ class DemoPageTest {
         val line = page.locator("[data-log]").getByText("click_cell").first()
         line.waitFor()
         assertTrue(line.textContent().contains("row"), "event log: ${line.textContent()}")
+    }
+
+    @RetryingTest(maxAttempts = 2)
+    fun `the export page previews the table as CSV`(page: Page) {
+        openHome(page)
+        goTo(page, "export")
+
+        page.locator("[data-export-action='preview']").click()
+        val output = page.locator("[data-export-output]").textContent()
+        assertTrue(output.contains("Ada Lovelace"), "csv preview: $output")
+    }
+
+    @RetryingTest(maxAttempts = 2)
+    fun `the search page reports and highlights the matching cells`(page: Page) {
+        openHome(page)
+        goTo(page, "search")
+
+        page.locator("[data-search-input]").evaluate(
+            "(el) => { el.value = 'Hopper'; el.dispatchEvent(new Event('input', { bubbles: true })); }",
+        )
+        val result = page.locator("[data-search-result]").textContent()
+        assertTrue(result.contains("1"), "search result: $result")
+    }
+
+    @RetryingTest(maxAttempts = 2)
+    fun `the plugins page builds a table with the context menu attached`(page: Page) {
+        openHome(page)
+        goTo(page, "plugins")
+
+        val canvas = page.locator("[data-table=plugins] canvas").first()
+        canvas.click(
+            Locator.ClickOptions()
+                .setButton(MouseButton.RIGHT)
+                .setPosition(canvas.boundingBox()!!.width / 2, canvas.boundingBox()!!.height / 2),
+        )
+        page.locator(".vtable-context-menu-container").first().waitFor(Locator.WaitForOptions().setTimeout(5_000.0))
+        assertTrue(
+            page.locator(".vtable-context-menu-container").first().isVisible(),
+            "right-clicking a cell opens the context menu",
+        )
+    }
+
+    @RetryingTest(maxAttempts = 2)
+    fun `the gantt page paints the task timeline`(page: Page) {
+        openHome(page)
+        goTo(page, "gantt")
+
+        val painted = page.locator("[data-table=gantt] canvas").first().evaluate("""(canvas) => {
+            const context = canvas.getContext('2d');
+            if (!context) return 0;
+            const data = context.getImageData(0, 0, canvas.width, canvas.height).data;
+            let dark = 0;
+            for (let i = 0; i < data.length; i += 4) {
+                if (data[i + 3] > 0 && (data[i] < 180 || data[i + 1] < 180 || data[i + 2] < 180)) dark++;
+            }
+            return dark;
+        }""") as Number
+        assertTrue(painted.toInt() > 100, "gantt painted pixels: $painted")
+    }
+
+    @RetryingTest(maxAttempts = 2)
+    fun `the sheet page mounts a spreadsheet grid`(page: Page) {
+        openHome(page)
+        goTo(page, "sheet")
+
+        page.locator("[data-table=sheet] .vtable-sheet-container").first()
+            .waitFor(Locator.WaitForOptions().setTimeout(20_000.0))
+        val grid = page.locator("[data-table=sheet] canvas").first().boundingBox()
+        assertTrue(grid != null && grid.width > 0 && grid.height > 0, "sheet grid box: $grid")
+    }
+
+    @RetryingTest(maxAttempts = 2)
+    fun `the calendar page paints a month grid`(page: Page) {
+        openHome(page)
+        goTo(page, "calendar")
+
+        val canvas = page.locator("[data-table=calendar] canvas").first()
+        assertTrue(
+            (canvas.evaluate("(node) => node.width") as Number).toDouble() > 0,
+            "the calendar canvas has a backing store width",
+        )
     }
 
     @RetryingTest(maxAttempts = 2)

@@ -5,8 +5,8 @@
 把 VisActor VTable 的开源（MIT）部分封装成 Kotlin/JS external 声明，配双语 demo 与双语文档站，
 通过 GitHub Pages 发布文档 / demo / API 三件套，并接入 Maven Central 发布流程。
 
-- 总计：27
-- 已完成：23
+- 总计：33
+- 已完成：29
 - 明确不做：3
 - 待完成：1
 
