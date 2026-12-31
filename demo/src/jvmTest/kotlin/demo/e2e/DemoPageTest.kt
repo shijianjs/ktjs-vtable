@@ -45,6 +45,39 @@ class DemoPageTest {
     }
 
     @RetryingTest(maxAttempts = 2)
+    fun `every table canvas fills its host without being pushed down`(page: Page) {
+        openHome(page)
+        for (route in listOf("basic", "group", "pivot", "edit", "theme", "events")) {
+            goTo(page, route)
+            val host = page.locator("[data-table=$route]").first().boundingBox()
+                ?: error("$route has no host box")
+            val canvas = page.locator("[data-table=$route] canvas").first().boundingBox()
+                ?: error("$route has no canvas box")
+            assertTrue(kotlin.math.abs(canvas.x - host.x) < 1.0, "$route canvas is aligned horizontally")
+            assertTrue(kotlin.math.abs(canvas.y - host.y) < 1.0, "$route canvas starts at the host top")
+            assertTrue(canvas.y + canvas.height <= host.y + host.height + 0.5, "$route canvas stays inside its host")
+        }
+    }
+
+    @RetryingTest(maxAttempts = 2)
+    fun `the pivot table paints aggregated rows in the body`(page: Page) {
+        openHome(page)
+        goTo(page, "pivot")
+
+        val painted = page.locator("[data-table=pivot] canvas").first().evaluate("""(canvas) => {
+            const context = canvas.getContext('2d');
+            const top = Math.min(90, canvas.height - 1);
+            const data = context.getImageData(0, top, canvas.width, canvas.height - top).data;
+            let dark = 0;
+            for (let i = 0; i < data.length; i += 4) {
+                if (data[i + 3] > 0 && (data[i] < 180 || data[i + 1] < 180 || data[i + 2] < 180)) dark++;
+            }
+            return dark;
+        }""") as Number
+        assertTrue(painted.toInt() > 100, "pivot body pixels: $painted")
+    }
+
+    @RetryingTest(maxAttempts = 2)
     fun `the theme buttons rebuild the table under another theme`(page: Page) {
         openHome(page)
         goTo(page, "theme")

@@ -1,5 +1,6 @@
 package demo.page.events
 
+import demo.page.installVTableStyles
 import demo.page.samples.people
 import demo.page.samples.toRecords
 import demo.dataTableAttr
@@ -14,9 +15,9 @@ import io.github.shijianjs.ktjs.dom.i18n.Lang
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
-import io.github.shijianjs.ktjs.vtable.BaseTable
+import io.github.shijianjs.ktjs.vtable.core.BaseTable
 import io.github.shijianjs.ktjs.vtable.ListTable
-import io.github.shijianjs.ktjs.vtable.StandardOrAdaptiveOrAutoWidths
+import io.github.shijianjs.ktjs.vtable.tsTypes.StandardOrAdaptiveOrAutoWidths
 import io.github.shijianjs.ktjs.vtable.dsl.columns
 import io.github.shijianjs.ktjs.vtable.dsl.listTableOptions
 import io.github.shijianjs.ktjs.vtable.dsl.records
@@ -81,6 +82,7 @@ internal class EventsPage : DemoPage() {
             requestAnimationFrame { _ -> createOnceMounted() }
             return
         }
+        installVTableStyles(host)
         val created = ListTable(host, options())
         table = created
         created.on("click_cell".unsafeCast<JsAny>()) { args ->

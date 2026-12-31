@@ -15,7 +15,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 object SiteMenu {
 
     /** The VTable version this demo is built against; the navbar shows it under the site name. */
-    const val VERSION: String = "1.26.8"
+    const val VERSION: String = "1.26.9"
 
     /** The documentation site. */
     const val DOCS_URL: String = "https://shijianjs.github.io/ktjs-vtable/"

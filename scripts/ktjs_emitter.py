@@ -24,6 +24,29 @@ import re
 from dataclasses import dataclass, field
 
 KOTLIN_PACKAGE = "io.github.shijianjs.ktjs.vtable"
+EDITORS_PACKAGE = KOTLIN_PACKAGE + ".editors"
+
+
+def kotlin_package(upstream: str) -> str:
+    """The Kotlin package an upstream declaration file belongs to.
+
+    The upstream directory tree is mirrored as sub-packages: ``vtable/core/BaseTable.d.ts`` ->
+    ``...vtable.core``, ``vtable/ts-types/table-engine.d.ts`` -> ``...vtable.tsTypes``,
+    ``vtable/components/legend/continue-legend/ContinueLegend.d.ts`` ->
+    ``...vtable.components.legend.continueLegend``. ``@visactor/vtable-editors`` keeps its own
+    package (``.editors``). Hyphenated directories become lower-camel segments.
+    """
+    parts = upstream.split("/")
+    root = parts[0]
+    base = EDITORS_PACKAGE if root == "editors" else KOTLIN_PACKAGE
+    dirs = []
+    for part in parts[1:-1]:
+        words = [w for w in re.split(r"[^0-9A-Za-z]+", part) if w]
+        if not words:
+            continue
+        seg = words[0].lower() + "".join(pascal(w) for w in words[1:])
+        dirs.append(seg)
+    return base + ("." + ".".join(dirs) if dirs else "")
 
 PRIMITIVES = {
     "string": "String",
@@ -158,6 +181,7 @@ class Synth:
     name: str
     doc: str
     body: list[str] = field(default_factory=list)
+    package: str = KOTLIN_PACKAGE
 
 
 class Renderer:
@@ -185,7 +209,12 @@ class Renderer:
         self.js_names: set[str] = set()
         # Handed in by the generator: rendered Kotlin bodies for files that hold no declarations
         # (the public `typealias` spellings).
-        self.extra_files: dict[str, list[str]] = {}
+        self.extra_files: dict[tuple[str, str], list[str]] = {}
+        self.extra_imports: dict[tuple[str, str], set[str]] = {}
+        self.current_package = KOTLIN_PACKAGE
+        # Kotlin declaration name -> its package, filled in render_all so `assemble` can import
+        # declarations that live in another package.
+        self.name_packages: dict[str, str] = {}
 
     def kname(self, key) -> str:
         """The Kotlin name of a declaration key (public spelling when it has one)."""
@@ -669,6 +698,7 @@ class Renderer:
         return candidate
 
     def register(self, synth: Synth, key: str) -> None:
+        synth.package = self.current_package
         self.synth[key] = synth
         self.synth_order.append(synth)
 
@@ -926,6 +956,7 @@ class Renderer:
     def emit_decl(self, key) -> list[str]:
         decl = self.decls[key]
         name = self.kname(key)
+        self.current_package = kotlin_package(key[0])
         self.owner = name
         self.member = ""
         previous_bound = self.bound
@@ -1427,26 +1458,32 @@ class Renderer:
         return lines
 
     # -- files ----------------------------------------------------------------------------
-    def render_all(self, entries: dict[str, tuple[str, list[tuple[str, str]]]]) -> dict[str, str]:
+    def render_all(self, entries: dict[tuple[str, str], tuple[str, list[tuple[str, str]]]]) -> dict[str, str]:
         """Renders every declaration.
 
-        ``entries`` maps a Kotlin file name to `(npm module, declaration keys)`: the module decides
-        the `@file:JsModule` annotation of files that declare values, and `"."` means "no values,
-        no module import".
+        ``entries`` maps ``(Kotlin package, file name)`` to `(npm module, declaration keys)`: the
+        module decides the `@file:JsModule` annotation of files that declare values, and `"."` means
+        "no values, no module import". Output paths are relative to the base package directory.
         """
         outputs: dict[str, str] = {}
         # Type aliases first: they are transparent in Kotlin, and the union factories decide
         # whether two branches collide by looking at the alias targets, so those must be known.
         rendered: dict[tuple[str, str], list[str]] = {}
-        alias_keys = [key for _f, (_m, keys) in sorted(entries.items()) for _n, key in keys
+        alias_keys = [key for (_p, _f), (_m, keys) in sorted(entries.items()) for _n, key in keys
                       if self.decls[key].kind in ("alias", "enum")]
-        rest_keys = [key for _f, (_m, keys) in sorted(entries.items()) for _n, key in keys
+        rest_keys = [key for (_p, _f), (_m, keys) in sorted(entries.items()) for _n, key in keys
                      if self.decls[key].kind not in ("alias", "enum")]
         for key in alias_keys + rest_keys:
             self.owner = ""
             self.member = ""
             rendered[key] = self.emit_decl(key)
-        for file_name, (module, keys) in sorted(entries.items()):
+        self.name_packages = {}
+        for (package, _file_name), (_module, keys) in entries.items():
+            for _name, key in keys:
+                self.name_packages.setdefault(self.kname(key), package)
+        for synth in self.synth_order:
+            self.name_packages.setdefault(synth.name, synth.package)
+        for (package, file_name), (module, keys) in sorted(entries.items()):
             self.imports = set()
             body: list[str] = []
             has_values = False
@@ -1463,11 +1500,14 @@ class Renderer:
                     body.append("")
                 body.extend(lines)
             if body:
-                outputs[file_name] = self.assemble(body, has_values, local_names, module)
-        by_bucket: dict[str, list[Synth]] = {}
+                outputs[self.output_path(package, file_name)] = self.assemble(
+                    body, has_values, local_names, module, package
+                )
+        by_bucket: dict[tuple[str, str], list[Synth]] = {}
         for synth in self.synth_order:
-            by_bucket.setdefault(SYNTH_FILES.get(synth.kind, "Synthesized.kt"), []).append(synth)
-        for bucket, synth_list in sorted(by_bucket.items()):
+            bucket = SYNTH_FILES.get(synth.kind, "Synthesized.kt")
+            by_bucket.setdefault((synth.package, bucket), []).append(synth)
+        for (package, bucket), synth_list in sorted(by_bucket.items()):
             self.imports = set()
             body = []
             local_names = {synth.name for synth in synth_list}
@@ -1478,21 +1518,34 @@ class Renderer:
                 if doc:
                     body.extend(doc.splitlines())
                 body.extend(synth.body)
-            outputs[bucket] = self.assemble(body, False, local_names, ".")
-        for file_name, body in sorted(self.extra_files.items()):
-            self.imports = set()
+            outputs[self.output_path(package, bucket)] = self.assemble(
+                body, False, local_names, ".", package
+            )
+        for (package, file_name), body in sorted(self.extra_files.items()):
+            self.imports = set(self.extra_imports.get((package, file_name), set()))
             local_names = {line.split(" = ")[0].split("(")[0].split(" ")[-1] for line in body if line}
-            outputs[file_name] = self.assemble(body, False, local_names, ".")
+            outputs[self.output_path(package, file_name)] = self.assemble(
+                body, False, local_names, ".", package
+            )
         return outputs
 
-    def assemble(self, body, has_values, local_names, module) -> str:
-        imports: set[str] = set()
+    @staticmethod
+    def output_path(package: str, file_name: str) -> str:
+        prefix = KOTLIN_PACKAGE + "."
+        relative = package[len(prefix):].replace(".", "/") if package.startswith(prefix) else ""
+        return (relative + "/" if relative else "") + file_name
+
+    def assemble(self, body, has_values, local_names, module, package) -> str:
+        imports = set(self.imports)
         text = "\n".join(body)
-        for fqn in sorted(self.imports):
-            simple = fqn.rsplit(".", 1)[1]
-            if simple in local_names or fqn == simple:
+        # Cross-package declarations are resolved by simple name with a matching import; scan the
+        # code with comments and string literals stripped so a name in a KDoc never adds an import.
+        code = _strip_comments_and_strings(text)
+        for name, owner_package in sorted(self.name_packages.items()):
+            if owner_package == package or name in local_names:
                 continue
-            imports.add(fqn)
+            if re.search(r"(?<![.\w])%s\b" % re.escape(name), code):
+                imports.add(owner_package + "." + name)
         # Synthesized bodies are rendered before their file exists, so their imports are recovered
         # from the text: every mapped global is looked up once, and a shadowing declaration makes the
         # renderer emit the fully qualified name instead, which the pattern below skips.
@@ -1514,7 +1567,7 @@ class Renderer:
                 continue
             if "." not in fqn:
                 continue
-            if re.search(r"(?<![.\w])%s\b" % re.escape(simple), text):
+            if re.search(r"(?<![.\w])%s\b" % re.escape(simple), code):
                 imports.add(fqn)
         if "unsafeCast<" in text:
             imports.add("kotlin.js.unsafeCast")
@@ -1529,7 +1582,7 @@ class Renderer:
         if has_values and module != ".":
             annotations.append('@file:JsModule("%s")' % module)
         annotations.append('@file:Suppress("unused")')
-        lines = header + annotations + ["", "package %s" % KOTLIN_PACKAGE, ""]
+        lines = header + annotations + ["", "package %s" % package, ""]
         for fqn in sorted(imports):
             lines.append("import %s" % fqn)
         if imports:
@@ -1544,6 +1597,13 @@ SYNTH_FILES = {
     "object": "InlineObjects.kt",
     "tuple": "Tuples.kt",
 }
+
+
+def _strip_comments_and_strings(text: str) -> str:
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    text = re.sub(r"//[^\n]*", "", text)
+    text = re.sub(r'"(?:[^"\\]|\\.)*"', '""', text)
+    return text
 
 
 def indent_doc(text: str, indent: str) -> str:
@@ -1585,16 +1645,14 @@ def format_double(value: float) -> str:
 def kotlin_file_name(upstream: str) -> str:
     """The Kotlin file for an upstream `.d.ts`.
 
-    Both roots feed the same Kotlin package, so the root prefix is dropped; the remaining path is
-    pascal-cased (`ts-types/list-table/layout-map/api.d.ts` -> `TsTypesListTableLayoutMapApi.kt`).
+    Directories become packages (see :func:`kotlin_package`), so the file keeps only the
+    pascal-cased upstream base name: `ts-types/list-table/layout-map/api.d.ts` -> package
+    `...vtable.tsTypes.listTable.layoutMap`, file `Api.kt`.
     """
-    parts = upstream.split("/")
-    if parts and parts[0] in ("vtable", "editors"):
-        parts = parts[1:]
-    if parts and parts[-1].endswith(".d.ts"):
-        parts[-1] = parts[-1][: -len(".d.ts")]
-    name = "".join(pascal(part) for part in parts if part)
-    return (name or "Main") + ".kt"
+    name = upstream.rsplit("/", 1)[-1]
+    if name.endswith(".d.ts"):
+        name = name[: -len(".d.ts")]
+    return (pascal(name) or "Main") + ".kt"
 
 
 def render_public_aliases(renderer, aliases) -> list[str]:

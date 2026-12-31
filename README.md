@@ -48,11 +48,10 @@ component; the remaining packages are tracked in
 
 | Module | npm packages | Wrapper version |
 | --- | --- | --- |
-| [ktjs-vtable](ktjs-vtable/README.md) | `@visactor/vtable`, `@visactor/vtable-editors` | `1.26.8-kt.1` |
+| [ktjs-vtable](ktjs-vtable/README.md) | `@visactor/vtable`, `@visactor/vtable-editors` | `1.26.9-kt.1` |
 
 The core and the editors package share one upstream version and one release cadence, so they share
-one Gradle module and one Kotlin package (`io.github.shijianjs.ktjs.vtable`) — the same reasoning the
-other `ktjs-*` wrappers follow.
+one Gradle module whose Kotlin sub-packages mirror the upstream directories (`core`, `tsTypes`, `editors`, …) — the same reasoning the other `ktjs-*` wrappers follow.
 
 ## Versioning
 
@@ -72,8 +71,8 @@ the `npm(...)` dependencies from these two files:
 ## Generated declarations
 
 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` is generated; do not edit it. The
-generator reads the `.d.ts` files of both npm packages and emits one Kotlin file per upstream module,
-plus unions, literals and the API surface report:
+generator reads the `.d.ts` files of both npm packages and emits one Kotlin file per upstream module under the sub-package that mirrors its directory, plus
+unions, literals and the API surface report:
 
 ```bash
 python scripts/generate-api.py \

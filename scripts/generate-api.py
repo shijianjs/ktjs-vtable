@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
-"""Generates the Kotlin/JS declarations for ``ag-grid-community`` from its TypeScript definitions.
+"""Generates the Kotlin/JS declarations for VisActor VTable from its TypeScript definitions.
 
-The upstream package ships ``dist/types/src`` next to its JavaScript: one ``.d.ts`` per source file,
-with ``main.d.ts`` naming what the package actually exports. That pair *is* the scope of the
-wrapper — see ``docs/development/technical-decisions.md`` for why the declarations are generated
-rather than hand-written.
+The upstream packages ship ``es/`` next to their JavaScript: one ``.d.ts`` per source file, with
+``index.d.ts`` naming what the package actually exports. That pair *is* the scope of the wrapper —
+see ``docs/development/technical-decisions.md`` for why the declarations are generated rather than
+hand-written.
 
 Usage::
 
-    python3 scripts/generate-api.py --types <ag-grid-community>/dist/types/src --out <module>/src/jsMain/kotlin
+    python3 scripts/generate-api.py --types build/js/node_modules/@visactor/vtable/es \
+        --editors-types build/js/node_modules/@visactor/vtable-editors/es --emit
     python3 scripts/generate-api.py --types ... --stats
-    python3 scripts/generate-api.py --types ... --coverage docs/development/coverage.md
 
-``--stats`` prints the size of the public surface without writing anything; ``--coverage`` rewrites
-the coverage document the task list links to.
+``--stats`` prints the size of the public surface without writing anything; ``--emit`` writes the
+Kotlin declarations and the API surface report.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -1806,10 +1807,10 @@ def emit(args, universe, public, decls, kotlin_names) -> int:
         kotlin_names=kotlin_names,
     )
 
-    entries: dict[str, tuple[str, list[tuple[str, str]]]] = {}
+    entries: dict[tuple[str, str], tuple[str, list[tuple[str, str]]]] = {}
     emitted_names: set[str] = set()
-    per_file: dict[str, list[tuple[str, tuple[str, str]]]] = {}
-    modules: dict[str, str] = {}
+    per_file: dict[tuple[str, str], list[tuple[str, tuple[str, str]]]] = {}
+    module_of: dict[tuple[str, str], str] = {}
     for key in sorted(decls):
         if key[1] in SKIPPED_NAMES:
             continue
@@ -1822,39 +1823,34 @@ def emit(args, universe, public, decls, kotlin_names) -> int:
         if decl.kind in ("const", "function", "class") and name in emitted_names:
             continue
         emitted_names.add(name)
+        package = ktjs_emitter.kotlin_package(key[0])
         file_name = ktjs_emitter.kotlin_file_name(key[0])
-        modules.setdefault(file_name, module_for(key[0]))
-        per_file.setdefault(file_name, []).append((name, key))
+        entry_key = (package, file_name)
+        modules_for_key = module_for(key[0])
+        module_of[entry_key] = modules_for_key
+        per_file.setdefault(entry_key, []).append((name, key))
 
-    # Two roots share file names (`index.d.ts`); keep the prefix in the Kotlin file name when they
-    # collide, which only happens for the entry files.
-    final_files: dict[str, list[tuple[str, tuple[str, str]]]] = {}
-    for file_name, keys in per_file.items():
-        target = file_name
-        if target in final_files:
-            target = ktjs_emitter.pascal(keys[0][1][0].split("/")[0]) + file_name
-        final_files[target] = keys
-        modules[target] = modules[file_name]
-
-    buckets = {"alias": "Aliases.kt", "enum": "Enums.kt", "union": "Unions.kt",
-               "literal": "Literals.kt", "object": "InlineObjects.kt", "tuple": "Tuples.kt"}
-    for file_name, keys in final_files.items():
+    buckets = {"alias": "Aliases.kt", "enum": "Enums.kt"}
+    for entry_key, keys in per_file.items():
+        package, file_name = entry_key
+        module = module_of[entry_key]
         has_values = any(decls[key].kind in ("const", "function", "class") for _n, key in keys)
         if not has_values:
-            entries[file_name] = (".", keys)
+            entries[entry_key] = (module, keys)
             continue
         # `@file:JsModule` only accepts external declarations, so Kotlin-level pieces (`typealias`,
-        # factory functions, the constant objects of enums) move to files without it.
-        values = [item for item in keys if decls[item[1]].kind not in ("alias", "enum")]
-        entries[file_name] = (modules[file_name], values)
-        for kind in ("alias", "enum"):
+        # factory functions, the constant objects of enums) move to files without it, one bucket
+        # pair per Kotlin package.
+        values = [item for item in keys if decls[item[1]].kind not in buckets]
+        entries[entry_key] = (module, values)
+        for kind, bucket in buckets.items():
             moved = [item for item in keys if decls[item[1]].kind == kind]
             if not moved:
                 continue
-            bucket = buckets[kind]
-            if bucket not in entries:
-                entries[bucket] = (".", [])
-            entries[bucket][1].extend(moved)
+            bucket_key = (package, bucket)
+            if bucket_key not in entries:
+                entries[bucket_key] = (".", [])
+            entries[bucket_key][1].extend(moved)
 
     # Public names that differ from the Kotlin name of their declaration: `ListTableAll` is
     # exported as `ListTable`, so a `typealias` restores the public spelling.
@@ -1867,19 +1863,31 @@ def emit(args, universe, public, decls, kotlin_names) -> int:
         aliases.append((public_name, name, decl.kind, key))
     alias_lines = ktjs_emitter.render_public_aliases(renderer, aliases)
     if alias_lines:
-        entries["PublicAliases.kt"] = (".", [])
-        renderer.extra_files["PublicAliases.kt"] = alias_lines
+        alias_key = (ktjs_emitter.KOTLIN_PACKAGE, "PublicAliases.kt")
+        entries[alias_key] = (".", [])
+        renderer.extra_files[alias_key] = alias_lines
 
     outputs = renderer.render_all(entries)
 
     out_dir = os.path.abspath(args.out)
     if os.path.isdir(out_dir):
-        for name in os.listdir(out_dir):
-            if name.endswith(".kt"):
-                os.remove(os.path.join(out_dir, name))
+        # Every generated `.kt` under the package directory (including old sub-packages) belongs to
+        # the generator; remove them so files renamed or moved by an upstream bump do not linger.
+        # `dsl/` is the hand-written layer and is left alone.
+        for dirpath, dirnames, filenames in os.walk(out_dir, topdown=True):
+            dirnames[:] = [name for name in dirnames if name != "dsl"]
+            for name in filenames:
+                if name.endswith(".kt"):
+                    os.remove(os.path.join(dirpath, name))
+        for dirpath, dirnames, filenames in os.walk(out_dir, topdown=False):
+            dirnames[:] = [name for name in dirnames if name != "dsl"]
+            if dirpath != out_dir and not os.listdir(dirpath):
+                os.rmdir(dirpath)
     os.makedirs(out_dir, exist_ok=True)
     for name, text in sorted(outputs.items()):
-        with open(os.path.join(out_dir, name), "w", encoding="utf-8", newline="\n") as handle:
+        target = os.path.join(out_dir, name)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(text)
 
     report = surface_report(decls, public, args.unresolved, renderer.fallbacks, args.version)
@@ -1897,6 +1905,14 @@ def emit(args, universe, public, decls, kotlin_names) -> int:
     return 0
 
 
+def pinned_version() -> str:
+    """The upstream npm version pinned in the root ``package.json``."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    with open(os.path.join(root, "package.json"), encoding="utf-8") as handle:
+        manifest = json.load(handle)
+    return manifest["dependencies"]["@visactor/vtable"]
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--types", required=True, help="@visactor/vtable/es")
@@ -1909,8 +1925,10 @@ def main(argv: list[str]) -> int:
         default="ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable",
     )
     parser.add_argument("--report", default="docs/development/api-surface-report.md")
-    parser.add_argument("--version", default="1.26.8")
+    parser.add_argument("--version", default=None, help="upstream version (default: package.json)")
     args = parser.parse_args(argv)
+    if args.version is None:
+        args.version = pinned_version()
 
     universe = build_universe(args)
     entries = [universe.entries[prefix] for prefix in universe.roots]

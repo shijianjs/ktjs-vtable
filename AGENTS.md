@@ -22,10 +22,12 @@ wrapper：`@visactor/vtable`（表格主体）与 `@visactor/vtable-editors`（�
 React / Vue / OpenInula 绑定明确不做。类型声明由上游自己的 `.d.ts` 生成（`scripts/generate-api.py`），
 日常构造走手写薄 DSL（`.../vtable/dsl/`）。
 
-- 生成目录 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` 禁止手改：生成器每次先删掉
-  那里的全部 `*.kt`。手写代码放 `dsl/` 子包。
+- 生成目录 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` 禁止手改：生成器每次清掉
+  除 `dsl/` 外的全部 `*.kt`，并按上游 `@visactor/vtable/es` 的目录划分 Kotlin 子包
+  （`core`、`components`、`tsTypes`、`bodyHelper`、`headerHelper` 等，连字符目录转小驼峰；
+  `@visactor/vtable-editors` 落在 `editors` 包）。手写代码放 `dsl/` 子包。
 - 上游版本统一在根 `package.json`；`ktjs-vtable/build.gradle.kts` 的 `upstreamVersion` / `editorsVersion`
-  从那里读。版本形如 `1.26.8-kt.1`。
+  从那里读。版本形如 `1.26.9-kt.1`。
 - 重新生成：
 
   ```powershell
@@ -36,7 +38,7 @@ React / Vue / OpenInula 绑定明确不做。类型声明由上游自己的 `.d.
   规则与理由见 `docs/development/technical-decisions.md`，生成结果的缺口见
   `docs/development/api-surface-report.md`。
 
-- `ktjs-vtable`：发布模块，也是示例模块（一个 npm 包、一个 Gradle 模块、一个 Kotlin 包）。
+- `ktjs-vtable`：发布模块（一个 Gradle 模块，Kotlin 子包镜像上游目录）。
   `version = {上游 npm 版本}-kt.{修订号}`。
 - `demo`：演示页，发布在 Pages 的 `/demo/`，不发布到 Maven、也不进入 Dokka。
 - `docs`：文档站，也是 Pages 的主体。它同样是 Kotlin/JS 模块——站点配置与侧边栏是 Kotlin、页面是
@@ -207,7 +209,7 @@ Gradle 9 / JDK 25。升级时注意 2.0 的插件 ID 是 `dev.detekt`，规则�
   指到国内镜像：设环境变量 `PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright/`
   （**就用这个地址**；`https://cdn.npmmirror.com/binaries/playwright` 看似可用、实测会直接报错，别用）。
   先 `./gradlew --stop` 让新 daemon 继承变量，再跑安装任务，实测 20 多秒装完。
-  `kotlinInstallPlaywrightBrowsers` 是 `DefaultTask`、内部用 `ExecOperations` 起 node，任务本身不接受
+  `kotlinInstallPlaywrightChromium` 是 `DefaultTask`、内部用 `ExecOperations` 起 node，任务本身不接受
   `environment` 配置，所以只能靠环境变量注入，不能用 `init.d` 脚本改任务。**只在本机生效，不要提交到仓库，
   也不要写进工作流——CI 走官方源。**
 - 大文件或网络盘上 Gradle 的文件监听可能漏掉改动，`compileTestKotlinJs` 会误报 UP-TO-DATE；本机加
@@ -586,6 +588,14 @@ klibs.io 从 Maven Central 与 GitHub 自动抓取，无需提交元数据文件
   `host.clientWidth >= 200`。
 - 换语言 / 换主题都要**重建**表格：列标题、分组标题、主题 token 都在构造时烘进画布，没有可改的节点。
   顺序固定为 `table.release()` → `table = null` → `host.replaceChildren()` → `createOnceMounted()`。
+- **VTable 的样式要搬进 shadow DOM**：上游把 `vtable-style-styleSheet` / `vtable-menu-styleSheet` /
+  `vtable-tooltip-styleSheet` 注入 `document.head`，而 demo 页面级内容在 `ktjs-demo-page` 的 shadow root 里，
+  全局 CSS 进不去——`.vtable .input-container` 不再是 `position: absolute`，会把 canvas 顶下一行并溢出
+  固定高度的宿主（demo 的“布局错位”就是这个）。`demo/page/VTableStyles.kt` 在 `createOnceMounted()` 里把
+  已注入的 `<style>` 复制进宿主所在的 shadow root，不要手抄 VTable 的 CSS。
+- 透视表维度/指标对象的键是 `dimensionKey` / `indicatorKey`，聚合规则在 `dataConfig.aggregationRules`
+  （`indicatorKey` + `field` + `aggregationType`）；写成 `field` 或把 `aggregationType` 放在 indicator 上
+  会让表格只剩表头。
 - `listTableOptions { … }` 的 `theme` 是 `ITableThemeDefine?`；在收块里写 `this.theme = VTable.themeOr(name)`
   时**不要**再给页面加一个叫 `theme` 的字段——收块的隐式接收者会先命中它，参数类型立刻对不上（KT 报
   `ITableThemeDefine?` 传给 `String`）。页面里的字段叫 `themeName`。
@@ -593,7 +603,7 @@ klibs.io 从 Maven Central 与 GitHub 自动抓取，无需提交元数据文件
   Playwright 驱动打包后的 `demo/build/dist/js/productionExecutable`，`DemoServer` 用 Hutool 的
   `SimpleServer` 在测试 JVM 内提供静态文件。运行 `./gradlew :demo:e2eTest`；它不在 `check` 里，CI 在
   `pagesSite` 之后单独执行。`jvmTest` 本身被禁用，避免 `build` / `check` 依赖浏览器。Playwright 与
-  Chromium 复用第一个 wrapper 模块的 `kotlinInstallPlaywrightBrowsers`，因此
+  Chromium 复用第一个 wrapper 模块的 `kotlinInstallPlaywrightChromium`，因此
   `com.microsoft.playwright:playwright` 的版本必须与 KGP 安装的 npm `playwright` 一致（当前都是
   1.61.0），升级 KGP 后若浏览器版本不匹配，重新跑安装任务。
 - 端到端断言用的选择器都在 shadow 树里（Playwright 的 CSS 能穿 shadow，`document.querySelector` 不能）：
@@ -605,18 +615,6 @@ klibs.io 从 Maven Central 与 GitHub 自动抓取，无需提交元数据文件
   `@docusaurus/theme-mermaid` 里 `if (__DOCUSAURUS_MERMAID_LAYOUT_ELK_ENABLED__)` 这个守卫就不再是死代码，
   webpack 会去解析那个**故意没装**的可选 peer `@mermaid-js/layout-elk`，`docusaurusBuild` 停在
   `Can't resolve '@mermaid-js/layout-elk'`（派生项目加 mermaid 主题时踩过）。顺带产物也不再降级到 ES5。
-- mermaid 的节点 tooltip 还需要 `d3-transition`：`clientModules` 里那条 `../../node_modules/d3-transition`
-  是**副作用导入**，它给 d3 selection 挂上 `transition()`。mermaid 只是通过 `d3` 的 re-export 碰到它，而 `d3`
-  声明了 `sideEffects: false`，webpack 会把该模块摇掉，于是鼠标移到流程图节点上抛
-  `tooltipElem.transition is not a function`（派生项目踩过）。路径相对**站点目录**
-  （`<root>/build/js/docusaurus/<模块>`），这个布局由 Gradle 插件固定。
-- 端到端测试是 `demo` 的 JVM 目标里的 Playwright JUnit 5 套件（`demo/src/jvmTest/kotlin/demo/e2e`）：
-  Playwright 驱动打包后的 `demo/build/dist/js/productionExecutable`，`DemoServer` 用 Hutool 的
-  `SimpleServer` 在测试 JVM 内提供静态文件。运行 `./gradlew :demo:e2eTest`；它不在 `check` 里，CI 在
-  `pagesSite` 之后单独执行。`jvmTest` 本身被禁用，避免 `build` / `check` 依赖浏览器。Playwright 与
-  Chromium 复用第一个 wrapper 模块的 `kotlinInstallPlaywrightBrowsers`，因此
-  `com.microsoft.playwright:playwright` 的版本必须与 KGP 安装的 npm `playwright` 一致（当前都是
-  1.61.0），升级 KGP 后若浏览器版本不匹配，重新跑安装任务。
 - `./gradlew pagesSite` 把文档站、demo 与 `build/dokka/html` 组装到 `build/pages`：文档站在根目录，
   演示页在 `demo/`，API 文档在 `api/`。演示页内部链接使用相对路径，所以挪到子目录不影响它；文档站要跳
   出去的两个地址是绝对的（相对路径会落到 locale 前缀下）。

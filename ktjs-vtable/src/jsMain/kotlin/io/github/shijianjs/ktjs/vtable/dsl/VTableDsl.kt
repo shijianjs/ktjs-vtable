@@ -1,15 +1,15 @@
 package io.github.shijianjs.ktjs.vtable.dsl
 
-import io.github.shijianjs.ktjs.vtable.ColumnDefine
-import io.github.shijianjs.ktjs.vtable.ColumnsDefine
 import io.github.shijianjs.ktjs.vtable.DEFAULT
-import io.github.shijianjs.ktjs.vtable.ITableThemeDefine
 import io.github.shijianjs.ktjs.vtable.ITableThemeDefineOrString
-import io.github.shijianjs.ktjs.vtable.ListTableConstructorOptions
-import io.github.shijianjs.ktjs.vtable.PivotChartConstructorOptions
-import io.github.shijianjs.ktjs.vtable.PivotTableConstructorOptions
-import io.github.shijianjs.ktjs.vtable.TableTheme
 import io.github.shijianjs.ktjs.vtable.of
+import io.github.shijianjs.ktjs.vtable.themes.TableTheme
+import io.github.shijianjs.ktjs.vtable.tsTypes.ITableThemeDefine
+import io.github.shijianjs.ktjs.vtable.tsTypes.ListTableConstructorOptions
+import io.github.shijianjs.ktjs.vtable.tsTypes.PivotChartConstructorOptions
+import io.github.shijianjs.ktjs.vtable.tsTypes.PivotTableConstructorOptions
+import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define.ColumnDefine
+import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define.ColumnsDefine
 import js.objects.unsafeJso
 import kotlin.js.JsAny
 import kotlin.js.unsafeCast

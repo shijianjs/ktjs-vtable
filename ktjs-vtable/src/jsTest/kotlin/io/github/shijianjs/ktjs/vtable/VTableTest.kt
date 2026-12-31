@@ -1,6 +1,12 @@
 package io.github.shijianjs.ktjs.vtable
 
 import io.github.shijianjs.ktjs.vtable.dsl.*
+import io.github.shijianjs.ktjs.vtable.editors.IEditor
+import io.github.shijianjs.ktjs.vtable.editors.InputEditor
+import io.github.shijianjs.ktjs.vtable.tsTypes.IPivotTableDataConfig
+import io.github.shijianjs.ktjs.vtable.tsTypes.ITableThemeDefine
+import io.github.shijianjs.ktjs.vtable.tsTypes.StandardOrAdaptiveOrAutoWidths
+import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define.GroupColumnDefine
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -13,17 +19,26 @@ import web.dom.document
 import web.html.HTMLElement
 import web.html.HtmlTagName
 
-/** The pivot options take dimension this object; only the fields a test needs are typed. */
+/** The pivot options take dimension objects keyed by `dimensionKey`. */
 private external interface TestPivotDimension {
-    var field: String
+    var dimensionKey: String
     var title: String?
 }
 
-/** The same for indicators: the field, the label and the upstream aggregation name. */
+/** Indicators are keyed by `indicatorKey`; the aggregation lives in `dataConfig`. */
 private external interface TestPivotIndicator {
-    var field: String
+    var indicatorKey: String
     var title: String?
-    var aggregationType: String?
+}
+
+private external interface TestAggregationRule {
+    var indicatorKey: String
+    var field: String
+    var aggregationType: String
+}
+
+private external interface TestPivotDataConfig {
+    var aggregationRules: Array<TestAggregationRule>
 }
 
 /**
@@ -132,19 +147,26 @@ class VTableTest {
                 row("region" to "East", "category" to "A", "sales" to 120.0),
                 row("region" to "West", "category" to "A", "sales" to 150.0),
             )
-            rows = arrayOf<JsAny>(unsafeJso<TestPivotDimension> { field = "region"; title = "Region" })
-            columns = arrayOf<JsAny>(unsafeJso<TestPivotDimension> { field = "category"; title = "Category" })
+            rows = arrayOf<JsAny>(unsafeJso<TestPivotDimension> { dimensionKey = "region"; title = "Region" })
+            columns = arrayOf<JsAny>(unsafeJso<TestPivotDimension> { dimensionKey = "category"; title = "Category" })
             indicators = arrayOf<JsAny>(
-                unsafeJso<TestPivotIndicator> {
-                    field = "sales"
-                    title = "Sales"
-                    aggregationType = "SUM"
-                },
+                unsafeJso<TestPivotIndicator> { indicatorKey = "sales"; title = "Sales" },
             )
+            dataConfig = unsafeJso<TestPivotDataConfig> {
+                aggregationRules = arrayOf(
+                    unsafeJso<TestAggregationRule> {
+                        indicatorKey = "sales"
+                        field = "sales"
+                        aggregationType = "SUM"
+                    },
+                )
+            }.unsafeCast<IPivotTableDataConfig>()
         }
         val table = PivotTable(host, options)
 
         assertNotNull(table, "the pivot table constructs from the typed options")
+        assertTrue(table.getLayoutRowTreeCount() > 0, "the row dimension has a header tree")
+        assertTrue(table.getLayoutColumnTreeCount() > 0, "the column dimension has a header tree")
 
         table.release()
         cleanup(host)

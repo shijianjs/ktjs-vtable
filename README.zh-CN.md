@@ -45,10 +45,10 @@ val table = ListTable(container, listTableOptions {
 
 | 模块 | npm 包 | wrapper 版本 |
 | --- | --- | --- |
-| [ktjs-vtable](ktjs-vtable/README.zh-CN.md) | `@visactor/vtable`、`@visactor/vtable-editors` | `1.26.8-kt.1` |
+| [ktjs-vtable](ktjs-vtable/README.zh-CN.md) | `@visactor/vtable`、`@visactor/vtable-editors` | `1.26.9-kt.1` |
 
-核心包和编辑器包上游版本一致、发版节奏一致，因此共用一个 Gradle 模块与一个 Kotlin 包
-（`io.github.shijianjs.ktjs.vtable`），沿用的是其它 `ktjs-*` 封装的既有做法。
+核心包和编辑器包上游版本一致、发版节奏一致，因此共用一个 Gradle 模块；模块内的 Kotlin 子包镜像上游目录
+（`core`、`tsTypes`、`editors` 等），沿用的是其它 `ktjs-*` 封装的既有做法。
 
 ## 版本约定
 
@@ -65,7 +65,7 @@ Gradle 从这两份文件推导基础版本和 `npm(...)` 依赖：
 ## 生成的声明
 
 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` 是生成目录，不要手改。生成器读取两个
-npm 包的 `.d.ts`，按上游模块一个文件地输出 Kotlin 声明，外加联合类型、字面量常量与 API 面报告：
+npm 包的 `.d.ts`，按上游目录划分子包并给每个上游模块输出一个 Kotlin 文件，外加联合类型、字面量常量与 API 面报告：
 
 ```bash
 python scripts/generate-api.py \

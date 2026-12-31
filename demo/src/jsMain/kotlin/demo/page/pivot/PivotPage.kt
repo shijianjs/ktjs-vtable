@@ -1,5 +1,6 @@
 package demo.page.pivot
 
+import demo.page.installVTableStyles
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -8,12 +9,14 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
-import io.github.shijianjs.ktjs.vtable.BaseTable
+import io.github.shijianjs.ktjs.vtable.core.BaseTable
 import io.github.shijianjs.ktjs.vtable.PivotTable
-import io.github.shijianjs.ktjs.vtable.StandardOrAdaptiveOrAutoWidths
+import io.github.shijianjs.ktjs.vtable.tsTypes.StandardOrAdaptiveOrAutoWidths
 import io.github.shijianjs.ktjs.vtable.dsl.pivotTableOptions
 import io.github.shijianjs.ktjs.vtable.dsl.records
 import io.github.shijianjs.ktjs.vtable.dsl.row
+import io.github.shijianjs.ktjs.vtable.tsTypes.IPivotTableDataConfig
+import kotlin.js.unsafeCast
 import js.objects.unsafeJso
 import kotlin.js.JsAny
 import web.animations.requestAnimationFrame
@@ -24,14 +27,23 @@ import demo.dataTableAttr
 
 /** Upstream pivot options take dimension/indicator objects; only the fields the demo uses are typed. */
 private external interface PivotDimension {
-    var field: String
+    var dimensionKey: String
     var title: String?
 }
 
 private external interface PivotIndicator {
-    var field: String
+    var indicatorKey: String
     var title: String?
-    var aggregationType: String?
+}
+
+private external interface PivotAggregationRule {
+    var indicatorKey: String
+    var field: String
+    var aggregationType: String
+}
+
+private external interface PivotDataConfig {
+    var aggregationRules: Array<PivotAggregationRule>
 }
 
 /**
@@ -74,6 +86,7 @@ internal class PivotPage : DemoPage() {
             requestAnimationFrame { _ -> createOnceMounted() }
             return
         }
+        installVTableStyles(host)
         table = PivotTable(host, options())
     }
 
@@ -84,20 +97,42 @@ internal class PivotPage : DemoPage() {
             row("region" to pivotTexts.current.west, "category" to pivotTexts.current.categoryA, "sales" to 150.0, "profit" to 42.0),
             row("region" to pivotTexts.current.west, "category" to pivotTexts.current.categoryB, "sales" to 60.0, "profit" to 12.0),
         )
-        rows = arrayOf<JsAny>(unsafeJso<PivotDimension> { field = "region"; title = pivotTexts.current.dimRegion })
-        columns = arrayOf<JsAny>(unsafeJso<PivotDimension> { field = "category"; title = pivotTexts.current.dimCategory })
-        indicators = arrayOf<JsAny>(
-            unsafeJso<PivotIndicator> {
-                field = "sales"
-                title = pivotTexts.current.indSales
-                aggregationType = "SUM"
-            },
-            unsafeJso<PivotIndicator> {
-                field = "profit"
-                title = pivotTexts.current.indProfit
-                aggregationType = "SUM"
+        rows = arrayOf<JsAny>(
+            unsafeJso<PivotDimension> {
+                dimensionKey = "region"
+                title = pivotTexts.current.dimRegion
             },
         )
+        columns = arrayOf<JsAny>(
+            unsafeJso<PivotDimension> {
+                dimensionKey = "category"
+                title = pivotTexts.current.dimCategory
+            },
+        )
+        indicators = arrayOf<JsAny>(
+            unsafeJso<PivotIndicator> {
+                indicatorKey = "sales"
+                title = pivotTexts.current.indSales
+            },
+            unsafeJso<PivotIndicator> {
+                indicatorKey = "profit"
+                title = pivotTexts.current.indProfit
+            },
+        )
+        dataConfig = unsafeJso<PivotDataConfig> {
+            aggregationRules = arrayOf(
+                unsafeJso<PivotAggregationRule> {
+                    indicatorKey = "sales"
+                    field = "sales"
+                    aggregationType = "SUM"
+                },
+                unsafeJso<PivotAggregationRule> {
+                    indicatorKey = "profit"
+                    field = "profit"
+                    aggregationType = "SUM"
+                },
+            )
+        }.unsafeCast<IPivotTableDataConfig>()
         widthMode = StandardOrAdaptiveOrAutoWidths.standard
     }
 

@@ -1,6 +1,6 @@
 # TODO
 
-## VTable 1.26.8 Kotlin/JS 封装
+## VTable 1.26.9 Kotlin/JS 封装
 
 把 VisActor VTable 的开源（MIT）部分封装成 Kotlin/JS external 声明，配双语 demo 与双语文档站，
 通过 GitHub Pages 发布文档 / demo / API 三件套，并接入 Maven Central 发布流程。

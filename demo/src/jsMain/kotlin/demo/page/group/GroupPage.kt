@@ -1,5 +1,6 @@
 package demo.page.group
 
+import demo.page.installVTableStyles
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -8,9 +9,9 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
-import io.github.shijianjs.ktjs.vtable.BaseTable
+import io.github.shijianjs.ktjs.vtable.core.BaseTable
 import io.github.shijianjs.ktjs.vtable.ListTable
-import io.github.shijianjs.ktjs.vtable.StandardOrAdaptiveOrAutoWidths
+import io.github.shijianjs.ktjs.vtable.tsTypes.StandardOrAdaptiveOrAutoWidths
 import io.github.shijianjs.ktjs.vtable.dsl.columns
 import io.github.shijianjs.ktjs.vtable.dsl.groupColumn
 import io.github.shijianjs.ktjs.vtable.dsl.listTableOptions
@@ -63,6 +64,7 @@ internal class GroupPage : DemoPage() {
             requestAnimationFrame { _ -> createOnceMounted() }
             return
         }
+        installVTableStyles(host)
         table = ListTable(host, options())
     }
 

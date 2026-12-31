@@ -1,5 +1,6 @@
 package demo.page.edit
 
+import demo.page.installVTableStyles
 import demo.page.samples.people
 import demo.page.samples.toRecords
 import demo.dataTableAttr
@@ -12,11 +13,11 @@ import io.github.shijianjs.ktjs.dom.i18n.Lang
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
-import io.github.shijianjs.ktjs.vtable.BaseTable
-import io.github.shijianjs.ktjs.vtable.IEditor
-import io.github.shijianjs.ktjs.vtable.InputEditor
+import io.github.shijianjs.ktjs.vtable.core.BaseTable
+import io.github.shijianjs.ktjs.vtable.editors.IEditor
+import io.github.shijianjs.ktjs.vtable.editors.InputEditor
 import io.github.shijianjs.ktjs.vtable.ListTable
-import io.github.shijianjs.ktjs.vtable.StandardOrAdaptiveOrAutoWidths
+import io.github.shijianjs.ktjs.vtable.tsTypes.StandardOrAdaptiveOrAutoWidths
 import io.github.shijianjs.ktjs.vtable.dsl.columns
 import io.github.shijianjs.ktjs.vtable.dsl.listTableOptions
 import io.github.shijianjs.ktjs.vtable.dsl.records
@@ -74,6 +75,7 @@ internal class EditPage : DemoPage() {
             requestAnimationFrame { _ -> createOnceMounted() }
             return
         }
+        installVTableStyles(host)
         table = ListTable(host, options())
     }
 

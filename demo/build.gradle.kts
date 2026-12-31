@@ -121,7 +121,7 @@ tasks.named("jsProcessResources") {
 //
 // The suite lives in `src/jvmTest`, so the demo stays one KMP module instead of carrying a second
 // Gradle project. It uses Playwright's official JUnit 5 integration plus Hutool's SimpleServer for
-// the static bundle, and reuses the Chromium that `kotlinInstallPlaywrightBrowsers` installs for
+// the static bundle, and reuses the Chromium that `kotlinInstallPlaywrightChromium` installs for
 // the Kotlin/JS browser tests (hence the pinned Playwright version in the dependencies).
 // `jvmTest` itself is disabled to keep `build`/`check` browser-free; this dedicated task runs the
 // same test compilation on demand.
@@ -135,7 +135,7 @@ tasks.register<Test>("e2eTest") {
     dependsOn("jsBrowserDistribution")
     // The Chromium is installed for the Kotlin/JS browser tests of the wrapper module, and this suite
     // reuses it. A derived project points this at its own first published module.
-    dependsOn(":ktjs-vtable:kotlinInstallPlaywrightBrowsers")
+    dependsOn(":ktjs-vtable:kotlinInstallPlaywrightChromium")
 
     testClassesDirs = jvmE2eCompilation.output.classesDirs
     classpath = files(jvmE2eCompilation.output.allOutputs, jvmE2eCompilation.runtimeDependencyFiles)

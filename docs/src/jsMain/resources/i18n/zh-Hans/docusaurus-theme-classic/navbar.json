@@ -3,10 +3,6 @@
     "message": "ktjs-vtable",
     "description": "The title in the navbar"
   },
-  "item.label.Docs": {
-    "message": "文档",
-    "description": "Navbar item with label Docs"
-  },
   "item.label.Demo": {
     "message": "演示",
     "description": "Navbar item with label Demo"
@@ -18,5 +14,13 @@
   "item.label.GitHub": {
     "message": "GitHub",
     "description": "Navbar item with label GitHub"
+  },
+  "item.label.User guide": {
+    "message": "用户指南",
+    "description": "Navbar item with label User guide"
+  },
+  "item.label.Development": {
+    "message": "开发文档",
+    "description": "Navbar item with label Development"
   }
 }
