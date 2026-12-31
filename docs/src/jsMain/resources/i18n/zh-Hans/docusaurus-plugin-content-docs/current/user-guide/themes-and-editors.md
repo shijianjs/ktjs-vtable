@@ -8,10 +8,10 @@ title: 主题与编辑器
 ```mermaid
 flowchart LR
     THEME["VTable.theme / themeOr / registerTheme"] --> OPT["options.theme"]
-    EDITOR["editor("input", InputEditor)"] --> OPT
-    COL["列上 editor = "input""] --> OPT
+    EDITOR["editor('input', InputEditor)"] --> OPT
+    COL["列上 editor = 'input'"] --> OPT
     OPT --> TBL["ListTable / PivotTable"]
-    TBL --> EV["table.on("click_cell") 等上游事件名"]
+    TBL --> EV["table.on('click_cell') 等上游事件名"]
     EV --> CB["回调收到 JsAny 事件对象，按事件名 cast"]
 ```
 
