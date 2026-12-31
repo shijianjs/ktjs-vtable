@@ -15,10 +15,10 @@ import io.github.shijianjs.ktjs.vtable.dsl.columns
 import io.github.shijianjs.ktjs.vtable.dsl.listTableOptions
 import io.github.shijianjs.ktjs.vtable.dsl.textColumn
 import io.github.shijianjs.ktjs.vtable.gantt.Gantt
-import io.github.shijianjs.ktjs.vtable.gantt.GanttConstructorOptions
-import io.github.shijianjs.ktjs.vtable.gantt.GanttConstructorOptionsTimelineHeaderOptions
-import io.github.shijianjs.ktjs.vtable.gantt.IGridVerticalLineDependenceOnTimeScales
-import io.github.shijianjs.ktjs.vtable.gantt.ITimelineScale
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.GanttConstructorOptions
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.GanttConstructorOptionsTimelineHeaderOptions
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.IGridVerticalLineDependenceOnTimeScales
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.ITimelineScale
 import js.objects.unsafeJso
 import kotlin.js.JsAny
 import kotlin.js.unsafeCast

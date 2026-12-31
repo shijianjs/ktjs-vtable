@@ -23,11 +23,10 @@ wrapper：`@visactor/vtable`（表格主体）及 `-editors` / `-export` / `-sea
 自己的 `.d.ts` 生成（`scripts/generate-api.py`），日常构造走手写薄 DSL（`.../vtable/dsl/`）。
 
 - 生成目录 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` 禁止手改：生成器每次清掉
-  除 `dsl/` 外的全部 `*.kt`，并按上游目录划分 Kotlin 子包。核心包 `@visactor/vtable/es` 镜像上游目录
-  （`core`、`components`、`tsTypes`、`bodyHelper`、`headerHelper` 等，连字符目录转小驼峰）；
-  `-editors` / `-export` / `-search` / `-plugins` / `-gantt` / `-sheet` / `-calendar` 各占一个扁平的
-  Kotlin 子包（`editors`、`export`、`search`、`plugins`、`gantt`、`sheet`、`calendar`），同包内重名文件用
-  上游目录段前缀消歧。手写代码放 `dsl/` 子包。
+  除 `dsl/` 外的全部 `*.kt`，并按上游目录划分 Kotlin 子包。8 个 npm 包各占一个根 Kotlin 包
+  （核心即基础包，`editors` / `export` / `search` / `plugins` / `gantt` / `sheet` / `calendar`），
+  包内的上游目录树**逐级镜像**成子包（如 `plugins.filter`、`gantt.scenegraph`、`sheet.components`、
+  `export.csv`；连字符目录转小驼峰，驼峰目录保留原拼写）。手写代码放 `dsl/` 子包。
 - 上游版本统一在根 `package.json`；`ktjs-vtable/build.gradle.kts` 从那里读版本并声明全部 8 个 npm 依赖。
   版本形如 `1.26.9-kt.1`。
 - 重新生成：

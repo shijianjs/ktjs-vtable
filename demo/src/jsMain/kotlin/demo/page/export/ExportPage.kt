@@ -23,9 +23,9 @@ import io.github.shijianjs.ktjs.vtable.dsl.columns
 import io.github.shijianjs.ktjs.vtable.dsl.listTableOptions
 import io.github.shijianjs.ktjs.vtable.dsl.records
 import io.github.shijianjs.ktjs.vtable.dsl.textColumn
-import io.github.shijianjs.ktjs.vtable.export.IVTable
-import io.github.shijianjs.ktjs.vtable.export.downloadCsv
-import io.github.shijianjs.ktjs.vtable.export.exportVTableToCsv
+import io.github.shijianjs.ktjs.vtable.export.csv.IVTable
+import io.github.shijianjs.ktjs.vtable.export.util.downloadCsv
+import io.github.shijianjs.ktjs.vtable.export.csv.exportVTableToCsv
 import io.github.shijianjs.ktjs.vtable.tsTypes.StandardOrAdaptiveOrAutoWidths
 import kotlin.js.unsafeCast
 import web.animations.requestAnimationFrame

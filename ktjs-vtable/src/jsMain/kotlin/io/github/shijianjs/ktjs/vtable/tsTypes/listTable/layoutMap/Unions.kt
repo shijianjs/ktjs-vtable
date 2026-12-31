@@ -6,7 +6,7 @@
 package io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap
 
 import io.github.shijianjs.ktjs.vtable.core.BaseTableGlobalDropDownMenuOptions
-import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
+import io.github.shijianjs.ktjs.vtable.export.excel.CellInfoBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.Aggregation
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColumnIconOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.CustomRenderFunctionArg

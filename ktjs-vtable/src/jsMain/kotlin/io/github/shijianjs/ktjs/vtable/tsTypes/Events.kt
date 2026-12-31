@@ -9,9 +9,9 @@ import io.github.shijianjs.ktjs.vtable.components.legend.continueLegend.Continue
 import io.github.shijianjs.ktjs.vtable.dataset.FlatDataToObjectsBuildRecordOptions
 import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.event.ClipboardRangeStartOptions
-import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
-import io.github.shijianjs.ktjs.vtable.sheet.CellAddress
-import io.github.shijianjs.ktjs.vtable.sheet.CellRange
+import io.github.shijianjs.ktjs.vtable.export.excel.CellInfoBase
+import io.github.shijianjs.ktjs.vtable.sheet.tsTypes.CellAddress
+import io.github.shijianjs.ktjs.vtable.sheet.tsTypes.CellRange
 import kotlin.js.JsAny
 import web.events.Event
 import web.keyboard.KeyboardEvent

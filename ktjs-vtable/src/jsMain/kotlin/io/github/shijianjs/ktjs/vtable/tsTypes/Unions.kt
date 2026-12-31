@@ -13,12 +13,12 @@ import io.github.shijianjs.ktjs.vtable.data.CachedDataSource
 import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.editors.IEditor
 import io.github.shijianjs.ktjs.vtable.editors.RectProps
-import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
-import io.github.shijianjs.ktjs.vtable.gantt.DataSourceBase
+import io.github.shijianjs.ktjs.vtable.export.excel.CellInfoBase
+import io.github.shijianjs.ktjs.vtable.gantt.data.DataSourceBase
 import io.github.shijianjs.ktjs.vtable.layout.PivotHeaderLayoutMap
 import io.github.shijianjs.ktjs.vtable.layout.SimpleHeaderLayoutMap
 import io.github.shijianjs.ktjs.vtable.render.layout.Rect
-import io.github.shijianjs.ktjs.vtable.sheet.CellRange
+import io.github.shijianjs.ktjs.vtable.sheet.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.animation.IAnimationAppear
 import io.github.shijianjs.ktjs.vtable.tsTypes.animation.ITableAnimationOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.column.ColumnStyleOption

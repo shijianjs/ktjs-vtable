@@ -5,7 +5,7 @@
 
 package io.github.shijianjs.ktjs.vtable.tsTypes.pivotTable.dimension
 
-import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
+import io.github.shijianjs.ktjs.vtable.export.excel.CellInfoBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.column.HeaderTypeOption
 
 /**

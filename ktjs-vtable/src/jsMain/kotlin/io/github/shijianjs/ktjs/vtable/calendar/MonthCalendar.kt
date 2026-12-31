@@ -7,8 +7,12 @@
 package io.github.shijianjs.ktjs.vtable.calendar
 
 import io.github.shijianjs.ktjs.vtable.ListTableBase
-import io.github.shijianjs.ktjs.vtable.gantt.EventListenerIdBase
-import io.github.shijianjs.ktjs.vtable.gantt.EventTargetBase
+import io.github.shijianjs.ktjs.vtable.calendar.custom.CustomEventHandler
+import io.github.shijianjs.ktjs.vtable.calendar.custom.ICustomEvent
+import io.github.shijianjs.ktjs.vtable.calendar.custom.ICustomEventOptions
+import io.github.shijianjs.ktjs.vtable.calendar.custom.IEventData
+import io.github.shijianjs.ktjs.vtable.gantt.event.EventListenerIdBase
+import io.github.shijianjs.ktjs.vtable.gantt.event.EventTargetBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.ListTableConstructorOptions
 import kotlin.js.Date
 import kotlin.js.JsAny

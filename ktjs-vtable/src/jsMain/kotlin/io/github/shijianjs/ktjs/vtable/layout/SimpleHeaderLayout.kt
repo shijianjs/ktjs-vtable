@@ -11,9 +11,9 @@ import io.github.shijianjs.ktjs.vtable.data.DataSourceToggleHierarchyStateOption
 import io.github.shijianjs.ktjs.vtable.data.GridOrTree
 import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.event.ClipboardRangeStartOptions
-import io.github.shijianjs.ktjs.vtable.gantt.IRowSeriesNumber
-import io.github.shijianjs.ktjs.vtable.gantt.LayoutObjectId
-import io.github.shijianjs.ktjs.vtable.sheet.CellRange
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.IRowSeriesNumber
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.LayoutObjectId
+import io.github.shijianjs.ktjs.vtable.sheet.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.CellLocation
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldDef
 import io.github.shijianjs.ktjs.vtable.tsTypes.IListTableCellHeaderPaths

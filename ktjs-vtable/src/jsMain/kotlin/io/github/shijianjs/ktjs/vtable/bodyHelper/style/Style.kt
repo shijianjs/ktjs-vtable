@@ -7,7 +7,7 @@
 package io.github.shijianjs.ktjs.vtable.bodyHelper.style
 
 import io.github.shijianjs.ktjs.vtable.DEFAULT
-import io.github.shijianjs.ktjs.vtable.gantt.EventTargetBase
+import io.github.shijianjs.ktjs.vtable.gantt.event.EventTargetBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColorPropertyDefine
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColorsPropertyDefine
 import io.github.shijianjs.ktjs.vtable.tsTypes.CursorPropertyDefine

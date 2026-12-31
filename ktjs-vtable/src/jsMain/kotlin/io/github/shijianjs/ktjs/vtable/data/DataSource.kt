@@ -8,8 +8,8 @@ package io.github.shijianjs.ktjs.vtable.data
 
 import io.github.shijianjs.ktjs.vtable.GridOrTreeOrGridTree
 import io.github.shijianjs.ktjs.vtable.aggregator
-import io.github.shijianjs.ktjs.vtable.gantt.DataSourceBase
-import io.github.shijianjs.ktjs.vtable.gantt.EventTargetBase
+import io.github.shijianjs.ktjs.vtable.gantt.data.DataSourceBase
+import io.github.shijianjs.ktjs.vtable.gantt.event.EventTargetBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldData
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldDef

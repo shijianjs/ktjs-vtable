@@ -9,10 +9,10 @@ import io.github.shijianjs.ktjs.vtable.aggregator
 import io.github.shijianjs.ktjs.vtable.chartModule
 import io.github.shijianjs.ktjs.vtable.core.NormalOrOnlyHeaderOrOnlyBody
 import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
-import io.github.shijianjs.ktjs.vtable.gantt.IRowSeriesNumber
-import io.github.shijianjs.ktjs.vtable.gantt.LayoutObjectId
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.IRowSeriesNumber
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.LayoutObjectId
 import io.github.shijianjs.ktjs.vtable.icon
-import io.github.shijianjs.ktjs.vtable.sheet.CellRange
+import io.github.shijianjs.ktjs.vtable.sheet.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColumnSeriesNumberCellType
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldDef

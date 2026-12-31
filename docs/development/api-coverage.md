@@ -23,7 +23,7 @@
 
 | 包 | 状态 | 说明 |
 |---|---|---|
-| `@visactor/vtable` | 已完成 | 主体：`ListTable` / `PivotTable` / `PivotChart` 及其构造选项、主题、事件、工具函数；全部 8 个包合计 878 条可达声明、356 个 Kotlin 文件（子包镜像上游目录），`:ktjs-vtable:compileKotlinJs` 通过 |
+| `@visactor/vtable` | 已完成 | 主体：`ListTable` / `PivotTable` / `PivotChart` 及其构造选项、主题、事件、工具函数；全部 8 个包合计 878 条可达声明、400 个 Kotlin 文件（子包镜像上游目录），`:ktjs-vtable:compileKotlinJs` 通过 |
 | `@visactor/vtable-editors` | 已完成 | `InputEditor` / `TextAreaEditor` / `DateInputEditor` / `ListEditor`；从包根导入（上游 `exports` 只暴露 `.`），编辑器注册已在 demo 验证 |
 | `@visactor/vtable-export` | 已完成 | `exportVTableToCsv` / `exportVTableToExcel` / `downloadCsv` / `downloadExcel`，落在 `export` 子包；用真实表格导出 CSV 的浏览器测试通过 |
 | `@visactor/vtable-search` | 已完成 | `SearchComponent`，落在 `search` 子包；浏览器测试验证 `search()` 命中行 |
@@ -39,7 +39,7 @@
 
 | 事项 | 状态 | 说明 |
 |---|---|---|
-| `scripts/generate-api.py` 可重跑 | 已完成 | 读 8 个包的 `.d.ts`，输出 356 个 Kotlin 文件、878 条可达声明、631 个导出名；规则与理由见 [technical-decisions.md](technical-decisions.md) |
+| `scripts/generate-api.py` 可重跑 | 已完成 | 读 8 个包的 `.d.ts`，输出 400 个 Kotlin 文件、878 条可达声明、631 个导出名；规则与理由见 [technical-decisions.md](technical-decisions.md) |
 | Kotlin/JS 编译通过 | 已完成 | `:ktjs-vtable:compileKotlinJs` BUILD SUCCESSFUL（仅剩 inline 性能提示） |
 | detekt + 浏览器测试（`./gradlew check`） | 已完成 | `check` 通过；`VTableTest` 12 个用例在 Chromium 里造真实表格（列表、分组、主题、字面量、编辑器注册、透视表，以及 export / search / plugins / gantt / sheet / calendar 六个子包各一个 smoke 用例） |
 | API surface 报告 | 已完成 | [api-surface-report.md](api-surface-report.md)，随生成脚本更新 |

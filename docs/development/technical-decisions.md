@@ -7,12 +7,13 @@
 
 - **8 个开源 npm 包合成一个 Gradle 模块，不按 npm 包拆模块**：上游版本一致、总是一起发版，拆开只会多出
   Maven 版本与发布次数。基础包是 `io.github.shijianjs.ktjs.vtable`。
-- **核心包按上游目录镜像为子包**：`@visactor/vtable/es` 的每个目录映射为子包（`core`、`components`、
-  `tsTypes`、`bodyHelper` 等，带连字符的目录转小驼峰），子包之间由生成器按简单名自动补 import。
-- **其余子包各自一个扁平的 Kotlin 子包**：`@visactor/vtable-editors` → `editors`，`-export` → `export`，
-  `-search` → `search`，`-plugins` → `plugins`，`-gantt` → `gantt`，`-sheet` → `sheet`，`-calendar` →
-  `calendar`。这些包的 `es/` 内部目录不再展开成子包；同一包内重名的文件用上游目录段前缀消歧
-  （`export/csv/index.d.ts` → `CsvIndex.kt`、`export/excel/index.d.ts` → `ExcelIndex.kt`）。
+- **每个 npm 包一个根 Kotlin 包，其上游目录树都镜像为子包**：核心包直接落在基础包，`@visactor/vtable-editors`
+  落在 `editors`，`-export` / `-search` / `-plugins` / `-gantt` / `-sheet` / `-calendar` 分别落在
+  `export` / `search` / `plugins` / `gantt` / `sheet` / `calendar`。包内目录逐级映射成子包（例如
+  `plugins/filter/filter-engine.d.ts` → `...plugins.filter`、`gantt/scenegraph/task-bar.d.ts` →
+  `...gantt.scenegraph`、`sheet/components/vtable-sheet.d.ts` → `...sheet.components`、
+  `export/csv/index.d.ts` → `...export.csv`）；带连字符的目录转小驼峰，已经是驼峰的目录保留原拼写。
+  子包之间由生成器按简单名自动补 import。
 - **只做 MIT 包**：`react` / `vue` / `openinula` 绑定明确不做（Kotlin/JS 用不上框架组件）。
 
 ## 模块说明符（`@file:JsModule`）
@@ -26,7 +27,7 @@
 
 - **`--extra-types <root>=<dir>`**：除 `--types` 与 `--editors-types` 外，每个侧包用 `--extra-types` 传入
   包根名与它的 `es/` 目录（如 `export=build/js/node_modules/@visactor/vtable-export/es`、`gantt=...`），
-  可重复多次。包根名决定它落在哪个扁平 Kotlin 子包。
+  可重复多次。包根名决定它落在哪个根 Kotlin 包，目录仍在它下面镜像成子包。
 - **`export * from './dir'`**：目标先经 `file_key` 解析目录到 `dir/index.d.ts`，否则 `vtable-search` 这类
   只做目录重导出的入口会解析出空集合。
 - **默认导出再具名导出**：`export default class X` 记在 `ParsedFile.default_export`；后续

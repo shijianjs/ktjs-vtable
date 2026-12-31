@@ -6,8 +6,8 @@
 
 package io.github.shijianjs.ktjs.vtable.event
 
-import io.github.shijianjs.ktjs.vtable.gantt.EventListenerIdBase
-import io.github.shijianjs.ktjs.vtable.gantt.TableEventListener
+import io.github.shijianjs.ktjs.vtable.gantt.event.EventListenerIdBase
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.TableEventListener
 import kotlin.js.JsAny
 
 open external class EventTarget {

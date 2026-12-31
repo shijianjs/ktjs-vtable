@@ -9,9 +9,8 @@ title: Generator and generated declarations
 
 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` is generated from the eight npm
 packages and must not be edited. `scripts/generate-api.py` reads the `.d.ts` tree of each package and
-emits one Kotlin file per upstream module (in the sub-package that mirrors the core's directory, or in
-the package's own flat sub-package) plus shared files for unions, literal constants and the API
-surface report:
+emits one Kotlin file per upstream module (in the sub-package that mirrors its directory below the
+package root) plus shared files for unions, literal constants and the API surface report:
 
 ```bash
 python scripts/generate-api.py \
@@ -30,12 +29,12 @@ python scripts/generate-api.py \
 | --- | --- |
 | `--types` | the `.d.ts` directory of `@visactor/vtable` |
 | `--editors-types` | the `.d.ts` directory of `@visactor/vtable-editors` |
-| `--extra-types ROOT=DIR` | another wrapped package: the root name (which names its flat sub-package) and its `.d.ts` directory; repeatable |
+| `--extra-types ROOT=DIR` | another wrapped package: the root name (which names its root Kotlin package) and its `.d.ts` directory; repeatable |
 | `--emit` | write the Kotlin files (without it the script only reports) |
 | `--out` | output directory, default `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable` |
 | `--report` | where the surface report goes, default `docs/development/api-surface-report.md` |
 
-Current output: 878 reachable declarations, 631 exported names, 356 Kotlin files. The report lists the
+Current output: 878 reachable declarations, 631 exported names, 400 Kotlin files. The report lists the
 declarations that could not be expressed directly (index signatures, intersections, unresolved
 references) so the gap is visible instead of hidden.
 
@@ -54,11 +53,12 @@ flowchart LR
 
 ## Rules the generator follows
 
-- The upstream directory tree of the core becomes sub-packages (`core`, `components`, `tsTypes`,
-  `bodyHelper`, `headerHelper`, …), with hyphenated directories becoming lower-camel segments. Every
-  sibling package (`editors`, `export`, `search`, `plugins`, `gantt`, `sheet`, `calendar`) gets one
-  flat sub-package; colliding file names inside one are disambiguated by the upstream directory prefix
-  (`export/csv/index.d.ts` → `CsvIndex.kt`). Declarations in different packages import each other by
+- Every npm package is a root Kotlin package (`editors`, `export`, `search`, `plugins`, `gantt`,
+  `sheet`, `calendar`, with the core at the base package), and its upstream directory tree below that
+  becomes sub-packages (`core`, `components`, `tsTypes`, `plugins.filter`, `gantt.scenegraph`,
+  `sheet.components`, `export.csv`, …), with hyphenated directories becoming lower-camel segments and
+  already camelCased directories keeping their spelling. Colliding file names in the same directory
+  are disambiguated by numeric suffixes. Declarations in different packages import each other by
   simple name.
 - One Kotlin file per upstream module, each with `@file:JsModule` pointing at the runtime `.js` path
   (`@visactor/vtable/es/...js`). The sibling packages expose only their root in `exports`, so all of

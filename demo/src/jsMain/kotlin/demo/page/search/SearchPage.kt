@@ -25,9 +25,9 @@ import io.github.shijianjs.ktjs.vtable.dsl.columns
 import io.github.shijianjs.ktjs.vtable.dsl.listTableOptions
 import io.github.shijianjs.ktjs.vtable.dsl.records
 import io.github.shijianjs.ktjs.vtable.dsl.textColumn
-import io.github.shijianjs.ktjs.vtable.export.IVTable
-import io.github.shijianjs.ktjs.vtable.search.SearchComponent
-import io.github.shijianjs.ktjs.vtable.search.SearchComponentOption
+import io.github.shijianjs.ktjs.vtable.export.csv.IVTable
+import io.github.shijianjs.ktjs.vtable.search.searchComponent.SearchComponent
+import io.github.shijianjs.ktjs.vtable.search.searchComponent.SearchComponentOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.StandardOrAdaptiveOrAutoWidths
 import js.objects.unsafeJso
 import kotlin.js.unsafeCast

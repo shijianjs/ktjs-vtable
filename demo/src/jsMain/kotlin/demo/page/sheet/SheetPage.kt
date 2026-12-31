@@ -11,10 +11,10 @@ import io.github.shijianjs.ktjs.dom.i18n.Lang
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
-import io.github.shijianjs.ktjs.vtable.plugins.SheetDataBase
-import io.github.shijianjs.ktjs.vtable.sheet.ISheetDefine
-import io.github.shijianjs.ktjs.vtable.sheet.IVTableSheetOptions
-import io.github.shijianjs.ktjs.vtable.sheet.VTableSheet
+import io.github.shijianjs.ktjs.vtable.plugins.excelImport.SheetDataBase
+import io.github.shijianjs.ktjs.vtable.sheet.tsTypes.ISheetDefine
+import io.github.shijianjs.ktjs.vtable.sheet.tsTypes.IVTableSheetOptions
+import io.github.shijianjs.ktjs.vtable.sheet.components.VTableSheet
 import js.objects.unsafeJso
 import kotlin.js.unsafeCast
 import web.animations.requestAnimationFrame

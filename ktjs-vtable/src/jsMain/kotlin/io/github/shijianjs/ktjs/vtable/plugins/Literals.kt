@@ -22,31 +22,6 @@ object MouseleaveTableOrMouseenterCellOrMouseleaveCells {
 }
 
 /**
- * 上游字符串字面量联合：`mousedown_fill_handle`、`drag_fill_handle_end`、`dblclick_fill_handle`。
- */
-sealed external interface MousedownFillHandleOrDragFillHandleEndOrDblclickFillHandle
-
-inline fun MousedownFillHandleOrDragFillHandleEndOrDblclickFillHandle(value: String): MousedownFillHandleOrDragFillHandleEndOrDblclickFillHandle = value.unsafeCast<MousedownFillHandleOrDragFillHandleEndOrDblclickFillHandle>()
-
-object MousedownFillHandleOrDragFillHandleEndOrDblclickFillHandles {
-    inline val mousedown_fill_handle: MousedownFillHandleOrDragFillHandleEndOrDblclickFillHandle get() = MousedownFillHandleOrDragFillHandleEndOrDblclickFillHandle("mousedown_fill_handle")
-    inline val drag_fill_handle_end: MousedownFillHandleOrDragFillHandleEndOrDblclickFillHandle get() = MousedownFillHandleOrDragFillHandleEndOrDblclickFillHandle("drag_fill_handle_end")
-    inline val dblclick_fill_handle: MousedownFillHandleOrDragFillHandleEndOrDblclickFillHandle get() = MousedownFillHandleOrDragFillHandleEndOrDblclickFillHandle("dblclick_fill_handle")
-}
-
-/**
- * 上游字符串字面量联合：`copy`、`series`。
- */
-sealed external interface CopyOrSeries
-
-inline fun CopyOrSeries(value: String): CopyOrSeries = value.unsafeCast<CopyOrSeries>()
-
-object CopyOrSeriess {
-    inline val copy: CopyOrSeries get() = CopyOrSeries("copy")
-    inline val series: CopyOrSeries get() = CopyOrSeries("series")
-}
-
-/**
  * 上游字符串字面量联合：`ArrowRight`、`Tab`。
  */
 sealed external interface ArrowRightOrTab
@@ -84,22 +59,6 @@ object ContextmenuCellOrContextmenuCanvasOrPluginEvents {
 }
 
 /**
- * 上游字符串字面量联合：`sort_click`、`after_sort`、`before_init`、`initialized`、`after_update_cell_content_width`、`after_update_select_border_height`。
- */
-sealed external interface MasterDetailPluginRunTime
-
-inline fun MasterDetailPluginRunTime(value: String): MasterDetailPluginRunTime = value.unsafeCast<MasterDetailPluginRunTime>()
-
-object MasterDetailPluginRunTimes {
-    inline val sort_click: MasterDetailPluginRunTime get() = MasterDetailPluginRunTime("sort_click")
-    inline val after_sort: MasterDetailPluginRunTime get() = MasterDetailPluginRunTime("after_sort")
-    inline val before_init: MasterDetailPluginRunTime get() = MasterDetailPluginRunTime("before_init")
-    inline val initialized: MasterDetailPluginRunTime get() = MasterDetailPluginRunTime("initialized")
-    inline val after_update_cell_content_width: MasterDetailPluginRunTime get() = MasterDetailPluginRunTime("after_update_cell_content_width")
-    inline val after_update_select_border_height: MasterDetailPluginRunTime get() = MasterDetailPluginRunTime("after_update_select_border_height")
-}
-
-/**
  * 上游字符串字面量联合：`file`、`csv`、`json`、`html`。
  */
 sealed external interface FileOrCsvOrJsonOrHtml
@@ -111,38 +70,6 @@ object FileOrCsvOrJsonOrHtmls {
     inline val csv: FileOrCsvOrJsonOrHtml get() = FileOrCsvOrJsonOrHtml("csv")
     inline val json: FileOrCsvOrJsonOrHtml get() = FileOrCsvOrJsonOrHtml("json")
     inline val html: FileOrCsvOrJsonOrHtml get() = FileOrCsvOrJsonOrHtml("html")
-}
-
-/**
- * 上游字符串字面量联合：`scroll`、`icon_click`、`before_init`、`before_update_option`、`change_cell_value`、`add_record`、`delete_record`、`update_record`、`add_column`、`delete_column`。
- */
-sealed external interface FilterPluginRunTime
-
-inline fun FilterPluginRunTime(value: String): FilterPluginRunTime = value.unsafeCast<FilterPluginRunTime>()
-
-object FilterPluginRunTimes {
-    inline val scroll: FilterPluginRunTime get() = FilterPluginRunTime("scroll")
-    inline val icon_click: FilterPluginRunTime get() = FilterPluginRunTime("icon_click")
-    inline val before_init: FilterPluginRunTime get() = FilterPluginRunTime("before_init")
-    inline val before_update_option: FilterPluginRunTime get() = FilterPluginRunTime("before_update_option")
-    inline val change_cell_value: FilterPluginRunTime get() = FilterPluginRunTime("change_cell_value")
-    inline val add_record: FilterPluginRunTime get() = FilterPluginRunTime("add_record")
-    inline val delete_record: FilterPluginRunTime get() = FilterPluginRunTime("delete_record")
-    inline val update_record: FilterPluginRunTime get() = FilterPluginRunTime("update_record")
-    inline val add_column: FilterPluginRunTime get() = FilterPluginRunTime("add_column")
-    inline val delete_column: FilterPluginRunTime get() = FilterPluginRunTime("delete_column")
-}
-
-/**
- * 上游字符串字面量联合：`byValue`、`byCondition`。
- */
-sealed external interface ByValueOrByCondition
-
-inline fun ByValueOrByCondition(value: String): ByValueOrByCondition = value.unsafeCast<ByValueOrByCondition>()
-
-object ByValueOrByConditions {
-    inline val byValue: ByValueOrByCondition get() = ByValueOrByCondition("byValue")
-    inline val byCondition: ByValueOrByCondition get() = ByValueOrByCondition("byCondition")
 }
 
 /**
@@ -185,18 +112,6 @@ object SelectedCellOrSelectedClearOrMousemoveTableOrInitializeds {
 }
 
 /**
- * 上游字符串字面量联合：`cell`、`cells`。
- */
-sealed external interface CellOrCells
-
-inline fun CellOrCells(value: String): CellOrCells = value.unsafeCast<CellOrCells>()
-
-object CellOrCellss {
-    inline val cell: CellOrCells get() = CellOrCells("cell")
-    inline val cells: CellOrCells get() = CellOrCells("cells")
-}
-
-/**
  * 上游字符串字面量联合：`initialized`、`pasted_data`。
  */
 sealed external interface InitializedOrPastedData
@@ -206,18 +121,6 @@ inline fun InitializedOrPastedData(value: String): InitializedOrPastedData = val
 object InitializedOrPastedDatas {
     inline val initialized: InitializedOrPastedData get() = InitializedOrPastedData("initialized")
     inline val pasted_data: InitializedOrPastedData get() = InitializedOrPastedData("pasted_data")
-}
-
-/**
- * 上游字符串字面量联合：`undo`、`redo`。
- */
-sealed external interface UndoOrRedo
-
-inline fun UndoOrRedo(value: String): UndoOrRedo = value.unsafeCast<UndoOrRedo>()
-
-object UndoOrRedos {
-    inline val undo: UndoOrRedo get() = UndoOrRedo("undo")
-    inline val redo: UndoOrRedo get() = UndoOrRedo("redo")
 }
 
 /**

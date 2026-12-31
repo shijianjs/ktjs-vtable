@@ -18,6 +18,6 @@ open external class ListTreeStickCellPlugin {
     constructor(table: ListTableBase)
     fun updateGroupTitle()
     fun updateGroupTitleInfo()
-    fun getTitleRowsByRecordIndex(recordIndex: DoubleOrArrayDouble73, nextRecordIndex: DoubleOrArrayDouble74)
+    fun getTitleRowsByRecordIndex(recordIndex: DoubleOrArrayDouble70, nextRecordIndex: DoubleOrArrayDouble71)
     fun updateScenegraph()
 }

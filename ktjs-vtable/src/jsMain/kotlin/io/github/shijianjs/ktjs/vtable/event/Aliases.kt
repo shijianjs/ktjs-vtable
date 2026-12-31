@@ -5,7 +5,7 @@
 
 package io.github.shijianjs.ktjs.vtable.event
 
-import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
+import io.github.shijianjs.ktjs.vtable.export.excel.CellInfoBase
 import kotlin.js.JsAny
 
 external interface ClipboardRange {

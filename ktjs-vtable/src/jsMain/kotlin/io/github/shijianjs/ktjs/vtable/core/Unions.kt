@@ -7,8 +7,8 @@ package io.github.shijianjs.ktjs.vtable.core
 
 import io.github.shijianjs.ktjs.vtable.data.CachedDataSource
 import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
-import io.github.shijianjs.ktjs.vtable.gantt.DataSourceBase
-import io.github.shijianjs.ktjs.vtable.sheet.CellRange
+import io.github.shijianjs.ktjs.vtable.gantt.data.DataSourceBase
+import io.github.shijianjs.ktjs.vtable.sheet.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.MenuListItem
 import io.github.shijianjs.ktjs.vtable.tsTypes.animation.ITableAnimationOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.ColumnData

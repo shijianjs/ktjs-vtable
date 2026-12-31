@@ -9,12 +9,6 @@ import kotlin.js.Date
 import kotlin.js.JsAny
 
 /**
- * 上游内联对象类型（`ICellCustomEvent.values`）。
- */
-external interface ICellCustomEventValuesOptions {
-}
-
-/**
  * 上游内联对象类型（`Calendar.currentMonthCellRanges`）。
  */
 external interface CalendarCurrentMonthCellRangesOptions {

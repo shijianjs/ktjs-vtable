@@ -45,11 +45,11 @@ a thin DSL — the runtime code comes from the upstream packages.
 | `docs` | this documentation site, a Kotlin/JS module built with ktjs-docusaurus |
 
 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` is generated and must not be edited by
-hand. The directory tree of upstream `@visactor/vtable/es` becomes sub-packages
-(`core`, `components`, `tsTypes`, …); the other packages each get one flat sub-package
-(`editors`, `export`, `search`, `plugins`, `gantt`, `sheet`, `calendar`). The
-sibling `dsl` package is hand-written and the generator leaves it alone. How to regenerate the
-declarations is described in [Generator and generated declarations](../development/generator.md).
+hand. The directory tree of every npm package becomes sub-packages (`core`, `components`,
+`tsTypes`, … for the core; `plugins.filter`, `gantt.scenegraph`, `sheet.components`, `export.csv`, …
+for the sibling packages) under its root package. The sibling `dsl` package is hand-written and the
+generator leaves it alone. How to regenerate the declarations is described in
+[Generator and generated declarations](../development/generator.md).
 
 ```mermaid
 flowchart LR

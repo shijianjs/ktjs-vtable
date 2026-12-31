@@ -8,8 +8,8 @@ title: 生成器与生成的声明
 ## 生成的声明
 
 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` 由 8 个 npm 包生成，禁止手改。
-`scripts/generate-api.py` 读每个包的 `.d.ts` 树，给每个上游模块输出一个 Kotlin 文件（核心包放在镜像
-上游目录的子包里，其余包放在各自的扁平子包里），另外生成联合类型、字面量常量和 API 面报告：
+`scripts/generate-api.py` 读每个包的 `.d.ts` 树，给每个上游模块输出一个 Kotlin 文件（按它在包根下的目录
+镜像到对应子包），另外生成联合类型、字面量常量和 API 面报告：
 
 ```bash
 python scripts/generate-api.py \
@@ -28,12 +28,12 @@ python scripts/generate-api.py \
 | --- | --- |
 | `--types` | `@visactor/vtable` 的 `.d.ts` 目录 |
 | `--editors-types` | `@visactor/vtable-editors` 的 `.d.ts` 目录 |
-| `--extra-types ROOT=DIR` | 其它要封装的包：包根名（决定它落在哪个扁平子包）与它的 `.d.ts` 目录，可重复 |
+| `--extra-types ROOT=DIR` | 其它要封装的包：包根名（决定它的根 Kotlin 包名）与它的 `.d.ts` 目录，可重复 |
 | `--emit` | 写出 Kotlin 文件（不带时只报告） |
 | `--out` | 输出目录，默认 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable` |
 | `--report` | 报告位置，默认 `docs/development/api-surface-report.md` |
 
-当前产出：878 个可达声明、631 个导出名、356 个 Kotlin 文件。报告列出无法直接表达的声明（索引签名、
+当前产出：878 个可达声明、631 个导出名、400 个 Kotlin 文件。报告列出无法直接表达的声明（索引签名、
 交叉类型、未解析引用），让缺口是可见的而不是藏起来的。
 
 ```mermaid
@@ -51,10 +51,10 @@ flowchart LR
 
 ## 生成器遵循的规则
 
-- 核心包的上游目录树映射为子包（`core`、`components`、`tsTypes`、`bodyHelper`、`headerHelper`…），
-  带连字符的目录转成小驼峰段。其余包（`editors`、`export`、`search`、`plugins`、`gantt`、`sheet`、
-  `calendar`）各占一个扁平子包；同包内重名文件用上游目录段前缀消歧（`export/csv/index.d.ts` →
-  `CsvIndex.kt`）。不同包之间按简单名互相 import。
+- 每个 npm 包各占一个根 Kotlin 包（`editors`、`export`、`search`、`plugins`、`gantt`、`sheet`、
+  `calendar`，核心即基础包），其上游目录树在包根下逐级镜像为子包（`core`、`components`、`tsTypes`、
+  `plugins.filter`、`gantt.scenegraph`、`sheet.components`、`export.csv` 等）；带连字符的目录转小驼峰，
+  本来就是驼峰的目录保留原拼写。同一目录下重名的文件用数字后缀消歧。不同包之间按简单名互相 import。
 - 每个上游模块一个 Kotlin 文件，`@file:JsModule` 指向运行时的 `.js` 路径
   （`@visactor/vtable/es/...js`）。其余包的 `exports` 只暴露包根，所以它们的声明统一从
   `@visactor/vtable-<name>` 导入。

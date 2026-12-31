@@ -5,7 +5,7 @@
 
 package io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define
 
-import io.github.shijianjs.ktjs.vtable.gantt.HorizontalOrVertical
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.HorizontalOrVertical
 import io.github.shijianjs.ktjs.vtable.state.ColumnOrCell
 
 /**

@@ -12,27 +12,6 @@ import kotlin.js.unsafeCast
 /**
  * 上游元组类型（真数组）。
  */
-external interface AutoFillPluginRunTuple
-
-inline fun AutoFillPluginRunTuple(value0: AutoFillPluginRunOptions, value1: JsAny, value2: BaseTableAPI): AutoFillPluginRunTuple = arrayOf<JsAny>(value0, value1, value2).unsafeCast<AutoFillPluginRunTuple>()
-
-/**
- * 上游元组类型（真数组）。
- */
 external interface ExcelEditCellKeyboardPluginRunTuple
 
 inline fun ExcelEditCellKeyboardPluginRunTuple(value0: EventArg, value1: JsAny, value2: BaseTableAPI): ExcelEditCellKeyboardPluginRunTuple = arrayOf<JsAny>(value0, value1, value2).unsafeCast<ExcelEditCellKeyboardPluginRunTuple>()
-
-/**
- * 上游元组类型（真数组）。
- */
-external interface HistoryPluginRunTuple
-
-inline fun HistoryPluginRunTuple(value0: JsAny, value1: JsAny, value2: BaseTableAPI): HistoryPluginRunTuple = arrayOf<JsAny>(value0, value1, value2).unsafeCast<HistoryPluginRunTuple>()
-
-/**
- * 上游元组类型（真数组）。
- */
-external interface DetailTableOptionsMarginTuple
-
-inline fun DetailTableOptionsMarginTuple(value0: Double, value1: Double): DetailTableOptionsMarginTuple = arrayOf<JsAny>(value0, value1).unsafeCast<DetailTableOptionsMarginTuple>()

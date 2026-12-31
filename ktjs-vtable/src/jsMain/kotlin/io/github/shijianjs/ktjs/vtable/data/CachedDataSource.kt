@@ -6,7 +6,7 @@
 
 package io.github.shijianjs.ktjs.vtable.data
 
-import io.github.shijianjs.ktjs.vtable.gantt.DataSourceBase
+import io.github.shijianjs.ktjs.vtable.gantt.data.DataSourceBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
 import io.github.shijianjs.ktjs.vtable.tsTypes.IListTableDataConfig
 import io.github.shijianjs.ktjs.vtable.tsTypes.IPagination

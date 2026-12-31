@@ -6,8 +6,8 @@
 
 package io.github.shijianjs.ktjs.vtable.event
 
-import io.github.shijianjs.ktjs.vtable.gantt.EventListenerIdBase
-import io.github.shijianjs.ktjs.vtable.gantt.EventTargetBase
+import io.github.shijianjs.ktjs.vtable.gantt.event.EventListenerIdBase
+import io.github.shijianjs.ktjs.vtable.gantt.event.EventTargetBase
 import kotlin.js.JsAny
 import kotlin.js.JsName
 

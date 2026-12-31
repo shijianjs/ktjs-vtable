@@ -2,10 +2,9 @@
 
 Kotlin/JS wrapper for the open-source, MIT licensed packages of
 [VisActor VTable](https://github.com/VisActor/VTable) 1.26.9: `@visactor/vtable`, `-editors`, `-export`,
-`-search`, `-plugins`, `-gantt`, `-sheet` and `-calendar`. One Gradle module; the core's Kotlin
-sub-packages mirror the upstream directories (`core`, `tsTypes`, `components`, …), while every other
-package gets one flat sub-package (`editors`, `export`, `search`, `plugins`, `gantt`, `sheet`,
-`calendar`), with 356 generated files.
+`-search`, `-plugins`, `-gantt`, `-sheet` and `-calendar`. One Gradle module; each npm package is a
+root Kotlin package and its upstream directory tree is mirrored as sub-packages (`core`, `tsTypes`,
+`plugins.filter`, `gantt.scenegraph`, `sheet.components`, `export.csv`, …), with 400 generated files.
 
 The React / Vue / OpenInula bindings are deliberately excluded.
 
@@ -50,16 +49,19 @@ Options are `external interface`s built with `unsafeJso` or the DSL helpers; str
 | `…vtable.tsTypes` | constructor options, theme types and other type declarations |
 | `…vtable.tsTypes.listTable.define` | `ColumnDefine`, `TextColumnDefine`, `GroupColumnDefine`, … |
 | `…vtable.editors` | `InputEditor`, `TextAreaEditor`, `DateInputEditor`, `ListEditor`, `IEditor` |
-| `…vtable.export` | `exportVTableToCsv`, `exportVTableToExcel`, `downloadCsv`, `downloadExcel`, `IVTable` |
-| `…vtable.search` | `SearchComponent`, `SearchComponentOption` |
-| `…vtable.plugins` | `TableExportPlugin`, `ContextMenuPlugin`, `HistoryPlugin`, `FilterPlugin`, … |
-| `…vtable.gantt` | `Gantt`, `GanttConstructorOptions`, `ITimelineScale`, … |
-| `…vtable.sheet` | `VTableSheet`, `IVTableSheetOptions`, `ISheetDefine`, … |
-| `…vtable.calendar` | `Calendar`, `CalendarConstructorOptions`, … |
+| `…vtable.export.csv` / `…vtable.export.excel` / `…vtable.export.util` | `exportVTableToCsv`, `exportVTableToExcel`, `downloadCsv`, `downloadExcel` |
+| `…vtable.search.searchComponent` | `SearchComponent`, `SearchComponentOption` |
+| `…vtable.plugins` | `TableExportPlugin`, `ContextMenuPlugin`, `FilterPlugin`, `IVTablePlugin`, … |
+| `…vtable.plugins.history` | `HistoryPlugin`, `HistoryPluginOptions` |
+| `…vtable.plugins.filter` / `…vtable.plugins.autoFill` / `…vtable.plugins.contextmenu` | the plugin's own subsystems |
+| `…vtable.gantt` / `…vtable.gantt.tsTypes` / `…vtable.gantt.scenegraph` | `Gantt`, `GanttConstructorOptions`, `ITimelineScale`, `TaskBar`, … |
+| `…vtable.sheet.components` / `…vtable.sheet.tsTypes` | `VTableSheet`, `IVTableSheetOptions`, `ISheetDefine`, … |
+| `…vtable.calendar` / `…vtable.calendar.custom` | `Calendar`, `CalendarConstructorOptions`, `ICustomEvent`, … |
 | `…vtable.dsl` | the hand-written helpers: `listTableOptions`, `textColumn`, `row`, `VTable` |
 
-Directories with hyphens become lower-camel package segments (`bodyHelper`, `headerHelper`,
-`tsTypes`, `getDataPath`).
+Every package mirrors its upstream `es/` directories as sub-packages: hyphenated directories become
+lower-camel segments (`bodyHelper`, `headerHelper`, `tsTypes`, `getDataPath`, `searchComponent`), and
+already camelCased directories keep their spelling (`fillHandleUtils`).
 
 ## Generated declarations
 

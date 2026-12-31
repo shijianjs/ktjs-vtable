@@ -8,7 +8,7 @@ package io.github.shijianjs.ktjs.vtable.layout
 
 import io.github.shijianjs.ktjs.vtable.GridOrTreeOrGridTree
 import io.github.shijianjs.ktjs.vtable.PivotChartLayoutNodeIdOptions
-import io.github.shijianjs.ktjs.vtable.gantt.LayoutObjectId
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.LayoutObjectId
 import io.github.shijianjs.ktjs.vtable.tools.NumberMap
 import io.github.shijianjs.ktjs.vtable.tsTypes.HierarchyState
 import io.github.shijianjs.ktjs.vtable.tsTypes.ICustomRender

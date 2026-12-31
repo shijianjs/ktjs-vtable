@@ -6,43 +6,12 @@
 package io.github.shijianjs.ktjs.vtable.plugins
 
 import io.github.shijianjs.ktjs.vtable.ListTableBase
-import io.github.shijianjs.ktjs.vtable.export.ExportVTableToCsvOptions
-import io.github.shijianjs.ktjs.vtable.export.ExportVTableToExcelOptions
+import io.github.shijianjs.ktjs.vtable.export.csv.ExportVTableToCsvOptions
+import io.github.shijianjs.ktjs.vtable.export.excel.ExportVTableToExcelOptions
+import io.github.shijianjs.ktjs.vtable.plugins.contextmenu.MenuClickEventArgs
 import kotlin.js.JsAny
-import kotlin.js.unsafeCast
-import web.html.HTMLElement
 
 typealias MenuClickCallback = (MenuClickEventArgs, ListTableBase) -> Unit
-
-external interface MenuAttributions {
-    var style: MenuAttributionsStyleOptions?
-    var `class`: MenuAttributionsClassOptions?
-}
-
-typealias MenuClasses = MenuClassesOptions
-
-external interface MenuStyleDef {
-}
-
-typealias MenuStyles = MenuStylesOptions
-
-external interface ClassName
-
-inline fun ClassName(value: String): ClassName = value.unsafeCast<ClassName>()
-inline fun ClassName(value: Array<String>): ClassName = value.unsafeCast<ClassName>()
-
-typealias IconRenderFunction = (MenuItem) -> HTMLElement
-
-external interface MenuItemIcon
-
-inline fun MenuItemIcon(value: String): MenuItemIcon = value.unsafeCast<MenuItemIcon>()
-inline fun MenuItemIcon(value: SvgIconConfig): MenuItemIcon = value.unsafeCast<MenuItemIcon>()
-inline fun MenuItemIcon(noinline value: IconRenderFunction): MenuItemIcon = value.unsafeCast<MenuItemIcon>()
-
-external interface MenuItemOrSeparator
-
-inline fun MenuItemOrSeparator(value: MenuItem): MenuItemOrSeparator = value.unsafeCast<MenuItemOrSeparator>()
-inline fun MenuItemOrSeparator(value: String): MenuItemOrSeparator = value.unsafeCast<MenuItemOrSeparator>()
 
 external interface IExcelEditCellKeyboardPluginOptions {
     var id: String?

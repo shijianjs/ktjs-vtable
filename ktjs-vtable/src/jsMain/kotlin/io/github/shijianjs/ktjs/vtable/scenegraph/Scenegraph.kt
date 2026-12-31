@@ -16,7 +16,7 @@ import io.github.shijianjs.ktjs.vtable.render.layout.Group
 import io.github.shijianjs.ktjs.vtable.render.layout.Icon
 import io.github.shijianjs.ktjs.vtable.scenegraph.component.TableComponent
 import io.github.shijianjs.ktjs.vtable.scenegraph.groupCreater.progress.SceneProxy
-import io.github.shijianjs.ktjs.vtable.sheet.CellRange
+import io.github.shijianjs.ktjs.vtable.sheet.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
 import io.github.shijianjs.ktjs.vtable.tsTypes.CellSubLocation
 import js.collections.JsMap

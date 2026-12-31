@@ -32,12 +32,14 @@ SUBPACKAGE_NAMES = ("export", "search", "plugins", "gantt", "sheet", "calendar")
 def kotlin_package(upstream: str) -> str:
     """The Kotlin package an upstream declaration file belongs to.
 
-    The upstream directory tree is mirrored as sub-packages: ``vtable/core/BaseTable.d.ts`` ->
-    ``...vtable.core``, ``vtable/ts-types/table-engine.d.ts`` -> ``...vtable.tsTypes``,
-    ``vtable/components/legend/continue-legend/ContinueLegend.d.ts`` ->
-    ``...vtable.components.legend.continueLegend``. Every other wrapped npm package keeps its own
-    top-level package (``.editors``, ``.export``, ``.search``, ``.plugins``, ``.gantt``,
-    ``.sheet``, ``.calendar``). Hyphenated directories become lower-camel segments.
+    Every wrapped npm package becomes a root Kotlin package — the core lives directly in
+    ``io.github.shijianjs.ktjs.vtable``, ``@visactor/vtable-editors`` in ``.editors`` and the other
+    sibling packages in ``.export`` / ``.search`` / ``.plugins`` / ``.gantt`` / ``.sheet`` /
+    ``.calendar`` — and the upstream directory tree below it is mirrored as sub-packages:
+    ``vtable/core/BaseTable.d.ts`` -> ``...vtable.core``,
+    ``plugins/filter/filter-engine.d.ts`` -> ``...plugins.filter``,
+    ``gantt/scenegraph/task-bar.d.ts`` -> ``...gantt.scenegraph``. Hyphenated directories become
+    lower-camel segments; already camelCased directories keep their spelling.
     """
     parts = upstream.split("/")
     root = parts[0]
@@ -50,16 +52,20 @@ def kotlin_package(upstream: str) -> str:
     else:
         base = KOTLIN_PACKAGE
     dirs = []
-    # Only the core package mirrors its upstream directory tree; every sibling npm package is one
-    # Kotlin package (one folder) regardless of its internal es/ layout.
-    if root == "vtable":
-        for part in parts[1:-1]:
-            words = [w for w in re.split(r"[^0-9A-Za-z]+", part) if w]
-            if not words:
-                continue
-            seg = words[0].lower() + "".join(pascal(w) for w in words[1:])
+    for part in parts[1:-1]:
+        seg = _package_segment(part)
+        if seg:
             dirs.append(seg)
     return base + ("." + ".".join(dirs) if dirs else "")
+
+
+def _package_segment(part: str) -> str:
+    if "-" not in part and "_" not in part:
+        return part[:1].lower() + part[1:] if part else ""
+    words = [w for w in re.split(r"[^0-9A-Za-z]+", part) if w]
+    if not words:
+        return ""
+    return words[0].lower() + "".join(pascal(w) for w in words[1:])
 
 PRIMITIVES = {
     "string": "String",

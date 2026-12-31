@@ -74,7 +74,7 @@ flowchart TD
 
 ## 声明在哪些包里
 
-基础包是 `io.github.shijianjs.ktjs.vtable`：核心包的子包镜像上游源码目录，其余包各自一个扁平子包。常用
+基础包是 `io.github.shijianjs.ktjs.vtable`：每个 npm 包一个根 Kotlin 包，其下子包镜像上游源码目录。常用
 import：
 
 | 声明 | 包 |
@@ -84,11 +84,16 @@ import：
 | `ListTableConstructorOptions`、`PivotTableConstructorOptions`、`StandardOrAdaptiveOrAutoWidths` | `io.github.shijianjs.ktjs.vtable.tsTypes` |
 | `ColumnDefine`、`TextColumnDefine`、`GroupColumnDefine` | `io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define` |
 | `InputEditor`、`TextAreaEditor`、`DateInputEditor`、`IEditor` | `io.github.shijianjs.ktjs.vtable.editors` |
-| `exportVTableToCsv`、`exportVTableToExcel`、`downloadCsv` | `io.github.shijianjs.ktjs.vtable.export` |
-| `SearchComponent`、`SearchComponentOption` | `io.github.shijianjs.ktjs.vtable.search` |
-| `TableExportPlugin`、`ContextMenuPlugin`、`HistoryPlugin` | `io.github.shijianjs.ktjs.vtable.plugins` |
-| `Gantt`、`GanttConstructorOptions` | `io.github.shijianjs.ktjs.vtable.gantt` |
-| `VTableSheet`、`IVTableSheetOptions`、`ISheetDefine` | `io.github.shijianjs.ktjs.vtable.sheet` |
+| `exportVTableToCsv`、`IVTable` | `io.github.shijianjs.ktjs.vtable.export.csv` |
+| `exportVTableToExcel` | `io.github.shijianjs.ktjs.vtable.export.excel` |
+| `downloadCsv`、`downloadExcel` | `io.github.shijianjs.ktjs.vtable.export.util` |
+| `SearchComponent`、`SearchComponentOption` | `io.github.shijianjs.ktjs.vtable.search.searchComponent` |
+| `TableExportPlugin`、`ContextMenuPlugin`、`FilterPlugin`、`IVTablePlugin` | `io.github.shijianjs.ktjs.vtable.plugins` |
+| `HistoryPlugin` | `io.github.shijianjs.ktjs.vtable.plugins.history` |
+| `Gantt` | `io.github.shijianjs.ktjs.vtable.gantt` |
+| `GanttConstructorOptions`、`ITimelineScale` | `io.github.shijianjs.ktjs.vtable.gantt.tsTypes` |
+| `VTableSheet` | `io.github.shijianjs.ktjs.vtable.sheet.components` |
+| `IVTableSheetOptions`、`ISheetDefine` | `io.github.shijianjs.ktjs.vtable.sheet.tsTypes` |
 | `Calendar`、`CalendarConstructorOptions` | `io.github.shijianjs.ktjs.vtable.calendar` |
 | `listTableOptions`、`pivotTableOptions`、`textColumn`、`row` | `io.github.shijianjs.ktjs.vtable.dsl` |
 

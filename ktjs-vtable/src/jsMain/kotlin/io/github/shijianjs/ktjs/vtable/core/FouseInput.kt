@@ -6,7 +6,7 @@
 
 package io.github.shijianjs.ktjs.vtable.core
 
-import io.github.shijianjs.ktjs.vtable.gantt.EventTargetBase
+import io.github.shijianjs.ktjs.vtable.gantt.event.EventTargetBase
 import io.github.shijianjs.ktjs.vtable.render.layout.Rect
 import web.html.HTMLElement
 import web.html.HTMLInputElement

@@ -41,10 +41,10 @@ VTable 是一套画在 canvas 上的表格库，发布为 `@visactor/vtable`。�
 | `demo` | 演示页，发布在 Pages 的 `/demo/` |
 | `docs` | 本文档站，由 ktjs-docusaurus 构建的 Kotlin/JS 模块 |
 
-`ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` 是生成目录，禁止手改。上游
-`@visactor/vtable/es` 的目录树映射为子包（`core`、`components`、`tsTypes`…）；其余包各自一个扁平子包
-（`editors`、`export`、`search`、`plugins`、`gantt`、`sheet`、`calendar`）。旁边的 `dsl` 子包是手写的，
-生成器不会碰。怎么重新生成见 [生成器与生成的声明](../development/generator.md)。
+`ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` 是生成目录，禁止手改。每个 npm 包的
+上游目录树都在其根包下镜像为子包（核心为 `core`、`components`、`tsTypes`…；其余包如 `plugins.filter`、
+`gantt.scenegraph`、`sheet.components`、`export.csv`…）。旁边的 `dsl` 子包是手写的，生成器不会碰。
+怎么重新生成见 [生成器与生成的声明](../development/generator.md)。
 
 ```mermaid
 flowchart LR

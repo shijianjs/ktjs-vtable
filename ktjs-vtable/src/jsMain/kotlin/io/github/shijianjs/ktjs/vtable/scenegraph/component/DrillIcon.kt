@@ -6,7 +6,7 @@
 
 package io.github.shijianjs.ktjs.vtable.scenegraph.component
 
-import io.github.shijianjs.ktjs.vtable.gantt.Scenegraph
+import io.github.shijianjs.ktjs.vtable.gantt.scenegraph.Scenegraph
 import io.github.shijianjs.ktjs.vtable.icon
 import io.github.shijianjs.ktjs.vtable.render.layout.Group
 import io.github.shijianjs.ktjs.vtable.render.layout.Icon

@@ -7,7 +7,7 @@
 package io.github.shijianjs.ktjs.vtable.plugins
 
 import io.github.shijianjs.ktjs.vtable.render.layout.Group
-import io.github.shijianjs.ktjs.vtable.sheet.CellRange
+import io.github.shijianjs.ktjs.vtable.sheet.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
 
 open external class InvertHighlightPlugin {

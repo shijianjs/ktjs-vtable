@@ -9,7 +9,7 @@ package io.github.shijianjs.ktjs.vtable.state
 import io.github.shijianjs.ktjs.vtable.ColumnOrRow
 import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.event.ClipboardRangeStartOptions
-import io.github.shijianjs.ktjs.vtable.gantt.InteractionState
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.InteractionState
 import io.github.shijianjs.ktjs.vtable.render.layout.Group
 import io.github.shijianjs.ktjs.vtable.render.layout.Icon
 import io.github.shijianjs.ktjs.vtable.scenegraph.component.BodyOrFrozenOrRightFrozenOrAll

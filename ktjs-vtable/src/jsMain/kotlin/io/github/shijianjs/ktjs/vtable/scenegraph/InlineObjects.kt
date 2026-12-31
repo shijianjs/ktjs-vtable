@@ -6,7 +6,7 @@
 package io.github.shijianjs.ktjs.vtable.scenegraph
 
 import io.github.shijianjs.ktjs.vtable.render.layout.Icon
-import io.github.shijianjs.ktjs.vtable.sheet.CellRange
+import io.github.shijianjs.ktjs.vtable.sheet.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.CellSubLocation
 import io.github.shijianjs.ktjs.vtable.tsTypes.SortOrder
 import kotlin.js.JsAny

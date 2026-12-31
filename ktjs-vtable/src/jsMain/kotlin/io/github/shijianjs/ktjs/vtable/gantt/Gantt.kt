@@ -7,6 +7,21 @@
 package io.github.shijianjs.ktjs.vtable.gantt
 
 import io.github.shijianjs.ktjs.vtable.ListTableBase
+import io.github.shijianjs.ktjs.vtable.gantt.data.DataSourceBase
+import io.github.shijianjs.ktjs.vtable.gantt.event.EventManager
+import io.github.shijianjs.ktjs.vtable.gantt.event.EventTargetBase
+import io.github.shijianjs.ktjs.vtable.gantt.plugins.PluginManager
+import io.github.shijianjs.ktjs.vtable.gantt.scenegraph.Scenegraph
+import io.github.shijianjs.ktjs.vtable.gantt.state.StateManager
+import io.github.shijianjs.ktjs.vtable.gantt.tools.formatDate
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.GanttConstructorOptions
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.IMarkLine
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.ITableColumnsDefine
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.ITaskBarStyle
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.ITaskLink
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.ITimelineScale
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.TasksShowMode
+import io.github.shijianjs.ktjs.vtable.gantt.zoomScale.ZoomScaleManager
 import io.github.shijianjs.ktjs.vtable.tsTypes.ListTableConstructorOptions
 import kotlin.js.Date
 import kotlin.js.JsAny

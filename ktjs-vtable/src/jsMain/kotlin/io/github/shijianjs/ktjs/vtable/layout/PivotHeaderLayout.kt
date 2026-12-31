@@ -13,9 +13,9 @@ import io.github.shijianjs.ktjs.vtable.ListTableBaseOptions
 import io.github.shijianjs.ktjs.vtable.PivotChartLayoutNodeIdOptions
 import io.github.shijianjs.ktjs.vtable.dataset.Dataset
 import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
-import io.github.shijianjs.ktjs.vtable.gantt.IRowSeriesNumber
-import io.github.shijianjs.ktjs.vtable.gantt.LayoutObjectId
-import io.github.shijianjs.ktjs.vtable.sheet.CellRange
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.IRowSeriesNumber
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.LayoutObjectId
+import io.github.shijianjs.ktjs.vtable.sheet.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.CellLocation
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldDef
 import io.github.shijianjs.ktjs.vtable.tsTypes.IDimensionInfo

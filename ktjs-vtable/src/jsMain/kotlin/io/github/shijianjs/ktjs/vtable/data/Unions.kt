@@ -5,7 +5,7 @@
 
 package io.github.shijianjs.ktjs.vtable.data
 
-import io.github.shijianjs.ktjs.vtable.gantt.DataSourceBase
+import io.github.shijianjs.ktjs.vtable.gantt.data.DataSourceBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldDef
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldFormat
 import kotlin.js.JsAny

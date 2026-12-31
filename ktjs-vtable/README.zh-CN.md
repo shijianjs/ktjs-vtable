@@ -1,9 +1,9 @@
 # ktjs-vtable
 
 VisActor VTable 1.26.9 开源、MIT 许可包的 Kotlin/JS 绑定：`@visactor/vtable`、`-editors`、`-export`、
-`-search`、`-plugins`、`-gantt`、`-sheet`、`-calendar`。一个 Gradle 模块；核心包的 Kotlin 子包镜像上游目录
-（`core`、`tsTypes`、`components` 等），其余包各占一个扁平子包（`editors`、`export`、`search`、`plugins`、
-`gantt`、`sheet`、`calendar`），共 356 个生成文件。
+`-search`、`-plugins`、`-gantt`、`-sheet`、`-calendar`。一个 Gradle 模块；每个 npm 包一个根 Kotlin 包，
+其上游目录树镜像为子包（`core`、`tsTypes`、`plugins.filter`、`gantt.scenegraph`、`sheet.components`、
+`export.csv` 等），共 400 个生成文件。
 
 React / Vue / OpenInula 绑定明确不做。
 
@@ -48,15 +48,18 @@ val table = ListTable(container, listTableOptions {
 | `…vtable.tsTypes` | 构造选项、主题类型等类型声明 |
 | `…vtable.tsTypes.listTable.define` | `ColumnDefine`、`TextColumnDefine`、`GroupColumnDefine` 等 |
 | `…vtable.editors` | `InputEditor`、`TextAreaEditor`、`DateInputEditor`、`ListEditor`、`IEditor` |
-| `…vtable.export` | `exportVTableToCsv`、`exportVTableToExcel`、`downloadCsv`、`downloadExcel`、`IVTable` |
-| `…vtable.search` | `SearchComponent`、`SearchComponentOption` |
-| `…vtable.plugins` | `TableExportPlugin`、`ContextMenuPlugin`、`HistoryPlugin`、`FilterPlugin` 等 |
-| `…vtable.gantt` | `Gantt`、`GanttConstructorOptions`、`ITimelineScale` 等 |
-| `…vtable.sheet` | `VTableSheet`、`IVTableSheetOptions`、`ISheetDefine` 等 |
-| `…vtable.calendar` | `Calendar`、`CalendarConstructorOptions` 等 |
+| `…vtable.export.csv` / `…vtable.export.excel` / `…vtable.export.util` | `exportVTableToCsv`、`exportVTableToExcel`、`downloadCsv`、`downloadExcel` |
+| `…vtable.search.searchComponent` | `SearchComponent`、`SearchComponentOption` |
+| `…vtable.plugins` | `TableExportPlugin`、`ContextMenuPlugin`、`FilterPlugin`、`IVTablePlugin` 等 |
+| `…vtable.plugins.history` | `HistoryPlugin`、`HistoryPluginOptions` |
+| `…vtable.plugins.filter` / `…vtable.plugins.autoFill` / `…vtable.plugins.contextmenu` | 插件各自的子系统 |
+| `…vtable.gantt` / `…vtable.gantt.tsTypes` / `…vtable.gantt.scenegraph` | `Gantt`、`GanttConstructorOptions`、`ITimelineScale`、`TaskBar` 等 |
+| `…vtable.sheet.components` / `…vtable.sheet.tsTypes` | `VTableSheet`、`IVTableSheetOptions`、`ISheetDefine` 等 |
+| `…vtable.calendar` / `…vtable.calendar.custom` | `Calendar`、`CalendarConstructorOptions`、`ICustomEvent` 等 |
 | `…vtable.dsl` | 手写助手：`listTableOptions`、`textColumn`、`row`、`VTable` |
 
-带连字符的目录转成小驼峰包段（`bodyHelper`、`headerHelper`、`tsTypes`、`getDataPath`）。
+每个包的上游 `es/` 目录都镜像为子包：带连字符的目录转小驼峰（`bodyHelper`、`headerHelper`、`tsTypes`、
+`getDataPath`、`searchComponent`），本来就是驼峰的目录保留原拼写（`fillHandleUtils`）。
 
 ## 生成的声明
 

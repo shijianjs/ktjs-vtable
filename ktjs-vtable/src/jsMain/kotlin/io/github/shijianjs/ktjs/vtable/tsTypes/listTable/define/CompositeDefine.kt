@@ -6,7 +6,7 @@
 package io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define
 
 import io.github.shijianjs.ktjs.vtable.chartModule
-import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
+import io.github.shijianjs.ktjs.vtable.export.excel.CellInfoBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.column.ColumnTypeOption
 import kotlin.js.JsAny
 

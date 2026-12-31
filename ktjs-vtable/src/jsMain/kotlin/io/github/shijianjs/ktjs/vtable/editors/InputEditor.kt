@@ -6,7 +6,7 @@
 
 package io.github.shijianjs.ktjs.vtable.editors
 
-import io.github.shijianjs.ktjs.vtable.plugins.createElement
+import io.github.shijianjs.ktjs.vtable.plugins.contextmenu.createElement
 import kotlin.js.JsAny
 import web.html.HTMLElement
 import web.html.HTMLInputElement

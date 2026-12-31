@@ -6,6 +6,7 @@
 
 package io.github.shijianjs.ktjs.vtable.plugins
 
+import io.github.shijianjs.ktjs.vtable.plugins.excelImport.ExcelImportOptions
 import kotlin.js.JsAny
 import kotlin.js.JsName
 import kotlin.js.Promise

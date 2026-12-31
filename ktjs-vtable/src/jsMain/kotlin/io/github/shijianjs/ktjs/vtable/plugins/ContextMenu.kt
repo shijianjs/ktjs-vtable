@@ -7,6 +7,8 @@
 package io.github.shijianjs.ktjs.vtable.plugins
 
 import io.github.shijianjs.ktjs.vtable.ListTableBase
+import io.github.shijianjs.ktjs.vtable.plugins.contextmenu.MenuAttributions
+import io.github.shijianjs.ktjs.vtable.plugins.contextmenu.MenuItemOrSeparator
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableConstructorOptions
 import kotlin.js.JsAny

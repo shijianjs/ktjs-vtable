@@ -9,13 +9,13 @@ import io.github.shijianjs.ktjs.vtable.ColumnOrRow
 import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.editors.Placement
 import io.github.shijianjs.ktjs.vtable.editors.RectProps
-import io.github.shijianjs.ktjs.vtable.gantt.HorizontalOrVertical
+import io.github.shijianjs.ktjs.vtable.gantt.tsTypes.HorizontalOrVertical
 import io.github.shijianjs.ktjs.vtable.icon
-import io.github.shijianjs.ktjs.vtable.plugins.DetailTableOptionsMarginTuple
+import io.github.shijianjs.ktjs.vtable.plugins.masterDetailPlugin.DetailTableOptionsMarginTuple
 import io.github.shijianjs.ktjs.vtable.render.layout.Group
 import io.github.shijianjs.ktjs.vtable.render.layout.Icon
-import io.github.shijianjs.ktjs.vtable.sheet.CellAddress
-import io.github.shijianjs.ktjs.vtable.sheet.CellRange
+import io.github.shijianjs.ktjs.vtable.sheet.tsTypes.CellAddress
+import io.github.shijianjs.ktjs.vtable.sheet.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.state.InlineOrCellOrBody
 import io.github.shijianjs.ktjs.vtable.state.InlineOrCellOrBodyOrAll
 import io.github.shijianjs.ktjs.vtable.tsTypes.component.ICellAxisOption

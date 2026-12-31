@@ -9,7 +9,7 @@ import io.github.shijianjs.ktjs.vtable.ColumnOrRow
 import io.github.shijianjs.ktjs.vtable.icon
 import io.github.shijianjs.ktjs.vtable.render.layout.Icon
 import io.github.shijianjs.ktjs.vtable.scenegraph.ScenegraphBaseUpdateCellSelectBorderMerged
-import io.github.shijianjs.ktjs.vtable.sheet.CellRange
+import io.github.shijianjs.ktjs.vtable.sheet.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.CellPosition
 import io.github.shijianjs.ktjs.vtable.tsTypes.CustomSelectionStyle
 import io.github.shijianjs.ktjs.vtable.tsTypes.DropDownMenuHighlightInfo

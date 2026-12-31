@@ -11,9 +11,9 @@ checklist; the live version with per-item details is
 
 ```mermaid
 flowchart LR
-    U["the @visactor/vtable family"] --> W["wrapped: vtable + 7 sibling packages<br/>one module: core mirrors upstream, siblings are flat"]
+    U["the @visactor/vtable family"] --> W["wrapped: vtable + 7 sibling packages<br/>one module: every package mirrors its upstream directories"]
     U --> N["not planned: react / vue / openinula bindings"]
-    W --> M["io.github.shijianjs.ktjs.vtable<br/>878 reachable declarations, 356 files"]
+    W --> M["io.github.shijianjs.ktjs.vtable<br/>878 reachable declarations, 400 files"]
 ```
 
 
@@ -21,18 +21,18 @@ flowchart LR
 
 | Package | Kotlin home | Notes |
 | --- | --- | --- |
-| `@visactor/vtable` | `io.github.shijianjs.ktjs.vtable` + mirrored sub-packages | `ListTable`, `PivotTable`, `PivotChart`, events, themes, `register`. 878 reachable declarations, 356 files across all packages |
+| `@visactor/vtable` | `io.github.shijianjs.ktjs.vtable` + sub-packages mirroring `es/` | `ListTable`, `PivotTable`, `PivotChart`, events, themes, `register`. 878 reachable declarations, 400 files across all packages |
 | `@visactor/vtable-editors` | `io.github.shijianjs.ktjs.vtable.editors` | `InputEditor`, `TextAreaEditor`, `DateInputEditor`, `ListEditor`; imports the package root because upstream exports only `.` |
-| `@visactor/vtable-export` | `io.github.shijianjs.ktjs.vtable.export` | `exportVTableToCsv`, `exportVTableToExcel`, `downloadCsv`, `downloadExcel` |
-| `@visactor/vtable-search` | `io.github.shijianjs.ktjs.vtable.search` | `SearchComponent` and its option/result types |
-| `@visactor/vtable-plugins` | `io.github.shijianjs.ktjs.vtable.plugins` | `TableExportPlugin`, `ContextMenuPlugin`, `HistoryPlugin`, `FilterPlugin`, … |
-| `@visactor/vtable-gantt` | `io.github.shijianjs.ktjs.vtable.gantt` | `Gantt`, `GanttConstructorOptions`, `ITimelineScale`, … |
-| `@visactor/vtable-sheet` | `io.github.shijianjs.ktjs.vtable.sheet` | `VTableSheet`, `IVTableSheetOptions`, `ISheetDefine`, … |
-| `@visactor/vtable-calendar` | `io.github.shijianjs.ktjs.vtable.calendar` | `Calendar`, `CalendarConstructorOptions`, … |
+| `@visactor/vtable-export` | `…vtable.export.csv` / `.excel` / `.util` | `exportVTableToCsv`, `exportVTableToExcel`, `downloadCsv`, `downloadExcel` |
+| `@visactor/vtable-search` | `…vtable.search.searchComponent` | `SearchComponent` and its option/result types |
+| `@visactor/vtable-plugins` | `…vtable.plugins` + mirrored sub-packages (`.filter`, `.history`, `.autoFill`, `.contextmenu`, …) | `TableExportPlugin`, `ContextMenuPlugin`, `HistoryPlugin`, `FilterPlugin`, … |
+| `@visactor/vtable-gantt` | `…vtable.gantt` + `.tsTypes`, `.scenegraph`, `.event`, … | `Gantt`, `GanttConstructorOptions`, `ITimelineScale`, … |
+| `@visactor/vtable-sheet` | `…vtable.sheet.components` / `.tsTypes` / `.formula` / … | `VTableSheet`, `IVTableSheetOptions`, `ISheetDefine`, … |
+| `@visactor/vtable-calendar` | `…vtable.calendar` + `.custom`, `.event` | `Calendar`, `CalendarConstructorOptions`, … |
 
 All eight packages share one Gradle module: they share an upstream version and a release cadence, so
-splitting them would only add a Maven version per release. Inside the module the core's Kotlin
-sub-packages mirror the upstream directories, while every sibling package gets one flat sub-package.
+splitting them would only add a Maven version per release. Inside the module every npm package is a
+root Kotlin package whose sub-packages mirror the upstream directories.
 
 ## Not planned
 

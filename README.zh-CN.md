@@ -52,9 +52,10 @@ val table = ListTable(container, listTableOptions {
 | --- | --- | --- |
 | [ktjs-vtable](ktjs-vtable/README.zh-CN.md) | 全部 8 个开源包：`@visactor/vtable`、`-editors`、`-export`、`-search`、`-plugins`、`-gantt`、`-sheet`、`-calendar` | `1.26.9-kt.1` |
 
-8 个包上游版本一致、发版节奏一致，因此共用一个 Gradle 模块：按 npm 包拆开只会多出 Maven 版本。模块内核心包
-的 Kotlin 子包镜像上游目录（`core`、`tsTypes` 等），其余包各自一个扁平子包（`editors`、`export`、`search`、
-`plugins`、`gantt`、`sheet`、`calendar`），沿用的是其它 `ktjs-*` 封装的既有做法。
+8 个包上游版本一致、发版节奏一致，因此共用一个 Gradle 模块：按 npm 包拆开只会多出 Maven 版本。模块内每个
+npm 包一个根 Kotlin 包（核心是基础包，其余为 `editors`、`export`、`search`、`plugins`、`gantt`、`sheet`、
+`calendar`），包内的上游目录树都镜像为子包（`core`、`tsTypes`、`plugins.filter`、`export.csv` 等），沿用的
+是其它 `ktjs-*` 封装的既有做法。
 
 ## 版本约定
 
@@ -71,8 +72,8 @@ Gradle 从这两份文件推导基础版本和 `npm(...)` 依赖：
 ## 生成的声明
 
 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` 是生成目录，不要手改。生成器读取 8 个
-npm 包的 `.d.ts`，给每个上游模块输出一个 Kotlin 文件——核心包按上游目录划分子包，其余包各一个扁平子包——
-外加联合类型、字面量常量与 API 面报告：
+npm 包的 `.d.ts`，给每个上游模块输出一个 Kotlin 文件——按模块所在目录镜像到对应子包——外加联合类型、
+字面量常量与 API 面报告：
 
 ```bash
 python scripts/generate-api.py \

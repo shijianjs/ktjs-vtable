@@ -1834,9 +1834,9 @@ def emit(args, universe, public, decls, kotlin_names) -> int:
     per_file: dict[tuple[str, str], list[tuple[str, tuple[str, str]]]] = {}
     module_of: dict[tuple[str, str], str] = {}
 
-    # Sub-packages flatten to one folder per npm package, so two upstream files with the same base
-    # name (`index.d.ts` in different directories) would collide; prefix the directory segments of
-    # only the colliding files.
+    # Files are emitted into the Kotlin package mirrored from their upstream directory, so only
+    # files that share a directory and a base name (`index.d.ts` + an `index/index.d.ts` in the
+    # same directory, for instance) can collide; prefix the directory segments of those.
     from collections import Counter
     base_names = {rel: ktjs_emitter.kotlin_file_name(rel) for rel in {key[0] for key in decls}}
     counts = Counter((ktjs_emitter.kotlin_package(rel), name) for rel, name in base_names.items())

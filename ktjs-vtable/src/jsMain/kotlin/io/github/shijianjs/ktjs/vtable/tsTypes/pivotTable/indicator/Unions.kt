@@ -7,7 +7,7 @@ package io.github.shijianjs.ktjs.vtable.tsTypes.pivotTable.indicator
 
 import io.github.shijianjs.ktjs.vtable.core.BaseTableGlobalDropDownMenuOptions
 import io.github.shijianjs.ktjs.vtable.editors.IEditor
-import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
+import io.github.shijianjs.ktjs.vtable.export.excel.CellInfoBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColumnIconOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldGetter

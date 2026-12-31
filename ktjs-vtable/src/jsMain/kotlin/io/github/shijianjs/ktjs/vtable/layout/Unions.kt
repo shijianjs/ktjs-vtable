@@ -7,7 +7,7 @@ package io.github.shijianjs.ktjs.vtable.layout
 
 import io.github.shijianjs.ktjs.vtable.PivotChart
 import io.github.shijianjs.ktjs.vtable.PivotTableBase
-import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
+import io.github.shijianjs.ktjs.vtable.export.excel.CellInfoBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColumnIconOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.IDimensionInfo
 import io.github.shijianjs.ktjs.vtable.tsTypes.IPivotTableCellHeaderPaths

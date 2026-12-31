@@ -56,10 +56,11 @@ component; the remaining packages are tracked in
 | [ktjs-vtable](ktjs-vtable/README.md) | all 8 open-source packages: `@visactor/vtable`, `-editors`, `-export`, `-search`, `-plugins`, `-gantt`, `-sheet`, `-calendar` | `1.26.9-kt.1` |
 
 All eight packages share one upstream version and one release cadence, so they share one Gradle
-module: splitting them would only add a Maven version per release. Inside the module the core's
-Kotlin sub-packages mirror the upstream directories (`core`, `tsTypes`, …), while every other
-package gets its own flat sub-package (`editors`, `export`, `search`, `plugins`, `gantt`, `sheet`,
-`calendar`) — the same reasoning the other `ktjs-*` wrappers follow.
+module: splitting them would only add a Maven version per release. Inside the module each npm package
+is a root Kotlin package (`editors`, `export`, `search`, `plugins`, `gantt`, `sheet`, `calendar`,
+with the core at the base package) and its upstream directory tree is mirrored as sub-packages
+(`core`, `tsTypes`, `plugins.filter`, `export.csv`, …) — the same reasoning the other `ktjs-*`
+wrappers follow.
 
 ## Versioning
 
@@ -80,8 +81,8 @@ the `npm(...)` dependencies from these two files:
 
 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` is generated; do not edit it. The
 generator reads the `.d.ts` files of all eight npm packages and emits one Kotlin file per upstream
-module — under the sub-package that mirrors the core's directory tree, or in one flat sub-package per
-sibling package — plus unions, literals and the API surface report:
+module — in the sub-package that mirrors the module's directory below its package root — plus unions,
+literals and the API surface report:
 
 ```bash
 python scripts/generate-api.py \

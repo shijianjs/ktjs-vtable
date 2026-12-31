@@ -21,7 +21,7 @@ import io.github.shijianjs.ktjs.vtable.dsl.records
 import io.github.shijianjs.ktjs.vtable.dsl.textColumn
 import io.github.shijianjs.ktjs.vtable.plugins.ContextMenuOptions
 import io.github.shijianjs.ktjs.vtable.plugins.ContextMenuPlugin
-import io.github.shijianjs.ktjs.vtable.plugins.HistoryPlugin
+import io.github.shijianjs.ktjs.vtable.plugins.history.HistoryPlugin
 import io.github.shijianjs.ktjs.vtable.plugins.IVTablePlugin
 import io.github.shijianjs.ktjs.vtable.plugins.TableExportPlugin
 import io.github.shijianjs.ktjs.vtable.plugins.TableExportPluginOptions

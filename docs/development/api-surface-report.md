@@ -183,16 +183,16 @@ wrapper's scope.
 - `EventTargetBase.fireListeners`: indexed(ref:TableEventHandlersReturnMap,ref:TYPE)
 - `IGanttPlugin.runTime`: indexed(ref:EVENT_TYPES,keyof(ref:EVENT_TYPES))
 - `ExportGanttPlugin.runTime`: indexed(ref:EVENT_TYPES,keyof(ref:EVENT_TYPES))
-- `HistoryPlugin.run`: indexed(ref:TableEventHandlersEventArgumentMap,keyof(ref:TableEventHandlersEventArgumentMap))
 - `IVTablePlugin.runTime`: indexed(ref:TableEvents,keyof(ref:TableEvents))
+- `HistoryPlugin.run`: indexed(ref:TableEventHandlersEventArgumentMap,keyof(ref:TableEventHandlersEventArgumentMap))
 - `BaseEventManager.emit`: indexed(ref:T,ref:K)
 - `IEventManager.emit`: indexed(ref:T,ref:K)
+- `WorkSheetEventManager.emit`: indexed(ref:WorkSheetEventMap,ref:K)
+- `WorkSheetEventManager.emit`: indexed(ref:T,ref:K)
 - `FormulaRangeSelector.handleCellValueChanged`: indexed(ref:TableEventHandlersEventArgumentMap,lit:'change_cell_value')
 - `IColumnDefine.field`: indexed(ref:ColumnDefine,lit:'field')
 - `IThemeDefine.rowSeriesNumberCellStyle`: indexed(ref:TableSeriesNumberOptions,lit:'rowSeriesNumberCellStyle')
 - `IThemeDefine.colSeriesNumberCellStyle`: indexed(ref:TableSeriesNumberOptions,lit:'colSeriesNumberCellStyle')
-- `WorkSheetEventManager.emit`: indexed(ref:WorkSheetEventMap,ref:K)
-- `WorkSheetEventManager.emit`: indexed(ref:T,ref:K)
 - `TableTheme.defaultStyle`: indexed(ref:RequiredTableThemeDefine,lit:'defaultStyle')
 - `TableTheme.columnResize`: indexed(ref:RequiredTableThemeDefine,lit:'columnResize')
 - `TableTheme.dragHeaderSplitLine`: indexed(ref:RequiredTableThemeDefine,lit:'dragHeaderSplitLine')
@@ -291,25 +291,25 @@ wrapper's scope.
 - `IEditor.bindSuccessCallback`: 
 - `InertiaScroll.setScrollHandle`: dx: number, dy: number
 - `exportVTableToExcel`: ExcelJS.Buffer
-- `GanttConstructorOptions.contextMenuItems`: TYPES.MenuListItem[] \| ((record: string, index: number, dateIndex: number, startDate: Date, endDate: Date) => TYPES.MenuListItem[])
-- `Inertia.setScrollHandle`: dx: number, dy: number
 - `StateManager.updateTimeout`: NodeJS.Timeout \| null
+- `Inertia.setScrollHandle`: dx: number, dy: number
+- `GanttConstructorOptions.contextMenuItems`: TYPES.MenuListItem[] \| ((record: string, index: number, dateIndex: number, startDate: Date, endDate: Date) => TYPES.MenuListItem[])
 - `AddRowColumnPlugin.hoverCell`: TYPES.CellAddressWithBound
 - `AddRowColumnPlugin.hideAllTimeoutId_addColumn`: NodeJS.Timeout
 - `AddRowColumnPlugin.hideAllTimeoutId_addRow`: NodeJS.Timeout
+- `RotateTablePlugin.vglobal_mapToCanvasPoint`: typeof vglobal.mapToCanvasPoint
+- `RowSeriesOptions.rowSeriesNumber`: TYPES.IRowSeriesNumber
+- `CustomFormulaAdapter`: col: number, row: number, cellData: any, table: ListTable
+- `CustomFormulaAdapter`: col: number, row: number, cellData: any, table: ListTable
+- `CustomFormulaAdapter`: col: number, row: number, formula: string, table: ListTable
+- `createFormulaAdapter`: col: number, row: number, cellData: any, table: ListTable
+- `createFormulaAdapter`: col: number, row: number, cellData: any, table: ListTable
+- `createFormulaAdapter`: col: number, row: number, formula: string, table: ListTable
+- `createNumberInputItem`: value: number
 - `ConditionFilter`: 
-- `MasterDetailPlugin.table`: VTable.ListTable
-- `MasterDetailPlugin.getAllSubTableInstances`: VTable.ListTable
-- `MasterDetailPlugin.getSubTableByRowIndex`: VTable.ListTable \| null
-- `MasterDetailPlugin.getSubTableByBodyRowIndex`: VTable.ListTable \| null
-- `MasterDetailPlugin.filterSubTables`: bodyRowIndex: number, subTable: VTable.ListTable, record?: unknown
-- `MasterDetailPlugin.subTable`: VTable.ListTable
 - `FilterEngine.filterFuncRule`: TYPES.FilterFuncRule & { fieldId?: string; }
 - `FilterEngine.filterValueRule`: TYPES.FilterValueRule[]
 - `FilterOptions.filterIcon`: TYPES.ColumnIconOption
-- `FilterOptions.filteringIcon`: TYPES.ColumnIconOption
-- `FilterOptions.enableFilter`: TYPES.ColumnDefine
-- `CustomFormulaAdapter`: col: number, row: number, cellData: any, table: ListTable
 - … 66 more
 
 ### typeof (9)
@@ -384,8 +384,8 @@ wrapper's scope.
 - `EventHandlerBase.once`: EventHandlerTarget
 - `EventHandlerBase.once`: Listener
 - `EventHandlerBase.once`: AddEventListenerOptions
-- `DataZoomIntegration`: DataZoomConfig
-- `DependencyLink.selectedEffectNodes`: Line
+- `Gantt.canvas`: HTMLCanvasElement
+- `Gantt.context`: CanvasRenderingContext2D
 - … 199 more
 
 ### utility (13)
