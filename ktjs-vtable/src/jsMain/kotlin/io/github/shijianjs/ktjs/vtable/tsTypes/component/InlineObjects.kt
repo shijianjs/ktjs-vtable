@@ -11,7 +11,7 @@ package io.github.shijianjs.ktjs.vtable.tsTypes.component
 external interface IEmptyTipTextStyleOptions {
     var fontSize: Double?
     var fontFamily: String?
-    var fontWeight: StringOrDouble6?
+    var fontWeight: StringOrDouble8?
     var fontVariant: String?
     var lineHeight: DoubleOrString2?
     var underline: Double?

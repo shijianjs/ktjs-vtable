@@ -37,7 +37,12 @@ Only the **open-source, MIT-licensed** part of VTable is wrapped:
 | --- | --- |
 | `@visactor/vtable` (core: list table, pivot table, events, themes, register) | wrapped |
 | `@visactor/vtable-editors` (input / text area / date picker editors) | wrapped |
-| `@visactor/vtable-export`, `-search`, `-plugins`, `-gantt`, `-sheet`, `-calendar` | not started |
+| `@visactor/vtable-export` (CSV / Excel export) | wrapped |
+| `@visactor/vtable-search` (in-table search component) | wrapped |
+| `@visactor/vtable-plugins` (context menu, history, filters, export and other plugins) | wrapped |
+| `@visactor/vtable-gantt` (Gantt component) | wrapped |
+| `@visactor/vtable-sheet` (spreadsheet component) | wrapped |
+| `@visactor/vtable-calendar` (calendar component) | wrapped |
 | `@visactor/react-vtable`, `-vue-vtable`, `-openinula-vtable` | deliberately excluded |
 
 The framework bindings are excluded because Kotlin/JS has no use for a React/Vue/OpenInula
@@ -48,10 +53,13 @@ component; the remaining packages are tracked in
 
 | Module | npm packages | Wrapper version |
 | --- | --- | --- |
-| [ktjs-vtable](ktjs-vtable/README.md) | `@visactor/vtable`, `@visactor/vtable-editors` | `1.26.9-kt.1` |
+| [ktjs-vtable](ktjs-vtable/README.md) | all 8 open-source packages: `@visactor/vtable`, `-editors`, `-export`, `-search`, `-plugins`, `-gantt`, `-sheet`, `-calendar` | `1.26.9-kt.1` |
 
-The core and the editors package share one upstream version and one release cadence, so they share
-one Gradle module whose Kotlin sub-packages mirror the upstream directories (`core`, `tsTypes`, `editors`, …) — the same reasoning the other `ktjs-*` wrappers follow.
+All eight packages share one upstream version and one release cadence, so they share one Gradle
+module: splitting them would only add a Maven version per release. Inside the module the core's
+Kotlin sub-packages mirror the upstream directories (`core`, `tsTypes`, …), while every other
+package gets its own flat sub-package (`editors`, `export`, `search`, `plugins`, `gantt`, `sheet`,
+`calendar`) — the same reasoning the other `ktjs-*` wrappers follow.
 
 ## Versioning
 
@@ -71,13 +79,20 @@ the `npm(...)` dependencies from these two files:
 ## Generated declarations
 
 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` is generated; do not edit it. The
-generator reads the `.d.ts` files of both npm packages and emits one Kotlin file per upstream module under the sub-package that mirrors its directory, plus
-unions, literals and the API surface report:
+generator reads the `.d.ts` files of all eight npm packages and emits one Kotlin file per upstream
+module — under the sub-package that mirrors the core's directory tree, or in one flat sub-package per
+sibling package — plus unions, literals and the API surface report:
 
 ```bash
 python scripts/generate-api.py \
     --types node_modules/@visactor/vtable/es \
     --editors-types node_modules/@visactor/vtable-editors/es \
+    --extra-types export=node_modules/@visactor/vtable-export/es \
+    --extra-types search=node_modules/@visactor/vtable-search/es \
+    --extra-types plugins=node_modules/@visactor/vtable-plugins/es \
+    --extra-types gantt=node_modules/@visactor/vtable-gantt/es \
+    --extra-types sheet=node_modules/@visactor/vtable-sheet/es \
+    --extra-types calendar=node_modules/@visactor/vtable-calendar/es \
     --emit
 ```
 

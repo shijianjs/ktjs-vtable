@@ -6,6 +6,7 @@
 
 package io.github.shijianjs.ktjs.vtable.scenegraph.groupCreater.progress
 
+import io.github.shijianjs.ktjs.vtable.gantt.LeftOrRight
 import io.github.shijianjs.ktjs.vtable.render.layout.Group
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColumnInfo

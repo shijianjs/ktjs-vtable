@@ -8,7 +8,7 @@ package io.github.shijianjs.ktjs.vtable
 
 import io.github.shijianjs.ktjs.vtable.core.BaseTable
 import io.github.shijianjs.ktjs.vtable.dataset.Dataset
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.layout.LayouTreeNode
 import io.github.shijianjs.ktjs.vtable.tsTypes.DropDownMenuOptionsPositionOptions
 import io.github.shijianjs.ktjs.vtable.tsTypes.FilterRules
@@ -56,18 +56,18 @@ open external class PivotChart : BaseTable {
     fun typedGetCellRawRecord(col: Double, row: Double): Array<JsAny>
     fun getPivotSortState(col: Double, row: Double): SortOrder
     @JsName("_moveHeaderPosition")
-    fun typedMoveHeaderPosition(source: CellAddress, target: CellAddress): PivotChartMoveHeaderPositionOptions
-    fun getHeaderCellAddressByPath(dimensionPaths: Array<IDimensionInfo>): CellAddress
-    fun getCellAddressByHeaderPaths(dimensionPaths: IPivotTableCellHeaderPathsOrArrayIDimensionInfo): CellAddress
+    fun typedMoveHeaderPosition(source: CellAddressBase, target: CellAddressBase): PivotChartMoveHeaderPositionOptions
+    fun getHeaderCellAddressByPath(dimensionPaths: Array<IDimensionInfo>): CellAddressBase
+    fun getCellAddressByHeaderPaths(dimensionPaths: IPivotTableCellHeaderPathsOrArrayIDimensionInfo): CellAddressBase
     fun getHeaderPathByXY(coordinate: DropDownMenuOptionsPositionOptions?): ICellHeaderPaths
     @JsName("getHierarchyState")
     fun typedGetHierarchyState(col: Double, row: Double): HierarchyState
     fun updateFilterRules(filterRules: FilterRules)
     fun clearChartCacheImage(col: Double?, row: Double?)
     fun getLegendSelected(): Array<JsAny>
-    fun setLegendSelected(selectedData: Array<StringOrDouble21>)
+    fun setLegendSelected(selectedData: Array<StringOrDouble23>)
     fun getChartDatumPosition(datum: JsAny, cellHeaderPaths: IPivotTableCellHeaderPaths): DropDownMenuOptionsPositionOptions
-    fun getCellAddressByRecord(record: JsAny): CellAddress
+    fun getCellAddressByRecord(record: JsAny): CellAddressBase
     fun getChartInstance(cellHeaderPaths: IPivotTableCellHeaderPaths): PivotChartGetChartInstanceOptionsOrPivotChartOptions
     fun activateChartInstance(cellHeaderPaths: IPivotTableCellHeaderPaths): JsAny
     fun replaceChartCacheImage(cellHeaderPaths: IPivotTableCellHeaderPaths, chartInstance: JsAny)

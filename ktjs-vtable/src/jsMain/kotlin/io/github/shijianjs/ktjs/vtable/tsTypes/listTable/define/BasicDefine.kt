@@ -20,11 +20,11 @@ import io.github.shijianjs.ktjs.vtable.tsTypes.SortOption
 external interface IBasicColumnBodyDefine {
     var `field`: FieldDef
     var fieldKey: FieldKeyDef?
-    var key: DoubleOrString98?
+    var key: DoubleOrString102?
     var fieldFormat: FieldFormat?
-    var width: DoubleOrString99?
-    var minWidth: DoubleOrString100?
-    var maxWidth: DoubleOrString101?
+    var width: DoubleOrString103?
+    var minWidth: DoubleOrString104?
+    var maxWidth: DoubleOrString105?
     var levelSpan: Double?
     var tree: Boolean?
     var icon: IBasicColumnBodyDefine2?

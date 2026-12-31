@@ -15,7 +15,7 @@ import kotlin.js.unsafeCast
  */
 external interface ArcElement : baseElement {
     var type: String
-    var radius: DoubleOrStringOrStringDoubleOrString34
+    var radius: DoubleOrStringOrStringDoubleOrString38
     var startAngle: DoubleOrStringDouble?
     var endAngle: DoubleOrStringDouble2?
     var stroke: StringOrStringString?
@@ -27,7 +27,7 @@ external interface ArcElement : baseElement {
  */
 external interface CircleElement : baseElement {
     var type: String
-    var radius: DoubleOrStringOrStringDoubleOrString35
+    var radius: DoubleOrStringOrStringDoubleOrString39
     var stroke: StringOrStringString3?
     var fill: StringOrStringString4?
 }
@@ -76,8 +76,8 @@ external interface ICustomRenderObj {
 external interface IconElement : baseElement {
     var type: String
     var svg: StringOrStringString5
-    var width: DoubleOrStringOrStringDoubleOrString36
-    var height: DoubleOrStringOrStringDoubleOrString37
+    var width: DoubleOrStringOrStringDoubleOrString40
+    var height: DoubleOrStringOrStringDoubleOrString41
     var hover: IconElementHoverOptions?
 }
 
@@ -87,8 +87,8 @@ external interface IconElement : baseElement {
 external interface ImageElement : baseElement {
     var type: String
     var src: StringOrStringString6
-    var width: DoubleOrStringOrStringDoubleOrString42
-    var height: DoubleOrStringOrStringDoubleOrString43
+    var width: DoubleOrStringOrStringDoubleOrString46
+    var height: DoubleOrStringOrStringDoubleOrString47
     var hover: IconElementHoverOptions?
     var shape: CircleOrSquare?
 }
@@ -105,11 +105,11 @@ external interface LineElement {
  */
 external interface RectElement : baseElement {
     var type: String
-    var width: DoubleOrStringOrStringDoubleOrString44
-    var height: DoubleOrStringOrStringDoubleOrString45
+    var width: DoubleOrStringOrStringDoubleOrString48
+    var height: DoubleOrStringOrStringDoubleOrString49
     var stroke: StringOrStringString8?
     var fill: StringOrStringString9?
-    var radius: DoubleOrStringOrStringDoubleOrString46?
+    var radius: DoubleOrStringOrStringDoubleOrString50?
 }
 
 /**
@@ -124,7 +124,7 @@ external interface TextElement : baseElement {
     var lineWidth: Double?
     var fontSize: DoubleOrStringDouble3?
     var fontFamily: StringOrStringString14?
-    var fontWeight: StringOrDoubleOrStringStringOrDouble60?
+    var fontWeight: StringOrDoubleOrStringStringOrDouble78?
     var fontVariant: String?
     var fontStyle: String?
     var ellipsis: BooleanOrString15?
@@ -145,8 +145,8 @@ external interface TextElement : baseElement {
 
 external interface baseElement {
     var elementKey: String?
-    var x: DoubleOrStringOrStringDoubleOrString47
-    var y: DoubleOrStringOrStringDoubleOrString48
+    var x: DoubleOrStringOrStringDoubleOrString51
+    var y: DoubleOrStringOrStringDoubleOrString52
     var dx: Double?
     var dy: Double?
     var pickable: Boolean?

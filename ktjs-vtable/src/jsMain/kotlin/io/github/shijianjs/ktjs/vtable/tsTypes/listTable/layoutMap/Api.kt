@@ -8,17 +8,17 @@ package io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap
 import io.github.shijianjs.ktjs.vtable.aggregator
 import io.github.shijianjs.ktjs.vtable.chartModule
 import io.github.shijianjs.ktjs.vtable.core.NormalOrOnlyHeaderOrOnlyBody
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
+import io.github.shijianjs.ktjs.vtable.gantt.IRowSeriesNumber
+import io.github.shijianjs.ktjs.vtable.gantt.LayoutObjectId
 import io.github.shijianjs.ktjs.vtable.icon
+import io.github.shijianjs.ktjs.vtable.sheet.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColumnSeriesNumberCellType
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldDef
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldFormat
 import io.github.shijianjs.ktjs.vtable.tsTypes.HierarchyState
-import io.github.shijianjs.ktjs.vtable.tsTypes.IRowSeriesNumber
-import io.github.shijianjs.ktjs.vtable.tsTypes.IRowSeriesNumberCellType
-import io.github.shijianjs.ktjs.vtable.tsTypes.LayoutObjectId
+import io.github.shijianjs.ktjs.vtable.tsTypes.IRowSeriesNumberBaseCellType
 import io.github.shijianjs.ktjs.vtable.tsTypes.PivotInfo
 import io.github.shijianjs.ktjs.vtable.tsTypes.SortOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.column.ColumnStyleOption
@@ -33,11 +33,11 @@ external interface ColumnData : WidthData {
     var `field`: FieldDef
     var fieldFormat: FieldFormat?
     var icon: ColumnDataIcon?
-    var cellType: ColumnTypeOptionOrCellInfoColumnTypeOption
+    var cellType: ColumnTypeOptionOrCellInfoBaseColumnTypeOption
     var chartModule: String?
     var chartSpec: JsAny?
     var chartInstance: JsAny?
-    var sparklineSpec: SparklineSpecOrCellInfoSparklineSpec3?
+    var sparklineSpec: SparklineSpecOrCellInfoBaseSparklineSpec3?
     var style: ColumnStyleOption?
     var define: ColumnDefine
     var templateLink: StringOrFieldGetter4?
@@ -54,11 +54,11 @@ external interface HeaderData : WidthData {
     var id: LayoutObjectId
     var title: StringOrString3?
     var headerIcon: HeaderDataHeaderIcon?
-    var icons: ArrayStringOrColumnIconOption16OrCellInfoArrayStringOrColumnIconOption17?
+    var icons: ArrayStringOrColumnIconOption16OrCellInfoBaseArrayStringOrColumnIconOption17?
     var `field`: FieldDef
     var fieldFormat: FieldFormat?
-    var style: JsAny?
-    var headerType: JsAny
+    var style: HeaderStyleOptionOrColumnStyle?
+    var headerType: HeaderTypeOptionOrCellInfoBaseHeaderTypeOption
     var define: ColumnDefine
     var dropDownMenu: ArrayMenuListItemOrBaseTableGlobalDropDownMenuOptionsArrayMenuListItem8?
     var pivotInfo: PivotInfo?
@@ -67,7 +67,7 @@ external interface HeaderData : WidthData {
     var hierarchyState: HierarchyState?
     var showSort: BooleanOrBaseTableGlobalDropDownMenuOptionsBoolean?
     var sort: SortOption?
-    var description: StringOrCellInfoString?
+    var description: StringOrCellInfoBaseString?
     var isEmpty: Boolean?
     var parentCellId: LayoutObjectId?
 }
@@ -77,7 +77,7 @@ external interface HeaderData : WidthData {
  */
 external interface IndicatorData : WidthData {
     var id: LayoutObjectId
-    var `field`: StringOrDouble97
+    var `field`: StringOrDouble116
     var indicatorKey: String
     var fieldFormat: FieldFormat?
     var cellType: IndicatorDataCellType
@@ -108,8 +108,8 @@ external interface LayoutMapAPI {
     var getBody: (Double, Double) -> ColumnDataOrIndicatorDataOrSeriesNumberColumnData6
     var getCellId: (Double, Double) -> LayoutObjectId
     var getCellRange: (Double, Double) -> CellRange
-    var getHeaderCellAdressById: (Double) -> CellAddress?
-    var getHeaderCellAddressByField: (String) -> CellAddress?
+    var getHeaderCellAdressById: (Double) -> CellAddressBase?
+    var getHeaderCellAddressByField: (String) -> CellAddressBase?
     var getRecordShowIndexByCell: (Double, Double) -> Double
     var getRecordStartRowByRecordIndex: (Double) -> Double
     var getColumnWidthDefined: (Double) -> WidthData
@@ -127,10 +127,10 @@ external interface SeriesNumberColumnData : WidthData {
     var id: LayoutObjectId
     var title: StringOrString4?
     var `field`: FieldDef?
-    var format: (Double, Double, BaseTableAPI, StringOrDouble98) -> JsAny?
+    var format: (Double, Double, BaseTableAPI, StringOrDouble117) -> JsAny?
     var icon: SeriesNumberColumnDataIcon?
     var headerIcon: StringOrColumnIconOptionOrArrayStringOrColumnIconOption22?
-    var cellType: IRowSeriesNumberCellType
+    var cellType: IRowSeriesNumberBaseCellType
     var headerType: ColumnSeriesNumberCellType
     var style: ColumnStyleOption?
     var define: IRowSeriesNumber
@@ -138,8 +138,8 @@ external interface SeriesNumberColumnData : WidthData {
 }
 
 external interface WidthData {
-    var width: DoubleOrString102?
-    var minWidth: DoubleOrString103?
-    var maxWidth: DoubleOrString104?
+    var width: DoubleOrString106?
+    var minWidth: DoubleOrString107?
+    var maxWidth: DoubleOrString108?
     var columnWidthComputeMode: NormalOrOnlyHeaderOrOnlyBody?
 }

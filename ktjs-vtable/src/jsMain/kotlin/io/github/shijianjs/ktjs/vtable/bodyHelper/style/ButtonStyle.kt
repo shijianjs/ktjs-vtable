@@ -12,7 +12,8 @@ import io.github.shijianjs.ktjs.vtable.tsTypes.column.IStyleOption
 import kotlin.js.JsAny
 import kotlin.js.JsName
 
-open external class ButtonStyle : Style {
+@JsName("ButtonStyle")
+open external class ButtonStyleBase : Style {
     constructor(style: ButtonStyleOption?, headerStyle: ButtonStyleOption?, buttonThemeStyle: JsAny?)
     var buttonColor: String
     var buttonBorderColor: String
@@ -26,18 +27,18 @@ open external class ButtonStyle : Style {
     var buttonTextDisableColor: String
     var buttonTextHoverBorderColor: String
     var buttonPadding: Double
-    fun getStyle(style: IStyleOption): ButtonStyle
+    fun getStyle(style: IStyleOption): ButtonStyleBase
     @JsName("clone")
-    fun typedClone(): ButtonStyle
+    fun typedClone(): ButtonStyleBase
 }
 
-/** [ButtonStyle] 的静态成员；在 JavaScript 里就是构造函数对象本身。 */
-external interface ButtonStyleStatics {
-    val DEFAULT: ButtonStyle
+/** [ButtonStyleBase] 的静态成员；在 JavaScript 里就是构造函数对象本身。 */
+external interface ButtonStyleBaseStatics {
+    val DEFAULT: ButtonStyleBase
 }
 
 @JsName("ButtonStyle")
-external val buttonStyleStatics: ButtonStyleStatics
+external val buttonStyleBaseStatics: ButtonStyleBaseStatics
 
 /**
  * 继承上游 `IStyleOption`。

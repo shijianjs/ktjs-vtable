@@ -23,7 +23,7 @@ open external class EditManager {
     var cacheLastSelectedCellEditor: Record<String, IEditor>
     constructor(table: BaseTableAPI)
     fun bindEvent(editCellTrigger: String)
-    fun startEditCell(col: Double, row: Double, value: StringOrDouble44?, editElement: HTMLInputElement?)
+    fun startEditCell(col: Double, row: Double, value: StringOrDouble46?, editElement: HTMLInputElement?)
     fun completeEdit(e: Event?): BooleanOrPromiseBoolean
     fun doExit()
     fun cancelEdit()

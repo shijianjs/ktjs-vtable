@@ -6,6 +6,7 @@
 
 package io.github.shijianjs.ktjs.vtable.editors
 
+import io.github.shijianjs.ktjs.vtable.plugins.createElement
 import kotlin.js.JsAny
 import web.html.HTMLElement
 import web.html.HTMLInputElement
@@ -30,7 +31,7 @@ open external class InputEditor {
     fun endEditing()
     fun onEnd()
     fun isEditorElement(target: HTMLElement): Boolean
-    fun validateValue(newValue: JsAny?, oldValue: JsAny?, position: CellAddress?, table: JsAny?): BooleanOrValidateEnum
+    fun validateValue(newValue: JsAny?, oldValue: JsAny?, position: CellAddressBase?, table: JsAny?): BooleanOrValidateEnum
     var beforeEnd: () -> Unit?
     var setElement: (HTMLInputElement) -> Unit?
     var beginEditing: (HTMLElement, ReferencePosition, JsAny) -> Unit?

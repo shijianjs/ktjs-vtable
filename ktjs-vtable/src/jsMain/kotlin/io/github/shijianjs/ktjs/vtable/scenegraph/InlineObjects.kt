@@ -6,7 +6,7 @@
 package io.github.shijianjs.ktjs.vtable.scenegraph
 
 import io.github.shijianjs.ktjs.vtable.render.layout.Icon
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellRange
+import io.github.shijianjs.ktjs.vtable.sheet.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.CellSubLocation
 import io.github.shijianjs.ktjs.vtable.tsTypes.SortOrder
 import kotlin.js.JsAny
@@ -20,26 +20,26 @@ external interface MergeMapOptions {
 }
 
 /**
- * 上游内联对象类型（`Scenegraph.selectedRangeComponents`）。
+ * 上游内联对象类型（`ScenegraphBase.selectedRangeComponents`）。
  */
-external interface ScenegraphSelectedRangeComponentsOptions {
+external interface ScenegraphBaseSelectedRangeComponentsOptions {
     var rect: JsAny
     var fillhandle: JsAny?
     var role: CellSubLocation
 }
 
 /**
- * 上游内联对象类型（`Scenegraph.customSelectedRangeComponents`）。
+ * 上游内联对象类型（`ScenegraphBase.customSelectedRangeComponents`）。
  */
-external interface ScenegraphCustomSelectedRangeComponentsOptions {
+external interface ScenegraphBaseCustomSelectedRangeComponentsOptions {
     var rect: JsAny
     var role: CellSubLocation
 }
 
 /**
- * 上游内联对象类型（`Scenegraph.updateSortIcon`）。
+ * 上游内联对象类型（`ScenegraphBase.updateSortIcon`）。
  */
-external interface ScenegraphUpdateSortIconOptions {
+external interface ScenegraphBaseUpdateSortIconOptions {
     var col: Double
     var row: Double
     var iconMark: Icon
@@ -52,22 +52,22 @@ external interface ScenegraphUpdateSortIconOptions {
 /**
  * 上游 `CellRange & { … }`。
  */
-external interface ScenegraphUpdateCellSelectBorderMerged : CellRange {
+external interface ScenegraphBaseUpdateCellSelectBorderMerged : CellRange {
     var skipBodyMerge: Boolean?
 }
 
 /**
- * 上游内联对象类型（`Scenegraph.updateContainer`）。
+ * 上游内联对象类型（`ScenegraphBase.updateContainer`）。
  */
-external interface ScenegraphUpdateContainerOptions {
+external interface ScenegraphBaseUpdateContainerOptions {
     var async: Boolean?
     var needUpdateCellY: Boolean?
 }
 
 /**
- * 上游内联对象类型（`Scenegraph.getResizeColAt`）。
+ * 上游内联对象类型（`ScenegraphBase.getResizeColAt`）。
  */
-external interface ScenegraphGetResizeColAtOptions {
+external interface ScenegraphBaseGetResizeColAtOptions {
     var col: Double
     var row: Double
     var x: Double?
@@ -75,9 +75,9 @@ external interface ScenegraphGetResizeColAtOptions {
 }
 
 /**
- * 上游内联对象类型（`Scenegraph.getResizeRowAt`）。
+ * 上游内联对象类型（`ScenegraphBase.getResizeRowAt`）。
  */
-external interface ScenegraphGetResizeRowAtOptions {
+external interface ScenegraphBaseGetResizeRowAtOptions {
     var col: Double
     var row: Double
     var y: Double?

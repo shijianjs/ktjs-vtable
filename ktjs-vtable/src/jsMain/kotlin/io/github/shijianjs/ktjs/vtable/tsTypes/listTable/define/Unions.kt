@@ -6,9 +6,9 @@
 package io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define
 
 import io.github.shijianjs.ktjs.vtable.editors.IEditor
+import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.Aggregation
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellInfo
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColumnIconOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldGetter
 import io.github.shijianjs.ktjs.vtable.tsTypes.ListTableConstructorOptionsHeaderEditorMerged
@@ -27,34 +27,34 @@ import kotlin.js.unsafeCast
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString98
+external interface DoubleOrString102
 
-inline fun DoubleOrString98(value: Double): DoubleOrString98 = value.unsafeCast<DoubleOrString98>()
-inline fun DoubleOrString98(value: String): DoubleOrString98 = value.unsafeCast<DoubleOrString98>()
-
-/**
- * 上游联合类型：`number` | `string`。
- */
-external interface DoubleOrString99
-
-inline fun DoubleOrString99(value: Double): DoubleOrString99 = value.unsafeCast<DoubleOrString99>()
-inline fun DoubleOrString99(value: String): DoubleOrString99 = value.unsafeCast<DoubleOrString99>()
+inline fun DoubleOrString102(value: Double): DoubleOrString102 = value.unsafeCast<DoubleOrString102>()
+inline fun DoubleOrString102(value: String): DoubleOrString102 = value.unsafeCast<DoubleOrString102>()
 
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString100
+external interface DoubleOrString103
 
-inline fun DoubleOrString100(value: Double): DoubleOrString100 = value.unsafeCast<DoubleOrString100>()
-inline fun DoubleOrString100(value: String): DoubleOrString100 = value.unsafeCast<DoubleOrString100>()
+inline fun DoubleOrString103(value: Double): DoubleOrString103 = value.unsafeCast<DoubleOrString103>()
+inline fun DoubleOrString103(value: String): DoubleOrString103 = value.unsafeCast<DoubleOrString103>()
 
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString101
+external interface DoubleOrString104
 
-inline fun DoubleOrString101(value: Double): DoubleOrString101 = value.unsafeCast<DoubleOrString101>()
-inline fun DoubleOrString101(value: String): DoubleOrString101 = value.unsafeCast<DoubleOrString101>()
+inline fun DoubleOrString104(value: Double): DoubleOrString104 = value.unsafeCast<DoubleOrString104>()
+inline fun DoubleOrString104(value: String): DoubleOrString104 = value.unsafeCast<DoubleOrString104>()
+
+/**
+ * 上游联合类型：`number` | `string`。
+ */
+external interface DoubleOrString105
+
+inline fun DoubleOrString105(value: Double): DoubleOrString105 = value.unsafeCast<DoubleOrString105>()
+inline fun DoubleOrString105(value: String): DoubleOrString105 = value.unsafeCast<DoubleOrString105>()
 
 /**
  * 上游联合类型：`string` | `ColumnIconOption`。
@@ -274,10 +274,10 @@ inline fun StringOrFieldGetter(noinline value: FieldGetter): StringOrFieldGetter
 /**
  * 上游联合类型：`SparklineSpec` | `(…) => …`。
  */
-external interface SparklineSpecOrCellInfoSparklineSpec
+external interface SparklineSpecOrCellInfoBaseSparklineSpec
 
-inline fun SparklineSpecOrCellInfoSparklineSpec(value: SparklineSpec): SparklineSpecOrCellInfoSparklineSpec = value.unsafeCast<SparklineSpecOrCellInfoSparklineSpec>()
-inline fun SparklineSpecOrCellInfoSparklineSpec(noinline value: (CellInfo) -> SparklineSpec): SparklineSpecOrCellInfoSparklineSpec = value.unsafeCast<SparklineSpecOrCellInfoSparklineSpec>()
+inline fun SparklineSpecOrCellInfoBaseSparklineSpec(value: SparklineSpec): SparklineSpecOrCellInfoBaseSparklineSpec = value.unsafeCast<SparklineSpecOrCellInfoBaseSparklineSpec>()
+inline fun SparklineSpecOrCellInfoBaseSparklineSpec(noinline value: (CellInfoBase) -> SparklineSpec): SparklineSpecOrCellInfoBaseSparklineSpec = value.unsafeCast<SparklineSpecOrCellInfoBaseSparklineSpec>()
 
 /**
  * 上游联合类型：`boolean` | `(…) => …`。
@@ -484,10 +484,10 @@ inline fun IStyleOptionOrStylePropertyFunctionArgIStyleOption2(noinline value: (
 /**
  * 上游联合类型：`SparklineSpec` | `(…) => …`。
  */
-external interface SparklineSpecOrCellInfoSparklineSpec2
+external interface SparklineSpecOrCellInfoBaseSparklineSpec2
 
-inline fun SparklineSpecOrCellInfoSparklineSpec2(value: SparklineSpec): SparklineSpecOrCellInfoSparklineSpec2 = value.unsafeCast<SparklineSpecOrCellInfoSparklineSpec2>()
-inline fun SparklineSpecOrCellInfoSparklineSpec2(noinline value: (CellInfo) -> SparklineSpec): SparklineSpecOrCellInfoSparklineSpec2 = value.unsafeCast<SparklineSpecOrCellInfoSparklineSpec2>()
+inline fun SparklineSpecOrCellInfoBaseSparklineSpec2(value: SparklineSpec): SparklineSpecOrCellInfoBaseSparklineSpec2 = value.unsafeCast<SparklineSpecOrCellInfoBaseSparklineSpec2>()
+inline fun SparklineSpecOrCellInfoBaseSparklineSpec2(noinline value: (CellInfoBase) -> SparklineSpec): SparklineSpecOrCellInfoBaseSparklineSpec2 = value.unsafeCast<SparklineSpecOrCellInfoBaseSparklineSpec2>()
 
 /**
  * 上游联合类型：`SwitchStyleOption` | `(…) => …`。

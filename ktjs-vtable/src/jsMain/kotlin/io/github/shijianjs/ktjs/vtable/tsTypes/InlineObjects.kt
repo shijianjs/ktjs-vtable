@@ -6,12 +6,16 @@
 package io.github.shijianjs.ktjs.vtable.tsTypes
 
 import io.github.shijianjs.ktjs.vtable.ColumnOrRow
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.editors.Placement
 import io.github.shijianjs.ktjs.vtable.editors.RectProps
+import io.github.shijianjs.ktjs.vtable.gantt.HorizontalOrVertical
 import io.github.shijianjs.ktjs.vtable.icon
+import io.github.shijianjs.ktjs.vtable.plugins.DetailTableOptionsMarginTuple
 import io.github.shijianjs.ktjs.vtable.render.layout.Group
 import io.github.shijianjs.ktjs.vtable.render.layout.Icon
+import io.github.shijianjs.ktjs.vtable.sheet.CellAddress
+import io.github.shijianjs.ktjs.vtable.sheet.CellRange
 import io.github.shijianjs.ktjs.vtable.state.InlineOrCellOrBody
 import io.github.shijianjs.ktjs.vtable.state.InlineOrCellOrBodyOrAll
 import io.github.shijianjs.ktjs.vtable.tsTypes.component.ICellAxisOption
@@ -160,7 +164,7 @@ external interface BaseTableAPIGetColAtOptions {
  */
 external interface BaseTableAPIMeasureTextOptions {
     var fontSize: Double
-    var fontWeight: StringOrDouble57?
+    var fontWeight: StringOrDouble76?
     var fontFamily: String
 }
 
@@ -309,7 +313,7 @@ external interface BaseTableConstructorOptionsResizeOptions {
  */
 external interface BaseTableConstructorOptionsDragOrderOptions {
     var dragHeaderMode: AllOrNoneOrColumnOrRow?
-    var validateDragOrderOnEnd: (CellAddress, CellAddress) -> Boolean?
+    var validateDragOrderOnEnd: (CellAddressBase, CellAddressBase) -> Boolean?
 }
 
 /**
@@ -359,22 +363,6 @@ external interface IBaseTableProtectedStickOptions {
 }
 
 /**
- * 上游内联对象类型（`ListTableProtected.columnWidthConfig`）。
- */
-external interface ListTableProtectedColumnWidthConfigOptions {
-    var key: StringOrDouble59
-    var width: Double
-}
-
-/**
- * 上游内联对象类型（`ListTableProtected.rowHeightConfig`）。
- */
-external interface ListTableProtectedRowHeightConfigOptions {
-    var key: Double
-    var height: Double
-}
-
-/**
  * 上游内联对象类型（`PivotChartProtected.columnWidthConfig`）。
  */
 external interface PivotChartProtectedColumnWidthConfigOptions {
@@ -386,10 +374,10 @@ external interface PivotChartProtectedColumnWidthConfigOptions {
  * 上游内联对象类型（`IconElement.hover`）。
  */
 external interface IconElementHoverOptions {
-    var x: DoubleOrString38
-    var y: DoubleOrString39
-    var width: DoubleOrStringOrStringDoubleOrString40
-    var height: DoubleOrStringOrStringDoubleOrString41
+    var x: DoubleOrString42
+    var y: DoubleOrString43
+    var width: DoubleOrStringOrStringDoubleOrString44
+    var height: DoubleOrStringOrStringDoubleOrString45
     var bgColor: String
     var radius: Double?
 }
@@ -405,16 +393,16 @@ external interface TextElementBackgroundOptions {
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.mouseenter_table`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.mouseenter_table`）。
  */
-external interface TableEventHandlersEventArgumentMapMouseenterTableOptions {
+external interface TableEventHandlersEventArgumentMapBaseMouseenterTableOptions {
     var event: JsAny?
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.scroll`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.scroll`）。
  */
-external interface TableEventHandlersEventArgumentMapScrollOptions {
+external interface TableEventHandlersEventArgumentMapBaseScrollOptions {
     var event: JsAny
     var scrollLeft: Double
     var scrollTop: Double
@@ -430,9 +418,9 @@ external interface TableEventHandlersEventArgumentMapScrollOptions {
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.scroll_vertical_end`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.scroll_vertical_end`）。
  */
-external interface TableEventHandlersEventArgumentMapScrollVerticalEndOptions {
+external interface TableEventHandlersEventArgumentMapBaseScrollVerticalEndOptions {
     var scrollLeft: Double
     var scrollTop: Double
     var scrollWidth: Double
@@ -442,43 +430,43 @@ external interface TableEventHandlersEventArgumentMapScrollVerticalEndOptions {
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.resize_column`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.resize_column`）。
  */
-external interface TableEventHandlersEventArgumentMapResizeColumnOptions {
+external interface TableEventHandlersEventArgumentMapBaseResizeColumnOptions {
     var col: Double
     var colWidth: Double
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.resize_column_end`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.resize_column_end`）。
  */
-external interface TableEventHandlersEventArgumentMapResizeColumnEndOptions {
+external interface TableEventHandlersEventArgumentMapBaseResizeColumnEndOptions {
     var col: Double
     var colWidths: Array<Double>
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.resize_row`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.resize_row`）。
  */
-external interface TableEventHandlersEventArgumentMapResizeRowOptions {
+external interface TableEventHandlersEventArgumentMapBaseResizeRowOptions {
     var row: Double
     var rowHeight: Double
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.change_header_position`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.change_header_position`）。
  */
-external interface TableEventHandlersEventArgumentMapChangeHeaderPositionOptions {
-    var source: CellAddress
-    var target: CellAddress
+external interface TableEventHandlersEventArgumentMapBaseChangeHeaderPositionOptions {
+    var source: CellAddressBase
+    var target: CellAddressBase
     var movingColumnOrRow: ColumnOrRow?
     var event: Event
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.change_header_position_start`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.change_header_position_start`）。
  */
-external interface TableEventHandlersEventArgumentMapChangeHeaderPositionStartOptions {
+external interface TableEventHandlersEventArgumentMapBaseChangeHeaderPositionStartOptions {
     var col: Double
     var row: Double
     var x: Double
@@ -492,18 +480,18 @@ external interface TableEventHandlersEventArgumentMapChangeHeaderPositionStartOp
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.sort_click`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.sort_click`）。
  */
-external interface TableEventHandlersEventArgumentMapSortClickOptions {
+external interface TableEventHandlersEventArgumentMapBaseSortClickOptions {
     var `field`: FieldDef
     var order: SortOrder
     var event: Event
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.freeze_click`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.freeze_click`）。
  */
-external interface TableEventHandlersEventArgumentMapFreezeClickOptions {
+external interface TableEventHandlersEventArgumentMapBaseFreezeClickOptions {
     var col: Double
     var row: Double
     var fields: Array<FieldDef>
@@ -511,18 +499,18 @@ external interface TableEventHandlersEventArgumentMapFreezeClickOptions {
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.selected_changed`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.selected_changed`）。
  */
-external interface TableEventHandlersEventArgumentMapSelectedChangedOptions {
+external interface TableEventHandlersEventArgumentMapBaseSelectedChangedOptions {
     var col: Double
     var row: Double
     var ranges: Array<CellRange>
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.copy_data`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.copy_data`）。
  */
-external interface TableEventHandlersEventArgumentMapCopyDataOptions {
+external interface TableEventHandlersEventArgumentMapBaseCopyDataOptions {
     var cellRange: Array<CellRange>
     var copyData: String
     var isCut: Boolean
@@ -531,14 +519,14 @@ external interface TableEventHandlersEventArgumentMapCopyDataOptions {
 /**
  * 上游 `CellAddress & { … }`。
  */
-external interface TableEventHandlersEventArgumentMapDropdownIconClickMerged : CellAddress {
+external interface TableEventHandlersEventArgumentMapBaseDropdownIconClickMerged : CellAddress {
     var event: Event
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.show_menu`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.show_menu`）。
  */
-external interface TableEventHandlersEventArgumentMapShowMenuOptions {
+external interface TableEventHandlersEventArgumentMapBaseShowMenuOptions {
     var x: Double
     var y: Double
     var col: Double
@@ -547,9 +535,9 @@ external interface TableEventHandlersEventArgumentMapShowMenuOptions {
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.icon_click`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.icon_click`）。
  */
-external interface TableEventHandlersEventArgumentMapIconClickOptions {
+external interface TableEventHandlersEventArgumentMapBaseIconClickOptions {
     var name: String
     var col: Double
     var row: Double
@@ -561,9 +549,9 @@ external interface TableEventHandlersEventArgumentMapIconClickOptions {
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.pivot_sort_click`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.pivot_sort_click`）。
  */
-external interface TableEventHandlersEventArgumentMapPivotSortClickOptions {
+external interface TableEventHandlersEventArgumentMapBasePivotSortClickOptions {
     var col: Double
     var row: Double
     var order: SortOrder
@@ -573,9 +561,9 @@ external interface TableEventHandlersEventArgumentMapPivotSortClickOptions {
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.tree_hierarchy_state_change`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.tree_hierarchy_state_change`）。
  */
-external interface TableEventHandlersEventArgumentMapTreeHierarchyStateChangeOptions {
+external interface TableEventHandlersEventArgumentMapBaseTreeHierarchyStateChangeOptions {
     var col: Double
     var row: Double
     var changeAll: Boolean?
@@ -586,9 +574,9 @@ external interface TableEventHandlersEventArgumentMapTreeHierarchyStateChangeOpt
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.vchart_event_type`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.vchart_event_type`）。
  */
-external interface TableEventHandlersEventArgumentMapVchartEventTypeOptions {
+external interface TableEventHandlersEventArgumentMapBaseVchartEventTypeOptions {
     var eventName: String
     var col: Double
     var row: Double
@@ -596,9 +584,9 @@ external interface TableEventHandlersEventArgumentMapVchartEventTypeOptions {
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.legend_item_click`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.legend_item_click`）。
  */
-external interface TableEventHandlersEventArgumentMapLegendItemClickOptions {
+external interface TableEventHandlersEventArgumentMapBaseLegendItemClickOptions {
     var model: JsAny
     var value: JsAny
     var event: JsAny
@@ -607,36 +595,36 @@ external interface TableEventHandlersEventArgumentMapLegendItemClickOptions {
 /**
  * 上游 `MousePointerCellEvent & { … }`。
  */
-external interface TableEventHandlersEventArgumentMapMouseenterAxisMerged : MousePointerCellEvent {
+external interface TableEventHandlersEventArgumentMapBaseMouseenterAxisMerged : MousePointerCellEvent {
     var axisPosition: LeftOrTopOrRightOrBottom
 }
 
 /**
  * 上游 `MousePointerCellEvent & { … }`。
  */
-external interface TableEventHandlersEventArgumentMapCheckboxStateChangeMerged : MousePointerCellEvent {
+external interface TableEventHandlersEventArgumentMapBaseCheckboxStateChangeMerged : MousePointerCellEvent {
     var checked: Boolean
 }
 
 /**
  * 上游 `MousePointerCellEvent & { … }`。
  */
-external interface TableEventHandlersEventArgumentMapRadioStateChangeMerged : MousePointerCellEvent {
+external interface TableEventHandlersEventArgumentMapBaseRadioStateChangeMerged : MousePointerCellEvent {
     var radioIndexInCell: Double?
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.before_init`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.before_init`）。
  */
-external interface TableEventHandlersEventArgumentMapBeforeInitOptions {
+external interface TableEventHandlersEventArgumentMapBaseBeforeInitOptions {
     var options: BaseTableConstructorOptions
     var container: HTMLElement?
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.after_update_cell_content_width`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.after_update_cell_content_width`）。
  */
-external interface TableEventHandlersEventArgumentMapAfterUpdateCellContentWidthOptions {
+external interface TableEventHandlersEventArgumentMapBaseAfterUpdateCellContentWidthOptions {
     var col: Double
     var row: Double
     var cellHeight: Double
@@ -646,99 +634,99 @@ external interface TableEventHandlersEventArgumentMapAfterUpdateCellContentWidth
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.selectComp`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.selectComp`）。
  */
-external interface TableEventHandlersEventArgumentMapSelectCompOptions {
+external interface TableEventHandlersEventArgumentMapBaseSelectCompOptions {
     var rect: JsAny
     var fillhandle: JsAny?
     var role: String
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.after_update_select_border_height`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.after_update_select_border_height`）。
  */
-external interface TableEventHandlersEventArgumentMapAfterUpdateSelectBorderHeightOptions {
+external interface TableEventHandlersEventArgumentMapBaseAfterUpdateSelectBorderHeightOptions {
     var startRow: Double
     var endRow: Double
     var currentHeight: Double
-    var selectComp: TableEventHandlersEventArgumentMapSelectCompOptions
+    var selectComp: TableEventHandlersEventArgumentMapBaseSelectCompOptions
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.change_cell_value`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.change_cell_value`）。
  */
-external interface TableEventHandlersEventArgumentMapChangeCellValueOptions {
+external interface TableEventHandlersEventArgumentMapBaseChangeCellValueOptions {
     var col: Double
     var row: Double
-    var recordIndex: DoubleOrArrayDouble55?
+    var recordIndex: DoubleOrArrayDouble82?
     var `field`: FieldDef?
-    var rawValue: StringOrDouble62
-    var currentValue: StringOrDouble63
-    var changedValue: StringOrDouble64
+    var rawValue: StringOrDouble80
+    var currentValue: StringOrDouble81
+    var changedValue: StringOrDouble82
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.change_cell_values`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.change_cell_values`）。
  */
-external interface TableEventHandlersEventArgumentMapChangeCellValuesOptions {
-    var values: Array<TableEventHandlersEventArgumentMapChangeCellValueOptions>
+external interface TableEventHandlersEventArgumentMapBaseChangeCellValuesOptions {
+    var values: Array<TableEventHandlersEventArgumentMapBaseChangeCellValueOptions>
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.drag_fill_handle_end`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.drag_fill_handle_end`）。
  */
-external interface TableEventHandlersEventArgumentMapDragFillHandleEndOptions {
+external interface TableEventHandlersEventArgumentMapBaseDragFillHandleEndOptions {
     var direction: LeftOrTopOrRightOrBottom?
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.button_click`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.button_click`）。
  */
-external interface TableEventHandlersEventArgumentMapButtonClickOptions {
+external interface TableEventHandlersEventArgumentMapBaseButtonClickOptions {
     var col: Double
     var row: Double
     var event: Event
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.before_cache_chart_image`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.before_cache_chart_image`）。
  */
-external interface TableEventHandlersEventArgumentMapBeforeCacheChartImageOptions {
+external interface TableEventHandlersEventArgumentMapBaseBeforeCacheChartImageOptions {
     var chartInstance: JsAny
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.pasted_data`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.pasted_data`）。
  */
-external interface TableEventHandlersEventArgumentMapPastedDataOptions {
+external interface TableEventHandlersEventArgumentMapBasePastedDataOptions {
     var col: Double
     var row: Double
-    var pasteData: Array<Array<StringOrDouble65>>
+    var pasteData: Array<Array<StringOrDouble83>>
     var changedCellResults: Array<Array<Boolean>>
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.plugin_event`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.plugin_event`）。
  */
-external interface TableEventHandlersEventArgumentMapPluginEventOptions {
+external interface TableEventHandlersEventArgumentMapBasePluginEventOptions {
     var event: JsAny
     var plugin: JsAny
     var pluginEventInfo: JsAny
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.add_record`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.add_record`）。
  */
-external interface TableEventHandlersEventArgumentMapAddRecordOptions {
+external interface TableEventHandlersEventArgumentMapBaseAddRecordOptions {
     var records: Array<JsAny>
-    var recordIndex: DoubleOrArrayDouble56?
+    var recordIndex: DoubleOrArrayDouble83?
     var recordCount: Double
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.delete_record`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.delete_record`）。
  */
-external interface TableEventHandlersEventArgumentMapDeleteRecordOptions {
+external interface TableEventHandlersEventArgumentMapBaseDeleteRecordOptions {
     var recordIndexs: ArrayDoubleOrArrayArrayDouble2
     var records: Array<JsAny>
     var rowIndexs: Array<Double>
@@ -746,27 +734,27 @@ external interface TableEventHandlersEventArgumentMapDeleteRecordOptions {
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.update_record`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.update_record`）。
  */
-external interface TableEventHandlersEventArgumentMapUpdateRecordOptions {
+external interface TableEventHandlersEventArgumentMapBaseUpdateRecordOptions {
     var records: Array<JsAny>
-    var recordIndexs: Array<DoubleOrArrayDouble57>
+    var recordIndexs: Array<DoubleOrArrayDouble84>
     var updateCount: Double
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.add_column`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.add_column`）。
  */
-external interface TableEventHandlersEventArgumentMapAddColumnOptions {
+external interface TableEventHandlersEventArgumentMapBaseAddColumnOptions {
     var columnIndex: Double
     var columnCount: Double
     var columns: ColumnsDefine
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.delete_column`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.delete_column`）。
  */
-external interface TableEventHandlersEventArgumentMapDeleteColumnOptions {
+external interface TableEventHandlersEventArgumentMapBaseDeleteColumnOptions {
     var deleteColIndexs: Array<Double>
     var columns: ColumnsDefine
     var deletedColumns: ColumnsDefine?
@@ -774,9 +762,9 @@ external interface TableEventHandlersEventArgumentMapDeleteColumnOptions {
 }
 
 /**
- * 上游内联对象类型（`TableEventHandlersEventArgumentMap.merge_cells`）。
+ * 上游内联对象类型（`TableEventHandlersEventArgumentMapBase.merge_cells`）。
  */
-external interface TableEventHandlersEventArgumentMapMergeCellsOptions {
+external interface TableEventHandlersEventArgumentMapBaseMergeCellsOptions {
     var startCol: Double
     var startRow: Double
     var endCol: Double
@@ -814,7 +802,7 @@ external interface TotalsColumnMerged : Total {
  */
 external interface SparklineSpecXFieldOptions {
     var `field`: String
-    var domain: Array<DoubleOrString50>?
+    var domain: Array<DoubleOrString54>?
 }
 
 /**
@@ -822,7 +810,7 @@ external interface SparklineSpecXFieldOptions {
  */
 external interface SparklineSpecYFieldOptions {
     var `field`: String
-    var domain: SparklineSpecDomainTuple?
+    var domain: DetailTableOptionsMarginTuple?
 }
 
 /**
@@ -844,7 +832,7 @@ external interface SparklineSpecPointOptions {
  * 上游内联对象类型（`IExtensionRowDefine.rowTree`）。
  */
 external interface IExtensionRowDefineRowTreeOptions {
-    var dimensionKey: StringOrDouble69
+    var dimensionKey: StringOrDouble87
     var value: String
 }
 
@@ -919,7 +907,7 @@ external interface PivotChartConstructorOptionsChartDimensionLinkageOptions {
  * 上游内联对象类型（`TableKeyboardOptions.getCopyCellValue`）。
  */
 external interface TableKeyboardOptionsGetCopyCellValueOptions {
-    var value: (Double, Double) -> StringOrDouble94?
+    var value: (Double, Double) -> StringOrDouble112?
     var html: (Double, Double) -> String?
 }
 

@@ -1,12 +1,13 @@
 # ktjs-vtable
 
-Kotlin/JS wrapper for [`@visactor/vtable`](https://www.npmjs.com/package/@visactor/vtable) 1.26.9 and
-[`@visactor/vtable-editors`](https://www.npmjs.com/package/@visactor/vtable-editors) 1.26.9 — the
-open-source, MIT licensed part of VisActor VTable. One Gradle module; the Kotlin sub-packages mirror
-the upstream directories (`core`, `tsTypes`, `components`, `editors`, …), with 206 generated files.
+Kotlin/JS wrapper for the open-source, MIT licensed packages of
+[VisActor VTable](https://github.com/VisActor/VTable) 1.26.9: `@visactor/vtable`, `-editors`, `-export`,
+`-search`, `-plugins`, `-gantt`, `-sheet` and `-calendar`. One Gradle module; the core's Kotlin
+sub-packages mirror the upstream directories (`core`, `tsTypes`, `components`, …), while every other
+package gets one flat sub-package (`editors`, `export`, `search`, `plugins`, `gantt`, `sheet`,
+`calendar`), with 356 generated files.
 
-`@visactor/vtable-export`, `-search`, `-plugins`, `-gantt`, `-sheet`, `-calendar` are not wrapped yet,
-and the React / Vue / OpenInula bindings are deliberately excluded.
+The React / Vue / OpenInula bindings are deliberately excluded.
 
 ## Installation
 
@@ -49,6 +50,12 @@ Options are `external interface`s built with `unsafeJso` or the DSL helpers; str
 | `…vtable.tsTypes` | constructor options, theme types and other type declarations |
 | `…vtable.tsTypes.listTable.define` | `ColumnDefine`, `TextColumnDefine`, `GroupColumnDefine`, … |
 | `…vtable.editors` | `InputEditor`, `TextAreaEditor`, `DateInputEditor`, `ListEditor`, `IEditor` |
+| `…vtable.export` | `exportVTableToCsv`, `exportVTableToExcel`, `downloadCsv`, `downloadExcel`, `IVTable` |
+| `…vtable.search` | `SearchComponent`, `SearchComponentOption` |
+| `…vtable.plugins` | `TableExportPlugin`, `ContextMenuPlugin`, `HistoryPlugin`, `FilterPlugin`, … |
+| `…vtable.gantt` | `Gantt`, `GanttConstructorOptions`, `ITimelineScale`, … |
+| `…vtable.sheet` | `VTableSheet`, `IVTableSheetOptions`, `ISheetDefine`, … |
+| `…vtable.calendar` | `Calendar`, `CalendarConstructorOptions`, … |
 | `…vtable.dsl` | the hand-written helpers: `listTableOptions`, `textColumn`, `row`, `VTable` |
 
 Directories with hyphens become lower-camel package segments (`bodyHelper`, `headerHelper`,
@@ -64,6 +71,12 @@ the generator. Do not edit the generated files by hand — regenerate them inste
 python scripts/generate-api.py \
     --types build/js/node_modules/@visactor/vtable/es \
     --editors-types build/js/node_modules/@visactor/vtable-editors/es \
+    --extra-types export=build/js/node_modules/@visactor/vtable-export/es \
+    --extra-types search=build/js/node_modules/@visactor/vtable-search/es \
+    --extra-types plugins=build/js/node_modules/@visactor/vtable-plugins/es \
+    --extra-types gantt=build/js/node_modules/@visactor/vtable-gantt/es \
+    --extra-types sheet=build/js/node_modules/@visactor/vtable-sheet/es \
+    --extra-types calendar=build/js/node_modules/@visactor/vtable-calendar/es \
     --emit
 ./gradlew :ktjs-vtable:compileKotlinJs
 ```

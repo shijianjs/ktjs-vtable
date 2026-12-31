@@ -6,6 +6,7 @@
 
 package io.github.shijianjs.ktjs.vtable.editors
 
+import io.github.shijianjs.ktjs.vtable.plugins.createElement
 import kotlin.js.JsAny
 import web.html.HTMLElement
 import web.html.HTMLInputElement
@@ -30,7 +31,7 @@ open external class ListEditor {
     var beforeEnd: () -> Unit?
     var getInputElement: () -> HTMLElement?
     var setElement: (HTMLInputElement) -> Unit?
-    var validateValue: (JsAny, JsAny, CellAddress, JsAny, Boolean) -> BooleanOrValidateEnumOrPromiseBooleanOrValidateEnum2?
+    var validateValue: (JsAny, JsAny, CellAddressBase, JsAny, Boolean) -> BooleanOrValidateEnumOrPromiseBooleanOrValidateEnum2?
     var prepareEdit: (PrepareEditContext) -> Unit?
     var beginEditing: (HTMLElement, ReferencePosition, JsAny) -> Unit?
     var exit: () -> Unit?

@@ -10,7 +10,7 @@ import kotlin.js.unsafeCast
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble24
+external interface StringOrDouble26
 
-inline fun StringOrDouble24(value: String): StringOrDouble24 = value.unsafeCast<StringOrDouble24>()
-inline fun StringOrDouble24(value: Double): StringOrDouble24 = value.unsafeCast<StringOrDouble24>()
+inline fun StringOrDouble26(value: String): StringOrDouble26 = value.unsafeCast<StringOrDouble26>()
+inline fun StringOrDouble26(value: Double): StringOrDouble26 = value.unsafeCast<StringOrDouble26>()

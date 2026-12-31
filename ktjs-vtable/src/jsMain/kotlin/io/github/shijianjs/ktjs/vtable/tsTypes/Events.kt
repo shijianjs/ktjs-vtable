@@ -7,15 +7,18 @@ package io.github.shijianjs.ktjs.vtable.tsTypes
 
 import io.github.shijianjs.ktjs.vtable.components.legend.continueLegend.ContinueTableLegendGetLegendBoundsOptions
 import io.github.shijianjs.ktjs.vtable.dataset.FlatDataToObjectsBuildRecordOptions
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.event.ClipboardRangeStartOptions
+import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
+import io.github.shijianjs.ktjs.vtable.sheet.CellAddress
+import io.github.shijianjs.ktjs.vtable.sheet.CellRange
 import kotlin.js.JsAny
 import web.events.Event
 import web.keyboard.KeyboardEvent
 import web.touch.TouchEvent
 
 external interface DrillMenuEventInfo {
-    var dimensionKey: StringOrDouble61
+    var dimensionKey: StringOrDouble79
     var title: String
     var drillDown: Boolean
     var drillUp: Boolean
@@ -24,7 +27,7 @@ external interface DrillMenuEventInfo {
     var event: Event
 }
 
-typealias EventListenerId = Double
+typealias EventListenerId2 = Double
 
 typealias KeyboardEventListener = (KeyboardEvent) -> Unit
 
@@ -37,7 +40,7 @@ external interface KeydownEvent {
 }
 
 /**
- * 上游 `CellAddress & { … }`。
+ * 上游 `CellAddressBase & { … }`。
  */
 external interface MenuEvent : CellAddress {
     var dropDownMenu: Array<MenuListItem>
@@ -50,7 +53,7 @@ typealias MousePointerCellEvent = JsAny
  * 上游 `MousePointerCellEvent & { … }`。
  */
 external interface MousePointerMultiCellEvent : MousePointerCellEvent {
-    var cells: Array<Array<CellInfo>>
+    var cells: Array<Array<CellInfoBase>>
 }
 
 /**
@@ -61,20 +64,20 @@ external interface MousePointerSparklineEvent : MousePointerCellEvent {
 }
 
 /**
- * 上游 `CellAddress & { … }`。
+ * 上游 `CellAddressBase & { … }`。
  */
 external interface SelectedCellEvent : CellAddress {
     var ranges: Array<CellRange>
 }
 
-external interface TableEventHandlersEventArgumentMap {
+external interface TableEventHandlersEventArgumentMapBase {
     var selected_cell: SelectedCellEvent
     var selected_clear: FlatDataToObjectsBuildRecordOptions
     var click_cell: MousePointerCellEvent
     var dblclick_cell: MousePointerCellEvent
-    var mouseenter_table: TableEventHandlersEventArgumentMapMouseenterTableOptions
-    var mouseleave_table: TableEventHandlersEventArgumentMapMouseenterTableOptions
-    var mousedown_table: TableEventHandlersEventArgumentMapMouseenterTableOptions
+    var mouseenter_table: TableEventHandlersEventArgumentMapBaseMouseenterTableOptions
+    var mouseleave_table: TableEventHandlersEventArgumentMapBaseMouseenterTableOptions
+    var mousedown_table: TableEventHandlersEventArgumentMapBaseMouseenterTableOptions
     var mousemove_table: MousePointerCellEvent
     var mouseenter_cell: MousePointerCellEvent
     var mouseleave_cell: MousePointerCellEvent
@@ -86,75 +89,75 @@ external interface TableEventHandlersEventArgumentMap {
     var context_menu_click: ContextMenuClickEventArgs
     var before_keydown: KeydownEvent
     var keydown: KeydownEvent
-    var scroll: TableEventHandlersEventArgumentMapScrollOptions
-    var can_scroll: TableEventHandlersEventArgumentMapScrollOptions
-    var scroll_vertical_end: TableEventHandlersEventArgumentMapScrollVerticalEndOptions
-    var scroll_horizontal_end: TableEventHandlersEventArgumentMapScrollVerticalEndOptions
-    var resize_column: TableEventHandlersEventArgumentMapResizeColumnOptions
-    var resize_column_end: TableEventHandlersEventArgumentMapResizeColumnEndOptions
-    var resize_row: TableEventHandlersEventArgumentMapResizeRowOptions
-    var resize_row_end: TableEventHandlersEventArgumentMapResizeRowOptions
-    var change_header_position: TableEventHandlersEventArgumentMapChangeHeaderPositionOptions
-    var change_header_position_start: TableEventHandlersEventArgumentMapChangeHeaderPositionStartOptions
-    var changing_header_position: TableEventHandlersEventArgumentMapChangeHeaderPositionStartOptions
-    var change_header_position_fail: TableEventHandlersEventArgumentMapChangeHeaderPositionOptions
-    var sort_click: TableEventHandlersEventArgumentMapSortClickOptions
-    var after_sort: TableEventHandlersEventArgumentMapSortClickOptions
-    var freeze_click: TableEventHandlersEventArgumentMapFreezeClickOptions
+    var scroll: TableEventHandlersEventArgumentMapBaseScrollOptions
+    var can_scroll: TableEventHandlersEventArgumentMapBaseScrollOptions
+    var scroll_vertical_end: TableEventHandlersEventArgumentMapBaseScrollVerticalEndOptions
+    var scroll_horizontal_end: TableEventHandlersEventArgumentMapBaseScrollVerticalEndOptions
+    var resize_column: TableEventHandlersEventArgumentMapBaseResizeColumnOptions
+    var resize_column_end: TableEventHandlersEventArgumentMapBaseResizeColumnEndOptions
+    var resize_row: TableEventHandlersEventArgumentMapBaseResizeRowOptions
+    var resize_row_end: TableEventHandlersEventArgumentMapBaseResizeRowOptions
+    var change_header_position: TableEventHandlersEventArgumentMapBaseChangeHeaderPositionOptions
+    var change_header_position_start: TableEventHandlersEventArgumentMapBaseChangeHeaderPositionStartOptions
+    var changing_header_position: TableEventHandlersEventArgumentMapBaseChangeHeaderPositionStartOptions
+    var change_header_position_fail: TableEventHandlersEventArgumentMapBaseChangeHeaderPositionOptions
+    var sort_click: TableEventHandlersEventArgumentMapBaseSortClickOptions
+    var after_sort: TableEventHandlersEventArgumentMapBaseSortClickOptions
+    var freeze_click: TableEventHandlersEventArgumentMapBaseFreezeClickOptions
     var dropdown_menu_click: DropDownMenuEventArgs
     var mouseover_chart_symbol: MousePointerSparklineEvent
     var drag_select_end: MousePointerMultiCellEvent
-    var selected_changed: TableEventHandlersEventArgumentMapSelectedChangedOptions
-    var copy_data: TableEventHandlersEventArgumentMapCopyDataOptions
+    var selected_changed: TableEventHandlersEventArgumentMapBaseSelectedChangedOptions
+    var copy_data: TableEventHandlersEventArgumentMapBaseCopyDataOptions
     var drillmenu_click: DrillMenuEventInfo
-    var dropdown_icon_click: TableEventHandlersEventArgumentMapDropdownIconClickMerged
-    var dropdown_menu_clear: CellAddress
-    var show_menu: TableEventHandlersEventArgumentMapShowMenuOptions
-    var hide_menu: TableEventHandlersEventArgumentMapHideMenuTuple
-    var icon_click: TableEventHandlersEventArgumentMapIconClickOptions
-    var pivot_sort_click: TableEventHandlersEventArgumentMapPivotSortClickOptions
-    var tree_hierarchy_state_change: TableEventHandlersEventArgumentMapTreeHierarchyStateChangeOptions
-    var vchart_event_type: TableEventHandlersEventArgumentMapVchartEventTypeOptions
-    var change_order: TableEventHandlersEventArgumentMapHideMenuTuple
+    var dropdown_icon_click: TableEventHandlersEventArgumentMapBaseDropdownIconClickMerged
+    var dropdown_menu_clear: CellAddressBase
+    var show_menu: TableEventHandlersEventArgumentMapBaseShowMenuOptions
+    var hide_menu: TableEventHandlersEventArgumentMapBaseHideMenuTuple
+    var icon_click: TableEventHandlersEventArgumentMapBaseIconClickOptions
+    var pivot_sort_click: TableEventHandlersEventArgumentMapBasePivotSortClickOptions
+    var tree_hierarchy_state_change: TableEventHandlersEventArgumentMapBaseTreeHierarchyStateChangeOptions
+    var vchart_event_type: TableEventHandlersEventArgumentMapBaseVchartEventTypeOptions
+    var change_order: TableEventHandlersEventArgumentMapBaseHideMenuTuple
     var source_length_update: Double
-    var legend_item_click: TableEventHandlersEventArgumentMapLegendItemClickOptions
-    var legend_item_hover: TableEventHandlersEventArgumentMapLegendItemClickOptions
-    var legend_item_unHover: TableEventHandlersEventArgumentMapLegendItemClickOptions
-    var legend_change: TableEventHandlersEventArgumentMapLegendItemClickOptions
-    var mouseenter_axis: TableEventHandlersEventArgumentMapMouseenterAxisMerged
-    var mouseleave_axis: TableEventHandlersEventArgumentMapMouseenterAxisMerged
-    var checkbox_state_change: TableEventHandlersEventArgumentMapCheckboxStateChangeMerged
-    var radio_state_change: TableEventHandlersEventArgumentMapRadioStateChangeMerged
-    var switch_state_change: TableEventHandlersEventArgumentMapCheckboxStateChangeMerged
-    var before_init: TableEventHandlersEventArgumentMapBeforeInitOptions
-    var before_update_option: TableEventHandlersEventArgumentMapBeforeInitOptions
+    var legend_item_click: TableEventHandlersEventArgumentMapBaseLegendItemClickOptions
+    var legend_item_hover: TableEventHandlersEventArgumentMapBaseLegendItemClickOptions
+    var legend_item_unHover: TableEventHandlersEventArgumentMapBaseLegendItemClickOptions
+    var legend_change: TableEventHandlersEventArgumentMapBaseLegendItemClickOptions
+    var mouseenter_axis: TableEventHandlersEventArgumentMapBaseMouseenterAxisMerged
+    var mouseleave_axis: TableEventHandlersEventArgumentMapBaseMouseenterAxisMerged
+    var checkbox_state_change: TableEventHandlersEventArgumentMapBaseCheckboxStateChangeMerged
+    var radio_state_change: TableEventHandlersEventArgumentMapBaseRadioStateChangeMerged
+    var switch_state_change: TableEventHandlersEventArgumentMapBaseCheckboxStateChangeMerged
+    var before_init: TableEventHandlersEventArgumentMapBaseBeforeInitOptions
+    var before_update_option: TableEventHandlersEventArgumentMapBaseBeforeInitOptions
     var before_set_size: ContinueTableLegendGetLegendBoundsOptions
     var after_render: JsAny
     var initialized: JsAny
     var updated: JsAny
-    var after_update_cell_content_width: TableEventHandlersEventArgumentMapAfterUpdateCellContentWidthOptions
-    var after_update_select_border_height: TableEventHandlersEventArgumentMapAfterUpdateSelectBorderHeightOptions
-    var change_cell_value: TableEventHandlersEventArgumentMapChangeCellValueOptions
-    var change_cell_values: TableEventHandlersEventArgumentMapChangeCellValuesOptions
+    var after_update_cell_content_width: TableEventHandlersEventArgumentMapBaseAfterUpdateCellContentWidthOptions
+    var after_update_select_border_height: TableEventHandlersEventArgumentMapBaseAfterUpdateSelectBorderHeightOptions
+    var change_cell_value: TableEventHandlersEventArgumentMapBaseChangeCellValueOptions
+    var change_cell_values: TableEventHandlersEventArgumentMapBaseChangeCellValuesOptions
     var mousedown_fill_handle: FlatDataToObjectsBuildRecordOptions
-    var drag_fill_handle_end: TableEventHandlersEventArgumentMapDragFillHandleEndOptions
+    var drag_fill_handle_end: TableEventHandlersEventArgumentMapBaseDragFillHandleEndOptions
     var dblclick_fill_handle: FlatDataToObjectsBuildRecordOptions
     var empty_tip_click: FlatDataToObjectsBuildRecordOptions
     var empty_tip_dblclick: FlatDataToObjectsBuildRecordOptions
-    var button_click: TableEventHandlersEventArgumentMapButtonClickOptions
-    var before_cache_chart_image: TableEventHandlersEventArgumentMapBeforeCacheChartImageOptions
-    var pasted_data: TableEventHandlersEventArgumentMapPastedDataOptions
-    var plugin_event: TableEventHandlersEventArgumentMapPluginEventOptions
-    var add_record: TableEventHandlersEventArgumentMapAddRecordOptions
-    var delete_record: TableEventHandlersEventArgumentMapDeleteRecordOptions
-    var update_record: TableEventHandlersEventArgumentMapUpdateRecordOptions
-    var add_column: TableEventHandlersEventArgumentMapAddColumnOptions
-    var delete_column: TableEventHandlersEventArgumentMapDeleteColumnOptions
-    var merge_cells: TableEventHandlersEventArgumentMapMergeCellsOptions
-    var unmerge_cells: TableEventHandlersEventArgumentMapMergeCellsOptions
+    var button_click: TableEventHandlersEventArgumentMapBaseButtonClickOptions
+    var before_cache_chart_image: TableEventHandlersEventArgumentMapBaseBeforeCacheChartImageOptions
+    var pasted_data: TableEventHandlersEventArgumentMapBasePastedDataOptions
+    var plugin_event: TableEventHandlersEventArgumentMapBasePluginEventOptions
+    var add_record: TableEventHandlersEventArgumentMapBaseAddRecordOptions
+    var delete_record: TableEventHandlersEventArgumentMapBaseDeleteRecordOptions
+    var update_record: TableEventHandlersEventArgumentMapBaseUpdateRecordOptions
+    var add_column: TableEventHandlersEventArgumentMapBaseAddColumnOptions
+    var delete_column: TableEventHandlersEventArgumentMapBaseDeleteColumnOptions
+    var merge_cells: TableEventHandlersEventArgumentMapBaseMergeCellsOptions
+    var unmerge_cells: TableEventHandlersEventArgumentMapBaseMergeCellsOptions
 }
 
-external interface TableEventHandlersReturnMap {
+external interface TableEventHandlersReturnMapBase {
     var selected_cell: Unit
     var selected_clear: Unit
     var click_cell: Unit
@@ -246,10 +249,10 @@ external interface TableEventHandlersReturnMap {
     var filter_menu_hide: ClipboardRangeStartOptions
 }
 
-typealias TableEventListener = (JsAny) -> JsAny
+typealias TableEventListenerBase = (JsAny) -> JsAny
 
 /**
- * 上游 `CellAddress & { … }`。
+ * 上游 `CellAddressBase & { … }`。
  */
 external interface TouchCellEvent : CellAddress {
     var event: TouchEvent

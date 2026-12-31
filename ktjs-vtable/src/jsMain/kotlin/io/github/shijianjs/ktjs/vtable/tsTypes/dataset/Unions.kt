@@ -22,3 +22,75 @@ external interface StringOrArrayString2
 
 inline fun StringOrArrayString2(value: String): StringOrArrayString2 = value.unsafeCast<StringOrArrayString2>()
 inline fun StringOrArrayString2(value: Array<String>): StringOrArrayString2 = value.unsafeCast<StringOrArrayString2>()
+
+/**
+ * 上游联合类型：`string` | `array<ref:string>`。
+ */
+external interface StringOrArrayString3
+
+inline fun StringOrArrayString3(value: String): StringOrArrayString3 = value.unsafeCast<StringOrArrayString3>()
+inline fun StringOrArrayString3(value: Array<String>): StringOrArrayString3 = value.unsafeCast<StringOrArrayString3>()
+
+/**
+ * 上游联合类型：`string` | `array<ref:string>`。
+ */
+external interface StringOrArrayString4
+
+inline fun StringOrArrayString4(value: String): StringOrArrayString4 = value.unsafeCast<StringOrArrayString4>()
+inline fun StringOrArrayString4(value: Array<String>): StringOrArrayString4 = value.unsafeCast<StringOrArrayString4>()
+
+/**
+ * 上游联合类型：`string` | `array<ref:string>`。
+ */
+external interface StringOrArrayString5
+
+inline fun StringOrArrayString5(value: String): StringOrArrayString5 = value.unsafeCast<StringOrArrayString5>()
+inline fun StringOrArrayString5(value: Array<String>): StringOrArrayString5 = value.unsafeCast<StringOrArrayString5>()
+
+/**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble115
+
+inline fun StringOrDouble115(value: String): StringOrDouble115 = value.unsafeCast<StringOrDouble115>()
+inline fun StringOrDouble115(value: Double): StringOrDouble115 = value.unsafeCast<StringOrDouble115>()
+
+/**
+ * 上游联合类型：`string` | `array<ref:string>`。
+ */
+external interface StringOrArrayString6
+
+inline fun StringOrArrayString6(value: String): StringOrArrayString6 = value.unsafeCast<StringOrArrayString6>()
+inline fun StringOrArrayString6(value: Array<String>): StringOrArrayString6 = value.unsafeCast<StringOrArrayString6>()
+
+/**
+ * 上游联合类型：`string` | `array<ref:string>`。
+ */
+external interface StringOrArrayString7
+
+inline fun StringOrArrayString7(value: String): StringOrArrayString7 = value.unsafeCast<StringOrArrayString7>()
+inline fun StringOrArrayString7(value: Array<String>): StringOrArrayString7 = value.unsafeCast<StringOrArrayString7>()
+
+/**
+ * 上游联合类型：`string` | `array<ref:string>`。
+ */
+external interface StringOrArrayString8
+
+inline fun StringOrArrayString8(value: String): StringOrArrayString8 = value.unsafeCast<StringOrArrayString8>()
+inline fun StringOrArrayString8(value: Array<String>): StringOrArrayString8 = value.unsafeCast<StringOrArrayString8>()
+
+/**
+ * 上游联合类型：`string` | `array<ref:string>`。
+ */
+external interface StringOrArrayString9
+
+inline fun StringOrArrayString9(value: String): StringOrArrayString9 = value.unsafeCast<StringOrArrayString9>()
+inline fun StringOrArrayString9(value: Array<String>): StringOrArrayString9 = value.unsafeCast<StringOrArrayString9>()
+
+/**
+ * 上游联合类型：`string` | `array<ref:string>`。
+ */
+external interface StringOrArrayString10
+
+inline fun StringOrArrayString10(value: String): StringOrArrayString10 = value.unsafeCast<StringOrArrayString10>()
+inline fun StringOrArrayString10(value: Array<String>): StringOrArrayString10 = value.unsafeCast<StringOrArrayString10>()

@@ -13,8 +13,9 @@ dependencies {
 }
 ```
 
-The module declares `@visactor/vtable` and `@visactor/vtable-editors` as npm dependencies, so a
-consumer does not add them separately. Both are MIT-licensed; nothing else from VTable is pulled in.
+The module declares all eight open-source npm packages (`@visactor/vtable`, `-editors`, `-export`,
+`-search`, `-plugins`, `-gantt`, `-sheet`, `-calendar`) as npm dependencies, so a consumer does not add
+them separately. All are MIT-licensed; nothing else from VTable is pulled in.
 
 ## A first table
 
@@ -67,7 +68,7 @@ Two details matter:
 
 ```mermaid
 flowchart TD
-    A["implementation(io.github.shijianjs:ktjs-vtable)"] --> B["the module declares @visactor/vtable<br/>and @visactor/vtable-editors itself"]
+    A["implementation(io.github.shijianjs:ktjs-vtable)"] --> B["the module declares the 8 open-source<br/>VTable npm packages itself"]
     B --> C["ListTable(container, listTableOptions { … })"]
     C --> D["VTable appends its div + canvas<br/>inside the container, so the size must come from CSS"]
     D --> E["the table paints into the canvas"]
@@ -75,8 +76,8 @@ flowchart TD
 
 ## Where the declarations live
 
-The base package is `io.github.shijianjs.ktjs.vtable`; its sub-packages mirror the upstream source
-directories. Common imports:
+The base package is `io.github.shijianjs.ktjs.vtable`; the core's sub-packages mirror the upstream
+source directories and every sibling package has one flat sub-package. Common imports:
 
 | Declaration | Package |
 | --- | --- |
@@ -85,6 +86,12 @@ directories. Common imports:
 | `ListTableConstructorOptions`, `PivotTableConstructorOptions`, `StandardOrAdaptiveOrAutoWidths` | `io.github.shijianjs.ktjs.vtable.tsTypes` |
 | `ColumnDefine`, `TextColumnDefine`, `GroupColumnDefine` | `io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define` |
 | `InputEditor`, `TextAreaEditor`, `DateInputEditor`, `IEditor` | `io.github.shijianjs.ktjs.vtable.editors` |
+| `exportVTableToCsv`, `exportVTableToExcel`, `downloadCsv` | `io.github.shijianjs.ktjs.vtable.export` |
+| `SearchComponent`, `SearchComponentOption` | `io.github.shijianjs.ktjs.vtable.search` |
+| `TableExportPlugin`, `ContextMenuPlugin`, `HistoryPlugin` | `io.github.shijianjs.ktjs.vtable.plugins` |
+| `Gantt`, `GanttConstructorOptions` | `io.github.shijianjs.ktjs.vtable.gantt` |
+| `VTableSheet`, `IVTableSheetOptions`, `ISheetDefine` | `io.github.shijianjs.ktjs.vtable.sheet` |
+| `Calendar`, `CalendarConstructorOptions` | `io.github.shijianjs.ktjs.vtable.calendar` |
 | `listTableOptions`, `pivotTableOptions`, `textColumn`, `row` | `io.github.shijianjs.ktjs.vtable.dsl` |
 
 ## Next

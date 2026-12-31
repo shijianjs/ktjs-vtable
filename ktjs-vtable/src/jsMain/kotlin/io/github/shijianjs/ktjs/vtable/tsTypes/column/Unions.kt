@@ -18,6 +18,15 @@ inline fun IStyleOptionOrITextStyleOptionOrIImageStyleOption(value: ITextStyleOp
 inline fun IStyleOptionOrITextStyleOptionOrIImageStyleOption(value: IImageStyleOption): IStyleOptionOrITextStyleOptionOrIImageStyleOption = value.unsafeCast<IStyleOptionOrITextStyleOptionOrIImageStyleOption>()
 
 /**
+ * 上游联合类型：`IStyleOption` | `ITextStyleOption` | `IImageStyleOption`。
+ */
+external interface IStyleOptionOrITextStyleOptionOrIImageStyleOption2
+
+inline fun IStyleOptionOrITextStyleOptionOrIImageStyleOption2(value: IStyleOption): IStyleOptionOrITextStyleOptionOrIImageStyleOption2 = value.unsafeCast<IStyleOptionOrITextStyleOptionOrIImageStyleOption2>()
+inline fun IStyleOptionOrITextStyleOptionOrIImageStyleOption2(value: ITextStyleOption): IStyleOptionOrITextStyleOptionOrIImageStyleOption2 = value.unsafeCast<IStyleOptionOrITextStyleOptionOrIImageStyleOption2>()
+inline fun IStyleOptionOrITextStyleOptionOrIImageStyleOption2(value: IImageStyleOption): IStyleOptionOrITextStyleOptionOrIImageStyleOption2 = value.unsafeCast<IStyleOptionOrITextStyleOptionOrIImageStyleOption2>()
+
+/**
  * 上游联合类型：`boolean` | `vertical` | `horizontal`。
  */
 external interface BooleanOrStringOrString3
@@ -36,23 +45,23 @@ inline fun BooleanOrStylePropertyFunctionArgBoolean(noinline value: (StyleProper
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString95
+external interface DoubleOrString99
 
-inline fun DoubleOrString95(value: Double): DoubleOrString95 = value.unsafeCast<DoubleOrString95>()
-inline fun DoubleOrString95(value: String): DoubleOrString95 = value.unsafeCast<DoubleOrString95>()
-
-/**
- * 上游联合类型：`number` | `string`。
- */
-external interface DoubleOrString96
-
-inline fun DoubleOrString96(value: Double): DoubleOrString96 = value.unsafeCast<DoubleOrString96>()
-inline fun DoubleOrString96(value: String): DoubleOrString96 = value.unsafeCast<DoubleOrString96>()
+inline fun DoubleOrString99(value: Double): DoubleOrString99 = value.unsafeCast<DoubleOrString99>()
+inline fun DoubleOrString99(value: String): DoubleOrString99 = value.unsafeCast<DoubleOrString99>()
 
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString97
+external interface DoubleOrString100
 
-inline fun DoubleOrString97(value: Double): DoubleOrString97 = value.unsafeCast<DoubleOrString97>()
-inline fun DoubleOrString97(value: String): DoubleOrString97 = value.unsafeCast<DoubleOrString97>()
+inline fun DoubleOrString100(value: Double): DoubleOrString100 = value.unsafeCast<DoubleOrString100>()
+inline fun DoubleOrString100(value: String): DoubleOrString100 = value.unsafeCast<DoubleOrString100>()
+
+/**
+ * 上游联合类型：`number` | `string`。
+ */
+external interface DoubleOrString101
+
+inline fun DoubleOrString101(value: Double): DoubleOrString101 = value.unsafeCast<DoubleOrString101>()
+inline fun DoubleOrString101(value: String): DoubleOrString101 = value.unsafeCast<DoubleOrString101>()

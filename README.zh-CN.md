@@ -35,7 +35,12 @@ val table = ListTable(container, listTableOptions {
 | --- | --- |
 | `@visactor/vtable`（核心：列表、透视表、事件、主题、register） | 已封装 |
 | `@visactor/vtable-editors`（输入 / 文本域 / 日期编辑器） | 已封装 |
-| `@visactor/vtable-export`、`-search`、`-plugins`、`-gantt`、`-sheet`、`-calendar` | 未开始 |
+| `@visactor/vtable-export`（CSV / Excel 导出） | 已封装 |
+| `@visactor/vtable-search`（表内搜索组件） | 已封装 |
+| `@visactor/vtable-plugins`（右键菜单、历史、筛选、导出等插件） | 已封装 |
+| `@visactor/vtable-gantt`（甘特图组件） | 已封装 |
+| `@visactor/vtable-sheet`（电子表格组件） | 已封装 |
+| `@visactor/vtable-calendar`（日历组件） | 已封装 |
 | `@visactor/react-vtable`、`-vue-vtable`、`-openinula-vtable` | 明确不做 |
 
 框架绑定不做，因为 Kotlin/JS 用不上 React/Vue/OpenInula 组件；其余包的进度记在
@@ -45,10 +50,11 @@ val table = ListTable(container, listTableOptions {
 
 | 模块 | npm 包 | wrapper 版本 |
 | --- | --- | --- |
-| [ktjs-vtable](ktjs-vtable/README.zh-CN.md) | `@visactor/vtable`、`@visactor/vtable-editors` | `1.26.9-kt.1` |
+| [ktjs-vtable](ktjs-vtable/README.zh-CN.md) | 全部 8 个开源包：`@visactor/vtable`、`-editors`、`-export`、`-search`、`-plugins`、`-gantt`、`-sheet`、`-calendar` | `1.26.9-kt.1` |
 
-核心包和编辑器包上游版本一致、发版节奏一致，因此共用一个 Gradle 模块；模块内的 Kotlin 子包镜像上游目录
-（`core`、`tsTypes`、`editors` 等），沿用的是其它 `ktjs-*` 封装的既有做法。
+8 个包上游版本一致、发版节奏一致，因此共用一个 Gradle 模块：按 npm 包拆开只会多出 Maven 版本。模块内核心包
+的 Kotlin 子包镜像上游目录（`core`、`tsTypes` 等），其余包各自一个扁平子包（`editors`、`export`、`search`、
+`plugins`、`gantt`、`sheet`、`calendar`），沿用的是其它 `ktjs-*` 封装的既有做法。
 
 ## 版本约定
 
@@ -64,13 +70,20 @@ Gradle 从这两份文件推导基础版本和 `npm(...)` 依赖：
 
 ## 生成的声明
 
-`ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` 是生成目录，不要手改。生成器读取两个
-npm 包的 `.d.ts`，按上游目录划分子包并给每个上游模块输出一个 Kotlin 文件，外加联合类型、字面量常量与 API 面报告：
+`ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` 是生成目录，不要手改。生成器读取 8 个
+npm 包的 `.d.ts`，给每个上游模块输出一个 Kotlin 文件——核心包按上游目录划分子包，其余包各一个扁平子包——
+外加联合类型、字面量常量与 API 面报告：
 
 ```bash
 python scripts/generate-api.py \
     --types node_modules/@visactor/vtable/es \
     --editors-types node_modules/@visactor/vtable-editors/es \
+    --extra-types export=node_modules/@visactor/vtable-export/es \
+    --extra-types search=node_modules/@visactor/vtable-search/es \
+    --extra-types plugins=node_modules/@visactor/vtable-plugins/es \
+    --extra-types gantt=node_modules/@visactor/vtable-gantt/es \
+    --extra-types sheet=node_modules/@visactor/vtable-sheet/es \
+    --extra-types calendar=node_modules/@visactor/vtable-calendar/es \
     --emit
 ```
 

@@ -85,9 +85,9 @@ external interface ListTableBaseChangeCellValueByRecordOptions {
  * 上游内联对象类型（`ListTableBase.changeCellValuesByRecords`）。
  */
 external interface ListTableBaseChangeCellValuesByRecordsOptions {
-    var recordIndex: DoubleOrArrayDouble12
+    var recordIndex: DoubleOrArrayDouble13
     var `field`: FieldDef
-    var value: StringOrDouble19?
+    var value: StringOrDouble21?
 }
 
 /**

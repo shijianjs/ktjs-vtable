@@ -179,18 +179,6 @@ object NodeOrBrowsers {
 }
 
 /**
- * 上游字符串字面量联合：`auto`、`none`。
- */
-sealed external interface AutoOrNone
-
-inline fun AutoOrNone(value: String): AutoOrNone = value.unsafeCast<AutoOrNone>()
-
-object AutoOrNones {
-    inline val auto: AutoOrNone get() = AutoOrNone("auto")
-    inline val none: AutoOrNone get() = AutoOrNone("none")
-}
-
-/**
  * 上游字符串字面量联合：`column`、`indicator`、`all`、`indicatorGroup`。
  */
 sealed external interface ColumnOrIndicatorOrAllOrIndicatorGroup
@@ -229,18 +217,6 @@ object DisabledOrAdjustFrozenCountOrFixedFrozenCounts {
     inline val disabled: DisabledOrAdjustFrozenCountOrFixedFrozenCount get() = DisabledOrAdjustFrozenCountOrFixedFrozenCount("disabled")
     inline val adjustFrozenCount: DisabledOrAdjustFrozenCountOrFixedFrozenCount get() = DisabledOrAdjustFrozenCountOrFixedFrozenCount("adjustFrozenCount")
     inline val fixedFrozenCount: DisabledOrAdjustFrozenCountOrFixedFrozenCount get() = DisabledOrAdjustFrozenCountOrFixedFrozenCount("fixedFrozenCount")
-}
-
-/**
- * 上游字符串字面量联合：`horizontal`、`vertical`。
- */
-sealed external interface HorizontalOrVertical
-
-inline fun HorizontalOrVertical(value: String): HorizontalOrVertical = value.unsafeCast<HorizontalOrVertical>()
-
-object HorizontalOrVerticals {
-    inline val horizontal: HorizontalOrVertical get() = HorizontalOrVertical("horizontal")
-    inline val vertical: HorizontalOrVertical get() = HorizontalOrVertical("vertical")
 }
 
 /**
@@ -309,18 +285,6 @@ object AllOrNoneOrIsolatedPoints {
 }
 
 /**
- * 上游字符串字面量联合：`top`、`bottom`。
- */
-sealed external interface TopOrBottom
-
-inline fun TopOrBottom(value: String): TopOrBottom = value.unsafeCast<TopOrBottom>()
-
-object TopOrBottoms {
-    inline val top: TopOrBottom get() = TopOrBottom("top")
-    inline val bottom: TopOrBottom get() = TopOrBottom("bottom")
-}
-
-/**
  * 上游字符串字面量联合：`text`、`link`、`image`、`video`、`audio`、`checkbox`。
  */
 sealed external interface ColumnSeriesNumberCellType
@@ -339,18 +303,18 @@ object ColumnSeriesNumberCellTypes {
 /**
  * 上游字符串字面量联合：`text`、`link`、`image`、`video`、`audio`、`checkbox`、`radio`。
  */
-sealed external interface IRowSeriesNumberCellType
+sealed external interface IRowSeriesNumberBaseCellType
 
-inline fun IRowSeriesNumberCellType(value: String): IRowSeriesNumberCellType = value.unsafeCast<IRowSeriesNumberCellType>()
+inline fun IRowSeriesNumberBaseCellType(value: String): IRowSeriesNumberBaseCellType = value.unsafeCast<IRowSeriesNumberBaseCellType>()
 
-object IRowSeriesNumberCellTypes {
-    inline val text: IRowSeriesNumberCellType get() = IRowSeriesNumberCellType("text")
-    inline val link: IRowSeriesNumberCellType get() = IRowSeriesNumberCellType("link")
-    inline val image: IRowSeriesNumberCellType get() = IRowSeriesNumberCellType("image")
-    inline val video: IRowSeriesNumberCellType get() = IRowSeriesNumberCellType("video")
-    inline val audio: IRowSeriesNumberCellType get() = IRowSeriesNumberCellType("audio")
-    inline val checkbox: IRowSeriesNumberCellType get() = IRowSeriesNumberCellType("checkbox")
-    inline val radio: IRowSeriesNumberCellType get() = IRowSeriesNumberCellType("radio")
+object IRowSeriesNumberBaseCellTypes {
+    inline val text: IRowSeriesNumberBaseCellType get() = IRowSeriesNumberBaseCellType("text")
+    inline val link: IRowSeriesNumberBaseCellType get() = IRowSeriesNumberBaseCellType("link")
+    inline val image: IRowSeriesNumberBaseCellType get() = IRowSeriesNumberBaseCellType("image")
+    inline val video: IRowSeriesNumberBaseCellType get() = IRowSeriesNumberBaseCellType("video")
+    inline val audio: IRowSeriesNumberBaseCellType get() = IRowSeriesNumberBaseCellType("audio")
+    inline val checkbox: IRowSeriesNumberBaseCellType get() = IRowSeriesNumberBaseCellType("checkbox")
+    inline val radio: IRowSeriesNumberBaseCellType get() = IRowSeriesNumberBaseCellType("radio")
 }
 
 /**

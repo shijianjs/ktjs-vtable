@@ -1,11 +1,10 @@
 # ktjs-vtable
 
-[`@visactor/vtable`](https://www.npmjs.com/package/@visactor/vtable) 1.26.9 与
-[`@visactor/vtable-editors`](https://www.npmjs.com/package/@visactor/vtable-editors) 1.26.9 的
-Kotlin/JS 绑定——VisActor VTable 的开源、MIT 许可部分。一个 Gradle 模块；Kotlin 子包镜像上游目录
-（`core`、`tsTypes`、`components`、`editors` 等），共 206 个生成文件。
+VisActor VTable 1.26.9 开源、MIT 许可包的 Kotlin/JS 绑定：`@visactor/vtable`、`-editors`、`-export`、
+`-search`、`-plugins`、`-gantt`、`-sheet`、`-calendar`。一个 Gradle 模块；核心包的 Kotlin 子包镜像上游目录
+（`core`、`tsTypes`、`components` 等），其余包各占一个扁平子包（`editors`、`export`、`search`、`plugins`、
+`gantt`、`sheet`、`calendar`），共 356 个生成文件。
 
-`@visactor/vtable-export`、`-search`、`-plugins`、`-gantt`、`-sheet`、`-calendar` 尚未封装，
 React / Vue / OpenInula 绑定明确不做。
 
 ## 安装
@@ -49,6 +48,12 @@ val table = ListTable(container, listTableOptions {
 | `…vtable.tsTypes` | 构造选项、主题类型等类型声明 |
 | `…vtable.tsTypes.listTable.define` | `ColumnDefine`、`TextColumnDefine`、`GroupColumnDefine` 等 |
 | `…vtable.editors` | `InputEditor`、`TextAreaEditor`、`DateInputEditor`、`ListEditor`、`IEditor` |
+| `…vtable.export` | `exportVTableToCsv`、`exportVTableToExcel`、`downloadCsv`、`downloadExcel`、`IVTable` |
+| `…vtable.search` | `SearchComponent`、`SearchComponentOption` |
+| `…vtable.plugins` | `TableExportPlugin`、`ContextMenuPlugin`、`HistoryPlugin`、`FilterPlugin` 等 |
+| `…vtable.gantt` | `Gantt`、`GanttConstructorOptions`、`ITimelineScale` 等 |
+| `…vtable.sheet` | `VTableSheet`、`IVTableSheetOptions`、`ISheetDefine` 等 |
+| `…vtable.calendar` | `Calendar`、`CalendarConstructorOptions` 等 |
 | `…vtable.dsl` | 手写助手：`listTableOptions`、`textColumn`、`row`、`VTable` |
 
 带连字符的目录转成小驼峰包段（`bodyHelper`、`headerHelper`、`tsTypes`、`getDataPath`）。
@@ -62,6 +67,12 @@ val table = ListTable(container, listTableOptions {
 python scripts/generate-api.py \
     --types build/js/node_modules/@visactor/vtable/es \
     --editors-types build/js/node_modules/@visactor/vtable-editors/es \
+    --extra-types export=build/js/node_modules/@visactor/vtable-export/es \
+    --extra-types search=build/js/node_modules/@visactor/vtable-search/es \
+    --extra-types plugins=build/js/node_modules/@visactor/vtable-plugins/es \
+    --extra-types gantt=build/js/node_modules/@visactor/vtable-gantt/es \
+    --extra-types sheet=build/js/node_modules/@visactor/vtable-sheet/es \
+    --extra-types calendar=build/js/node_modules/@visactor/vtable-calendar/es \
     --emit
 ./gradlew :ktjs-vtable:compileKotlinJs
 ```

@@ -24,5 +24,5 @@ open external class FlatDataToObjects {
     fun changeTreeNodeValue(rowKey: Array<String>, colKey: Array<String>, indicator: String, newValue: JsAny)
     fun _buildRecord(rowKey: Array<String>, colKey: Array<String>, indicator: String, value: JsAny): FlatDataToObjectsBuildRecordOptions
     fun addRecords(records: Array<JsAny>)
-    fun changeRecordFieldValue(fieldName: String, oldValue: StringOrDouble42, value: StringOrDouble43)
+    fun changeRecordFieldValue(fieldName: String, oldValue: StringOrDouble44, value: StringOrDouble45)
 }

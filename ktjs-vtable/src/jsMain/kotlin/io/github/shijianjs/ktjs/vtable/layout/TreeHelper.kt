@@ -8,10 +8,10 @@ package io.github.shijianjs.ktjs.vtable.layout
 
 import io.github.shijianjs.ktjs.vtable.GridOrTreeOrGridTree
 import io.github.shijianjs.ktjs.vtable.PivotChartLayoutNodeIdOptions
+import io.github.shijianjs.ktjs.vtable.gantt.LayoutObjectId
 import io.github.shijianjs.ktjs.vtable.tools.NumberMap
 import io.github.shijianjs.ktjs.vtable.tsTypes.HierarchyState
 import io.github.shijianjs.ktjs.vtable.tsTypes.ICustomRender
-import io.github.shijianjs.ktjs.vtable.tsTypes.LayoutObjectId
 import js.collections.JsMap
 import kotlin.js.JsAny
 
@@ -51,7 +51,7 @@ external interface ITreeLayoutBaseHeadNode {
     var startInTotal: Double
     var customRender: ICustomRender?
     var hierarchyState: HierarchyState
-    var headerIcon: ArrayStringOrColumnIconOption2OrCellInfoArrayStringOrColumnIconOption3?
+    var headerIcon: ArrayStringOrColumnIconOption2OrCellInfoBaseArrayStringOrColumnIconOption3?
 }
 
 /**

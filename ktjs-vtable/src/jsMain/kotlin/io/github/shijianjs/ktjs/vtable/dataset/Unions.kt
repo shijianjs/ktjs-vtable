@@ -7,6 +7,7 @@ package io.github.shijianjs.ktjs.vtable.dataset
 
 import io.github.shijianjs.ktjs.vtable.tsTypes.IPivotChartDataConfig
 import io.github.shijianjs.ktjs.vtable.tsTypes.IPivotTableDataConfig
+import io.github.shijianjs.ktjs.vtable.tsTypes.pivotTable.indicator.IIndicator
 import js.objects.Record
 import kotlin.js.JsAny
 import kotlin.js.unsafeCast
@@ -38,22 +39,6 @@ inline fun ArrayJsAnyOrRecordStringArrayJsAny3(value: Record<String, Array<JsAny
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble33
-
-inline fun StringOrDouble33(value: String): StringOrDouble33 = value.unsafeCast<StringOrDouble33>()
-inline fun StringOrDouble33(value: Double): StringOrDouble33 = value.unsafeCast<StringOrDouble33>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
-external interface StringOrDouble34
-
-inline fun StringOrDouble34(value: String): StringOrDouble34 = value.unsafeCast<StringOrDouble34>()
-inline fun StringOrDouble34(value: Double): StringOrDouble34 = value.unsafeCast<StringOrDouble34>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
 external interface StringOrDouble35
 
 inline fun StringOrDouble35(value: String): StringOrDouble35 = value.unsafeCast<StringOrDouble35>()
@@ -76,12 +61,44 @@ inline fun StringOrDouble37(value: String): StringOrDouble37 = value.unsafeCast<
 inline fun StringOrDouble37(value: Double): StringOrDouble37 = value.unsafeCast<StringOrDouble37>()
 
 /**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble38
+
+inline fun StringOrDouble38(value: String): StringOrDouble38 = value.unsafeCast<StringOrDouble38>()
+inline fun StringOrDouble38(value: Double): StringOrDouble38 = value.unsafeCast<StringOrDouble38>()
+
+/**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble39
+
+inline fun StringOrDouble39(value: String): StringOrDouble39 = value.unsafeCast<StringOrDouble39>()
+inline fun StringOrDouble39(value: Double): StringOrDouble39 = value.unsafeCast<StringOrDouble39>()
+
+/**
+ * 上游联合类型：`string` | `IIndicator`。
+ */
+external interface StringOrIIndicator
+
+inline fun StringOrIIndicator(value: String): StringOrIIndicator = value.unsafeCast<StringOrIIndicator>()
+inline fun StringOrIIndicator(value: IIndicator): StringOrIIndicator = value.unsafeCast<StringOrIIndicator>()
+
+/**
  * 上游联合类型：`IPivotTableDataConfig` | `IPivotChartDataConfig`。
  */
 external interface IPivotTableDataConfigOrIPivotChartDataConfig2
 
 inline fun IPivotTableDataConfigOrIPivotChartDataConfig2(value: IPivotTableDataConfig): IPivotTableDataConfigOrIPivotChartDataConfig2 = value.unsafeCast<IPivotTableDataConfigOrIPivotChartDataConfig2>()
 inline fun IPivotTableDataConfigOrIPivotChartDataConfig2(value: IPivotChartDataConfig): IPivotTableDataConfigOrIPivotChartDataConfig2 = value.unsafeCast<IPivotTableDataConfigOrIPivotChartDataConfig2>()
+
+/**
+ * 上游联合类型：`string` | `IIndicator`。
+ */
+external interface StringOrIIndicator2
+
+inline fun StringOrIIndicator2(value: String): StringOrIIndicator2 = value.unsafeCast<StringOrIIndicator2>()
+inline fun StringOrIIndicator2(value: IIndicator): StringOrIIndicator2 = value.unsafeCast<StringOrIIndicator2>()
 
 /**
  * 上游联合类型：`array<ref:any>` | `Record`。
@@ -134,10 +151,10 @@ inline fun ArrayStringOrString4(value: String): ArrayStringOrString4 = value.uns
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble38
+external interface StringOrDouble40
 
-inline fun StringOrDouble38(value: String): StringOrDouble38 = value.unsafeCast<StringOrDouble38>()
-inline fun StringOrDouble38(value: Double): StringOrDouble38 = value.unsafeCast<StringOrDouble38>()
+inline fun StringOrDouble40(value: String): StringOrDouble40 = value.unsafeCast<StringOrDouble40>()
+inline fun StringOrDouble40(value: Double): StringOrDouble40 = value.unsafeCast<StringOrDouble40>()
 
 /**
  * 上游联合类型：`array<ref:string>` | `string`。
@@ -158,26 +175,26 @@ inline fun ArrayStringOrString6(value: String): ArrayStringOrString6 = value.uns
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble39
-
-inline fun StringOrDouble39(value: String): StringOrDouble39 = value.unsafeCast<StringOrDouble39>()
-inline fun StringOrDouble39(value: Double): StringOrDouble39 = value.unsafeCast<StringOrDouble39>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
-external interface StringOrDouble40
-
-inline fun StringOrDouble40(value: String): StringOrDouble40 = value.unsafeCast<StringOrDouble40>()
-inline fun StringOrDouble40(value: Double): StringOrDouble40 = value.unsafeCast<StringOrDouble40>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
 external interface StringOrDouble41
 
 inline fun StringOrDouble41(value: String): StringOrDouble41 = value.unsafeCast<StringOrDouble41>()
 inline fun StringOrDouble41(value: Double): StringOrDouble41 = value.unsafeCast<StringOrDouble41>()
+
+/**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble42
+
+inline fun StringOrDouble42(value: String): StringOrDouble42 = value.unsafeCast<StringOrDouble42>()
+inline fun StringOrDouble42(value: Double): StringOrDouble42 = value.unsafeCast<StringOrDouble42>()
+
+/**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble43
+
+inline fun StringOrDouble43(value: String): StringOrDouble43 = value.unsafeCast<StringOrDouble43>()
+inline fun StringOrDouble43(value: Double): StringOrDouble43 = value.unsafeCast<StringOrDouble43>()
 
 /**
  * 上游联合类型：`array<ref:string>` | `string`。
@@ -198,15 +215,15 @@ inline fun ArrayStringOrString8(value: String): ArrayStringOrString8 = value.uns
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble42
+external interface StringOrDouble44
 
-inline fun StringOrDouble42(value: String): StringOrDouble42 = value.unsafeCast<StringOrDouble42>()
-inline fun StringOrDouble42(value: Double): StringOrDouble42 = value.unsafeCast<StringOrDouble42>()
+inline fun StringOrDouble44(value: String): StringOrDouble44 = value.unsafeCast<StringOrDouble44>()
+inline fun StringOrDouble44(value: Double): StringOrDouble44 = value.unsafeCast<StringOrDouble44>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble43
+external interface StringOrDouble45
 
-inline fun StringOrDouble43(value: String): StringOrDouble43 = value.unsafeCast<StringOrDouble43>()
-inline fun StringOrDouble43(value: Double): StringOrDouble43 = value.unsafeCast<StringOrDouble43>()
+inline fun StringOrDouble45(value: String): StringOrDouble45 = value.unsafeCast<StringOrDouble45>()
+inline fun StringOrDouble45(value: Double): StringOrDouble45 = value.unsafeCast<StringOrDouble45>()

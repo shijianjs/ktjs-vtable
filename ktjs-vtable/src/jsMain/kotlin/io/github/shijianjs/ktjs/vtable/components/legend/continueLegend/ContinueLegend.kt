@@ -16,7 +16,7 @@ open external class ContinueTableLegend {
     var orient: IOrientType
     var visible: Boolean
     var position: StartOrMiddleOrEnd
-    var selectedData: Array<StringOrDouble24>
+    var selectedData: Array<StringOrDouble26>
     var legendComponent: JsAny
     constructor(option: JsAny, table: BaseTableAPI)
     fun createComponent()

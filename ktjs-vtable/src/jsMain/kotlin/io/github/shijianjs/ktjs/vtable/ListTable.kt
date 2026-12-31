@@ -7,10 +7,10 @@
 package io.github.shijianjs.ktjs.vtable
 
 import io.github.shijianjs.ktjs.vtable.core.BaseTable
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.editors.IEditor
 import io.github.shijianjs.ktjs.vtable.plugins.ListTreeStickCellPlugin
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellRange
+import io.github.shijianjs.ktjs.vtable.sheet.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldData
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldDef
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldKeyDef
@@ -46,18 +46,18 @@ open external class ListTableBase : BaseTable {
     val columns: ColumnsDefine
     var header: ColumnsDefine
     var transpose: Boolean
-    fun getRecordIndexByCell(col: Double, row: Double): DoubleOrArrayDouble3
+    fun getRecordIndexByCell(col: Double, row: Double): DoubleOrArrayDouble4
     @JsName("getTableIndexByRecordIndex")
-    fun typedGetTableIndexByRecordIndex(recordIndex: DoubleOrArrayDouble5): Double
+    fun typedGetTableIndexByRecordIndex(recordIndex: DoubleOrArrayDouble6): Double
     @JsName("getCellAddrByFieldRecord")
-    fun typedGetCellAddrByFieldRecord(`field`: FieldDef, recordIndex: DoubleOrArrayDouble7): CellAddress
+    fun typedGetCellAddrByFieldRecord(`field`: FieldDef, recordIndex: DoubleOrArrayDouble8): CellAddressBase
     @JsName("updateOption")
     fun typedUpdateOption(options: ListTableConstructorOptions, updateConfig: ListTableBaseUpdateColumnsOptions?): Promise<JsAny>
     fun getFieldData(`field`: FieldDefOrFieldFormat?, col: Double, row: Double): FieldData
     fun getRawFieldData(`field`: FieldDefOrFieldFormat2?, col: Double, row: Double): FieldData
     @JsName("_moveHeaderPosition")
-    fun typedMoveHeaderPosition(source: CellAddress, target: CellAddress): ListTableBaseMoveHeaderPositionOptions
-    fun getCellAddress(findTargetRecord: JsAny, `field`: FieldDef): CellAddress
+    fun typedMoveHeaderPosition(source: CellAddressBase, target: CellAddressBase): ListTableBaseMoveHeaderPositionOptions
+    fun getCellAddress(findTargetRecord: JsAny, `field`: FieldDef): CellAddressBase
     fun getCellRangeByField(`field`: FieldDef, index: Double): CellRange?
     @JsName("getHierarchyState")
     fun typedGetHierarchyState(col: Double, row: Double): HierarchyState
@@ -69,42 +69,42 @@ open external class ListTableBase : BaseTable {
     fun updateSortState(sortState: ArraySortStateOrSortState?, executeSort: Boolean?)
     fun updateFilterRules(filterRules: FilterRules, options: ListTableBaseUpdateFilterRulesOptions?)
     fun getFilteredRecords(): Array<JsAny>
-    fun getCheckboxState(`field`: StringOrDouble9?): Array<JsAny>
+    fun getCheckboxState(`field`: StringOrDouble11?): Array<JsAny>
     fun getCellCheckboxState(col: Double, row: Double): BooleanOrString2
-    fun getRadioState(`field`: StringOrDouble10?): ListTableBaseGetRadioState2
+    fun getRadioState(`field`: StringOrDouble12?): ListTableBaseGetRadioState2
     fun getCellRadioState(col: Double, row: Double): BooleanOrDouble
     fun setCellCheckboxState(col: Double, row: Double, checked: BooleanOrString3)
-    fun setCellCheckboxStateByRecordIndex(recordIndex: DoubleOrArrayDouble8, `field`: FieldDef, checked: BooleanOrString4)
+    fun setCellCheckboxStateByRecordIndex(recordIndex: DoubleOrArrayDouble9, `field`: FieldDef, checked: BooleanOrString4)
     fun clearCheckboxState(`field`: FieldDef)
     fun clearAllCheckboxState(`field`: FieldDef)
     fun setCellRadioState(col: Double, row: Double, index: Double?)
-    fun getSwitchState(`field`: StringOrDouble11?): Array<JsAny>
+    fun getSwitchState(`field`: StringOrDouble13?): Array<JsAny>
     fun getCellSwitchState(col: Double, row: Double): BooleanOrString5
     fun setCellSwitchState(col: Double, row: Double, checked: BooleanOrString6)
     @JsName("setRecords")
     fun typedSetRecords(records: Array<JsAny>, option: ListTableBaseSetRecordsOptions?)
     fun setRecordChildren(records: Array<JsAny>, col: Double, row: Double, recalculateColWidths: Boolean?)
-    fun startEditCell(col: Double?, row: Double?, value: StringOrDouble12?)
+    fun startEditCell(col: Double?, row: Double?, value: StringOrDouble14?)
     fun completeEditCell()
     fun cancelEditCell()
     fun getEditor(col: Double, row: Double): IEditor
     fun isHasEditorDefine(col: Double, row: Double): Boolean
-    fun changeCellValue(col: Double, row: Double, value: StringOrDouble13?, workOnEditableCell: Boolean?, triggerEvent: Boolean?, noTriggerChangeCellValuesEvent: Boolean?)
-    fun changeCellValues(startCol: Double, startRow: Double, values: Array<Array<StringOrDouble14>>, workOnEditableCell: Boolean?, triggerEvent: Boolean?, noTriggerChangeCellValuesEvent: Boolean?, shouldCancel: JsAny?): Promise<Array<Array<Boolean>>>
-    fun changeCellValuesByRanges(ranges: Array<CellRange>, value: StringOrDouble15?, workOnEditableCell: Boolean?, triggerEvent: Boolean?, noTriggerChangeCellValuesEvent: Boolean?): Promise<Unit>
-    fun changeSourceCellValue(recordIndex: DoubleOrArrayDouble9, `field`: FieldDef, value: StringOrDouble16?)
-    fun changeCellValueByRecord(recordIndex: DoubleOrArrayDouble10, `field`: FieldDef, value: StringOrDouble17?, options: ListTableBaseChangeCellValueByRecordOptions?)
-    fun changeCellValueBySource(recordIndex: DoubleOrArrayDouble11, `field`: FieldDef, value: StringOrDouble18?, triggerEvent: Boolean?, noTriggerChangeCellValuesEvent: Boolean?)
+    fun changeCellValue(col: Double, row: Double, value: StringOrDouble15?, workOnEditableCell: Boolean?, triggerEvent: Boolean?, noTriggerChangeCellValuesEvent: Boolean?)
+    fun changeCellValues(startCol: Double, startRow: Double, values: Array<Array<StringOrDouble16>>, workOnEditableCell: Boolean?, triggerEvent: Boolean?, noTriggerChangeCellValuesEvent: Boolean?, shouldCancel: JsAny?): Promise<Array<Array<Boolean>>>
+    fun changeCellValuesByRanges(ranges: Array<CellRange>, value: StringOrDouble17?, workOnEditableCell: Boolean?, triggerEvent: Boolean?, noTriggerChangeCellValuesEvent: Boolean?): Promise<Unit>
+    fun changeSourceCellValue(recordIndex: DoubleOrArrayDouble10, `field`: FieldDef, value: StringOrDouble18?)
+    fun changeCellValueByRecord(recordIndex: DoubleOrArrayDouble11, `field`: FieldDef, value: StringOrDouble19?, options: ListTableBaseChangeCellValueByRecordOptions?)
+    fun changeCellValueBySource(recordIndex: DoubleOrArrayDouble12, `field`: FieldDef, value: StringOrDouble20?, triggerEvent: Boolean?, noTriggerChangeCellValuesEvent: Boolean?)
     fun changeCellValuesByRecords(changeValues: Array<ListTableBaseChangeCellValuesByRecordsOptions>, options: ListTableBaseChangeCellValueByRecordOptions?)
     fun changeCellValuesBySource(changeValues: Array<ListTableBaseChangeCellValuesByRecordsOptions>, triggerEvent: Boolean?, noTriggerChangeCellValuesEvent: Boolean?)
     fun refreshAfterSourceChange(options: ListTableBaseRefreshAfterSourceChangeOptions?)
-    fun addRecord(record: JsAny, recordIndex: DoubleOrArrayDouble13?, triggerEvent: Boolean?)
-    fun addRecords(records: Array<JsAny>, recordIndex: DoubleOrArrayDouble14?, triggerEvent: Boolean?)
+    fun addRecord(record: JsAny, recordIndex: DoubleOrArrayDouble14?, triggerEvent: Boolean?)
+    fun addRecords(records: Array<JsAny>, recordIndex: DoubleOrArrayDouble15?, triggerEvent: Boolean?)
     fun deleteRecords(recordIndexs: ArrayDoubleOrArrayArrayDouble, triggerEvent: Boolean?)
-    fun updateRecords(records: Array<JsAny>, recordIndexs: Array<DoubleOrArrayDouble15>?, triggerEvent: Boolean?)
-    fun getAggregateValuesByField(`field`: StringOrDouble20): Array<ListTableBaseGetAggregateValuesByFieldOptions>
+    fun updateRecords(records: Array<JsAny>, recordIndexs: Array<DoubleOrArrayDouble16>?, triggerEvent: Boolean?)
+    fun getAggregateValuesByField(`field`: StringOrDouble22): Array<ListTableBaseGetAggregateValuesByFieldOptions>
     fun isAggregation(col: Double, row: Double): Boolean
-    fun getBodyRowIndexByRecordIndex(index: DoubleOrArrayDouble16): Double
+    fun getBodyRowIndexByRecordIndex(index: DoubleOrArrayDouble17): Double
     fun expandAllTreeNode()
     fun collapseAllTreeNode()
     fun mergeCells(startCol: Double, startRow: Double, endCol: Double, endRow: Double)

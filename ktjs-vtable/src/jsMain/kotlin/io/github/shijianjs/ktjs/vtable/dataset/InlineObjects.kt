@@ -22,20 +22,20 @@ external interface DatasetIndicatorStatisticsOptions {
  * 上游内联对象类型（`Dataset.customRowTreeDimensionPaths`）。
  */
 external interface DatasetCustomRowTreeDimensionPathsOptions {
-    var dimensionKey: StringOrDouble33?
+    var dimensionKey: StringOrDouble35?
     var value: String
-    var indicatorKey: StringOrDouble34?
+    var indicatorKey: StringOrDouble36?
     var isVirtual: Boolean?
-    var childKeys: Array<StringOrDouble35>?
+    var childKeys: Array<StringOrDouble37>?
 }
 
 /**
  * 上游内联对象类型（`Dataset.customColTreeDimensionPaths`）。
  */
 external interface DatasetCustomColTreeDimensionPathsOptions {
-    var dimensionKey: StringOrDouble36?
+    var dimensionKey: StringOrDouble38?
     var value: String
-    var indicatorKey: StringOrDouble37?
+    var indicatorKey: StringOrDouble39?
     var isVirtual: Boolean?
 }
 
@@ -63,7 +63,7 @@ external interface FlatDataToObjectsDataConfigOptions {
     var columns: Array<String>
     var indicators: Array<String>
     var indicatorsAsCol: Boolean
-    var indicatorDimensionKey: StringOrDouble41
+    var indicatorDimensionKey: StringOrDouble43
 }
 
 /**

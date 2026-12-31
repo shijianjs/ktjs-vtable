@@ -6,10 +6,10 @@
 
 package io.github.shijianjs.ktjs.vtable.scenegraph.component
 
+import io.github.shijianjs.ktjs.vtable.gantt.Scenegraph
 import io.github.shijianjs.ktjs.vtable.icon
 import io.github.shijianjs.ktjs.vtable.render.layout.Group
 import io.github.shijianjs.ktjs.vtable.render.layout.Icon
-import io.github.shijianjs.ktjs.vtable.scenegraph.Scenegraph
 
 open external class DrillIcon {
     var icon: Icon

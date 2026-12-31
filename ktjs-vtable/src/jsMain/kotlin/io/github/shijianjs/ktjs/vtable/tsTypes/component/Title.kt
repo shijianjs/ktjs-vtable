@@ -7,11 +7,18 @@ package io.github.shijianjs.ktjs.vtable.tsTypes.component
 
 import kotlin.js.JsAny
 
+external interface IPadding {
+    var top: Double?
+    var bottom: Double?
+    var left: Double?
+    var right: Double?
+}
+
 external interface ITitle {
     var visible: Boolean?
     var orient: LeftOrTopOrRightOrBottom?
-    var text: StringOrDoubleOrArrayStringOrDouble7?
-    var subtext: StringOrDoubleOrArrayStringOrDouble8?
+    var text: StringOrDoubleOrArrayStringOrDouble9?
+    var subtext: StringOrDoubleOrArrayStringOrDouble10?
     var x: Double?
     var y: Double?
     var width: Double?
@@ -20,7 +27,7 @@ external interface ITitle {
     var maxWidth: Double?
     var minHeight: Double?
     var maxHeight: Double?
-    var padding: DoubleOrArrayDouble2?
+    var padding: DoubleOrArrayDouble3?
     var align: LeftOrCenterOrRight?
     var verticalAlign: TopOrMiddleOrBottom?
     var textStyle: JsAny?

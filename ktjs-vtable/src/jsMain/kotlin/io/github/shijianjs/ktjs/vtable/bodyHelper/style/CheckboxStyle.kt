@@ -12,7 +12,8 @@ import io.github.shijianjs.ktjs.vtable.tsTypes.column.IStyleOption
 import kotlin.js.JsAny
 import kotlin.js.JsName
 
-open external class CheckboxStyle : Style {
+@JsName("CheckboxStyle")
+open external class CheckboxStyleBase : Style {
     constructor(style: CheckboxStyleOption?, headerStyle: CheckboxStyleOption?, checkboxThemeStyle: JsAny?)
     var size: Double
     var spaceBetweenTextAndIcon: Double
@@ -25,18 +26,18 @@ open external class CheckboxStyle : Style {
     var disableCheckedStroke: String
     var checkIconImage: String
     var indeterminateIconImage: String
-    fun getStyle(style: IStyleOption): CheckboxStyle
+    fun getStyle(style: IStyleOption): CheckboxStyleBase
     @JsName("clone")
-    fun typedClone(): CheckboxStyle
+    fun typedClone(): CheckboxStyleBase
 }
 
-/** [CheckboxStyle] 的静态成员；在 JavaScript 里就是构造函数对象本身。 */
-external interface CheckboxStyleStatics {
-    val DEFAULT: CheckboxStyle
+/** [CheckboxStyleBase] 的静态成员；在 JavaScript 里就是构造函数对象本身。 */
+external interface CheckboxStyleBaseStatics {
+    val DEFAULT: CheckboxStyleBase
 }
 
 @JsName("CheckboxStyle")
-external val checkboxStyleStatics: CheckboxStyleStatics
+external val checkboxStyleBaseStatics: CheckboxStyleBaseStatics
 
 /**
  * 继承上游 `IStyleOption`。

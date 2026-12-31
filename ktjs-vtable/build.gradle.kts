@@ -11,12 +11,21 @@ val npmVersions = rootProject.extra["npmVersions"] as Map<String, String>
 val wrapperRevisions = rootProject.extra["wrapperRevisions"] as Map<String, Int>
 val upstreamVersion = npmVersions.getValue("@visactor/vtable")
 val editorsVersion = npmVersions.getValue("@visactor/vtable-editors")
+val subpackageNames = listOf(
+    "@visactor/vtable-export",
+    "@visactor/vtable-search",
+    "@visactor/vtable-plugins",
+    "@visactor/vtable-gantt",
+    "@visactor/vtable-sheet",
+    "@visactor/vtable-calendar",
+)
+val subpackageVersions = subpackageNames.associateWith { npmVersions.getValue(it) }
 val wrapperRevision = wrapperRevisions.getValue(project.name)
 // Empty in a release build, `-SNAPSHOT` in a working tree: see the note in the root build script.
 @Suppress("UNCHECKED_CAST")
 val versionSuffix = rootProject.extra["versionSuffix"] as String
 version = "$upstreamVersion-kt.$wrapperRevision$versionSuffix"
-description = "Kotlin/JS wrapper for the @visactor/vtable and @visactor/vtable-editors packages."
+description = "Kotlin/JS wrapper for the open-source @visactor/vtable packages (core, editors, export, search, plugins, gantt, sheet, calendar)."
 
 kotlin {
     js {
@@ -52,6 +61,7 @@ kotlin {
         jsMain.dependencies {
             npm("@visactor/vtable", upstreamVersion)
             npm("@visactor/vtable-editors", editorsVersion)
+            subpackageVersions.forEach { (name, version) -> npm(name, version) }
 
             // The public surface exposes kotlin-browser types (`HTMLElement`, `TagName`), so this is
             // `api`: a consumer compiles against them through this module.

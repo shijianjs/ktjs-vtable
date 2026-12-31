@@ -30,9 +30,17 @@ import io.github.shijianjs.ktjs.vtable.core.TableAnimationManager
 import io.github.shijianjs.ktjs.vtable.core.TableAnimationManagerScrollToOptions
 import io.github.shijianjs.ktjs.vtable.data.ISortedMapItem
 import io.github.shijianjs.ktjs.vtable.edit.EditManager
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
-import io.github.shijianjs.ktjs.vtable.event.EventHandler
-import io.github.shijianjs.ktjs.vtable.event.EventManager
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
+import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
+import io.github.shijianjs.ktjs.vtable.gantt.AutoOrNone
+import io.github.shijianjs.ktjs.vtable.gantt.EventHandler
+import io.github.shijianjs.ktjs.vtable.gantt.EventListenerIdBase
+import io.github.shijianjs.ktjs.vtable.gantt.EventManager
+import io.github.shijianjs.ktjs.vtable.gantt.IRowSeriesNumber
+import io.github.shijianjs.ktjs.vtable.gantt.LayoutObjectId
+import io.github.shijianjs.ktjs.vtable.gantt.Scenegraph
+import io.github.shijianjs.ktjs.vtable.gantt.StateManager
+import io.github.shijianjs.ktjs.vtable.gantt.TableEventListener
 import io.github.shijianjs.ktjs.vtable.headerHelper.HeaderHelper
 import io.github.shijianjs.ktjs.vtable.layout.NumberRangeMap
 import io.github.shijianjs.ktjs.vtable.layout.PivotHeaderLayoutMap
@@ -40,13 +48,15 @@ import io.github.shijianjs.ktjs.vtable.layout.SimpleHeaderLayoutMap
 import io.github.shijianjs.ktjs.vtable.plugins.CustomCellStylePlugin
 import io.github.shijianjs.ktjs.vtable.plugins.IVTablePlugin
 import io.github.shijianjs.ktjs.vtable.render.layout.Rect
-import io.github.shijianjs.ktjs.vtable.scenegraph.Scenegraph
-import io.github.shijianjs.ktjs.vtable.state.StateManager
+import io.github.shijianjs.ktjs.vtable.sheet.CellRange
+import io.github.shijianjs.ktjs.vtable.sheet.ISheetDefineColumnWidthConfigOptions
+import io.github.shijianjs.ktjs.vtable.sheet.ISheetDefineRowHeightConfigOptions
 import io.github.shijianjs.ktjs.vtable.theme
 import io.github.shijianjs.ktjs.vtable.themes.TableTheme
 import io.github.shijianjs.ktjs.vtable.tools.NumberMap
 import io.github.shijianjs.ktjs.vtable.tsTypes.column.ColumnStyleOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.column.ColumnTypeOption
+import io.github.shijianjs.ktjs.vtable.tsTypes.column.FullExtendStyle
 import io.github.shijianjs.ktjs.vtable.tsTypes.component.ITitle
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define.ColumnsDefine
 import js.collections.JsMap
@@ -65,10 +75,10 @@ external interface BaseTableAPI {
     var frozenColCount: Double
     var bottomFrozenRowCount: Double
     var rightFrozenColCount: Double
-    var defaultHeaderRowHeight: DoubleOrStringOrArrayDoubleOrString8
+    var defaultHeaderRowHeight: DoubleOrStringOrArrayDoubleOrString12
     var defaultRowHeight: Double
     var defaultColWidth: Double
-    var defaultHeaderColWidth: DoubleOrStringOrArrayDoubleOrString9
+    var defaultHeaderColWidth: DoubleOrStringOrArrayDoubleOrString13
     var keyboardOptions: TableKeyboardOptions?
     var eventOptions: TableEventOptions?
     var showFrozenIcon: Boolean
@@ -102,7 +112,7 @@ external interface BaseTableAPI {
     var rowHeightsMap: NumberRangeMap
     var colWidthsMap: NumberMap
     var hasListeners: (String) -> Boolean
-    var on: (JsAny, TableEventListener) -> EventListenerId
+    var on: (JsAny, TableEventListener) -> EventListenerIdBase
     var _vDataSet: JsAny?
     var scenegraph: Scenegraph
     var stateManager: StateManager
@@ -129,27 +139,27 @@ external interface BaseTableAPI {
     var render: () -> Unit
     var throttleInvalidate: () -> Unit
     var getRowHeight: (Double) -> Double
-    var getDefaultRowHeight: (Double) -> DoubleOrString10
-    var getDefaultColumnWidth: (Double) -> DoubleOrString11
+    var getDefaultRowHeight: (Double) -> DoubleOrString14
+    var getDefaultColumnWidth: (Double) -> DoubleOrString15
     var _setRowHeight: (Double, Double, Boolean) -> Unit
     var setRowHeight: (Double, Double) -> Unit
     var getColWidth: (Double) -> Double
-    var getColWidthDefined: (Double) -> StringOrDouble54
+    var getColWidthDefined: (Double) -> StringOrDouble73
     var getColWidthDefinedNumber: (Double) -> Double
-    var _setColWidth: (Double, DoubleOrString12, Boolean, Boolean) -> Unit
+    var _setColWidth: (Double, DoubleOrString16, Boolean, Boolean) -> Unit
     var setColWidth: (Double, Double) -> Unit
     var _getColContentWidth: (Double) -> Double
-    var _setColContentWidth: (Double, DoubleOrString13, Boolean) -> Unit
+    var _setColContentWidth: (Double, DoubleOrString17, Boolean) -> Unit
     var getMaxColWidth: (Double) -> Double
-    var setMaxColWidth: (Double, StringOrDouble55) -> Unit
+    var setMaxColWidth: (Double, StringOrDouble74) -> Unit
     var getMinColWidth: (Double) -> Double
-    var setMinColWidth: (Double, StringOrDouble56) -> Unit
+    var setMinColWidth: (Double, StringOrDouble75) -> Unit
     var getCellRect: (Double, Double) -> Rect
     var getCellRelativeRect: (Double, Double) -> Rect
     var getCellsRect: (Double, Double, Double, Double) -> Rect
-    var getCellRangeRect: (CellRangeOrCellAddress5) -> Rect
-    var getCellRangeRelativeRect: (CellRangeOrCellAddress6) -> Rect
-    var getVisibleCellRangeRelativeRect: (CellRangeOrCellAddress7) -> Rect
+    var getCellRangeRect: (CellRangeOrCellAddressBase5) -> Rect
+    var getCellRangeRelativeRect: (CellRangeOrCellAddressBase6) -> Rect
+    var getVisibleCellRangeRelativeRect: (CellRangeOrCellAddressBase7) -> Rect
     var isFrozenCell: (Double, Double) -> BaseTableIsFrozenCellOptions?
     var getRowAt: (Double) -> BaseTableAPIGetRowAtOptions
     var getColAt: (Double) -> BaseTableAPIGetColAtOptions
@@ -165,7 +175,7 @@ external interface BaseTableAPI {
     var _getRangeSizeForContainerFit: (Double, Double, Double, ColOrRow) -> Double
     var release: () -> Unit
     var addReleaseObj: (BaseTableAddReleaseObjOptions) -> Unit
-    var _getCellStyle: (Double, Double) -> JsAny
+    var _getCellStyle: (Double, Double) -> FullExtendStyle
     var clearCellStyleCache: () -> Unit
     var getFrozenRowsHeight: () -> Double
     var getFrozenColsWidth: () -> Double
@@ -182,16 +192,16 @@ external interface BaseTableAPI {
     var selectCells: (Array<CellRange>) -> Unit
     var getAllRowsHeight: () -> Double
     var getAllColsWidth: () -> Double
-    var off: (EventListenerId) -> Unit
+    var off: (EventListenerIdBase) -> Unit
     var getBodyField: (Double, Double) -> FieldDef?
     var getRecordByCell: (Double, Double) -> MaybePromiseOrUndefined
-    var getTableIndexByRecordIndex: (DoubleOrArrayDouble53) -> Double
+    var getTableIndexByRecordIndex: (DoubleOrArrayDouble80) -> Double
     var getTableIndexByField: (FieldDef) -> Double
-    var getCellAddrByFieldRecord: (FieldDef, DoubleOrArrayDouble54) -> CellAddress
+    var getCellAddrByFieldRecord: (FieldDef, DoubleOrArrayDouble81) -> CellAddressBase
     var getRecordShowIndexByCell: (Double, Double) -> Double
     var getRecordStartRowByRecordIndex: (Double) -> Double
     var getHeaderField: (Double, Double) -> JsAny?
-    var _getHeaderCellBySortState: (SortState) -> CellAddress?
+    var _getHeaderCellBySortState: (SortState) -> CellAddressBase?
     var getHeaderDefine: (Double, Double) -> JsAny
     var _getHeaderLayoutMap: (Double, Double) -> HeaderDataOrSeriesNumberColumnData5
     var getContext: () -> JsAny
@@ -227,7 +237,7 @@ external interface BaseTableAPI {
     var isCornerHeader: (Double, Double) -> Boolean
     var isRowHeader: (Double, Double) -> Boolean
     var getCopyValue: (JsAny) -> String
-    var getSelectedCellInfos: () -> Array<Array<CellInfo>>
+    var getSelectedCellInfos: () -> Array<Array<CellInfoBase>>
     var getSelectedCellRanges: () -> Array<CellRange>
     var getCellInfo: (Double, Double) -> MousePointerCellEvent
     var showTooltip: (Double, Double, TooltipOptions) -> Unit
@@ -253,7 +263,7 @@ external interface BaseTableAPI {
     var getTargetRowAtConsiderBottomFrozen: (Double, Boolean) -> RowInfo?
     var renderWithRecreateCells: () -> Unit
     var _adjustColWidth: (Double, Double) -> Double
-    var _colWidthDefineToPxWidth: (StringOrDouble58) -> Double
+    var _colWidthDefineToPxWidth: (StringOrDouble77) -> Double
     var isFrozenColumn: (Double, Double) -> Boolean
     var isLeftFrozenColumn: (Double, Double) -> Boolean
     var isRightFrozenColumn: (Double, Double) -> Boolean
@@ -266,15 +276,15 @@ external interface BaseTableAPI {
     var getBodyVisibleColRange: (Double, Double) -> BaseTableGetBodyVisibleColRangeOptions
     var getBodyVisibleRowRange: (Double, Double) -> BaseTableGetBodyVisibleRowRangeOptions
     var _hasCustomRenderOrLayout: () -> Boolean
-    var getBodyIndexByTableIndex: (Double, Double) -> CellAddress
-    var getTableIndexByBodyIndex: (Double, Double) -> CellAddress
+    var getBodyIndexByTableIndex: (Double, Double) -> CellAddressBase
+    var getTableIndexByBodyIndex: (Double, Double) -> CellAddressBase
     var scrollToCell: (TableAnimationManagerScrollToOptions, ITableAnimationOptionOrBoolean5) -> Unit
     var scrollToRow: (Double, ITableAnimationOptionOrBoolean6) -> Unit
     var scrollToCol: (Double, ITableAnimationOptionOrBoolean7) -> Unit
     var registerCustomCellStyle: (String, ColumnStyleOption?) -> Unit
     var arrangeCustomCellStyle: (CustomCellStyleArrangementCellPositionOptions, String) -> Unit
     var checkHasColumnAutoWidth: () -> Boolean
-    var _moveHeaderPosition: (CellAddress, CellAddress) -> ListTableBaseOptions
+    var _moveHeaderPosition: (CellAddressBase, CellAddressBase) -> ListTableBaseOptions
     var changeRecordOrder: (Double, Double) -> Unit
     var isSeriesNumber: (Double, Double) -> Boolean
     var isHasSeriesNumber: () -> Boolean
@@ -322,17 +332,17 @@ external interface BaseTableConstructorOptions {
     var frozenRowCount: Double?
     var rightFrozenColCount: Double?
     var bottomFrozenRowCount: Double?
-    var maxFrozenWidth: DoubleOrString14?
-    var maxRightFrozenWidth: DoubleOrString15?
+    var maxFrozenWidth: DoubleOrString18?
+    var maxRightFrozenWidth: DoubleOrString19?
     var unfreezeAllOnExceedsMaxWidth: Boolean?
     var scrollFrozenCols: Boolean?
     var scrollRightFrozenCols: Boolean?
     var scrollFrozenColsPassThroughToBody: Boolean?
     var allowFrozenColCount: Double?
-    var defaultRowHeight: DoubleOrString16?
-    var defaultHeaderRowHeight: DoubleOrStringOrArrayDoubleOrString17?
+    var defaultRowHeight: DoubleOrString20?
+    var defaultHeaderRowHeight: DoubleOrStringOrArrayDoubleOrString21?
     var defaultColWidth: Double?
-    var defaultHeaderColWidth: DoubleOrStringOrArrayDoubleOrString18?
+    var defaultHeaderColWidth: DoubleOrStringOrArrayDoubleOrString22?
     var keyboardOptions: TableKeyboardOptions?
     var excelOptions: BaseTableConstructorOptionsExcelOptionsOptions?
     var eventOptions: TableEventOptions?
@@ -375,8 +385,8 @@ external interface BaseTableConstructorOptions {
     var customMergeCell: CustomMergeCell?
     var mode: NodeOrBrowser?
     var modeParams: JsAny?
-    var canvasWidth: DoubleOrString19?
-    var canvasHeight: DoubleOrString20?
+    var canvasWidth: DoubleOrString23?
+    var canvasHeight: DoubleOrString24?
     var maxCanvasWidth: Double?
     var maxCanvasHeight: Double?
     var contentOffsetX: Double?
@@ -405,7 +415,7 @@ external interface BaseTableConstructorOptions {
     var animationAppear: BooleanOrIAnimationAppear?
     var renderOption: JsAny?
     var formatCopyValue: (String) -> String?
-    var customComputeRowHeight: (BaseTableConstructorOptionsCustomComputeRowHeightOptions) -> DoubleOrString21?
+    var customComputeRowHeight: (BaseTableConstructorOptionsCustomComputeRowHeightOptions) -> DoubleOrString25?
     var tableSizeAntiJitter: Boolean?
     var disableDblclickAutoResizeColWidth: Boolean?
     var resize: BaseTableConstructorOptionsResizeOptions?
@@ -428,10 +438,10 @@ external interface IBaseTableProtected {
     var frozenRowCount: Double
     var rightFrozenColCount: Double
     var bottomFrozenRowCount: Double
-    var defaultRowHeight: DoubleOrString22
-    var defaultHeaderRowHeight: DoubleOrStringOrArrayDoubleOrString23
+    var defaultRowHeight: DoubleOrString26
+    var defaultHeaderRowHeight: DoubleOrStringOrArrayDoubleOrString27
     var defaultColWidth: Double
-    var defaultHeaderColWidth: DoubleOrStringOrArrayDoubleOrString24
+    var defaultHeaderColWidth: DoubleOrStringOrArrayDoubleOrString28
     var keyboardOptions: TableKeyboardOptions?
     var eventOptions: TableEventOptions?
     var rowSeriesNumber: IRowSeriesNumber?
@@ -466,13 +476,13 @@ external interface IBaseTableProtected {
     var pixelRatio: Double?
     var menu: IBaseTableProtectedMenuOptions
     var tooltip: IBaseTableProtectedTooltipOptions
-    var dataSourceEventIds: Array<EventListenerId>?
+    var dataSourceEventIds: Array<EventListenerIdBase>?
     var layoutMap: SimpleHeaderLayoutMapOrPivotHeaderLayoutMap
     var headerValues: HeaderValues?
     var tooltipHandler: TooltipHandler
     var sortState: SortStateOrArraySortState5
     var multipleSort: Boolean?
-    var dataSource: DataSourceOrCachedDataSource
+    var dataSource: DataSourceBaseOrCachedDataSource
     var records: JsAny?
     var allowRangePaste: Boolean
     var autoWrapText: Boolean?
@@ -520,10 +530,10 @@ external interface ListTableProtected {
     var frozenRowCount: Double
     var rightFrozenColCount: Double
     var bottomFrozenRowCount: Double
-    var defaultRowHeight: DoubleOrString25
-    var defaultHeaderRowHeight: DoubleOrStringOrArrayDoubleOrString26
+    var defaultRowHeight: DoubleOrString29
+    var defaultHeaderRowHeight: DoubleOrStringOrArrayDoubleOrString30
     var defaultColWidth: Double
-    var defaultHeaderColWidth: DoubleOrStringOrArrayDoubleOrString27
+    var defaultHeaderColWidth: DoubleOrStringOrArrayDoubleOrString31
     var keyboardOptions: TableKeyboardOptions?
     var eventOptions: TableEventOptions?
     var rowSeriesNumber: IRowSeriesNumber?
@@ -558,12 +568,12 @@ external interface ListTableProtected {
     var pixelRatio: Double?
     var menu: IBaseTableProtectedMenuOptions
     var tooltip: IBaseTableProtectedTooltipOptions
-    var dataSourceEventIds: Array<EventListenerId>?
+    var dataSourceEventIds: Array<EventListenerIdBase>?
     var headerValues: HeaderValues?
     var tooltipHandler: TooltipHandler
     var sortState: SortStateOrArraySortState6
     var multipleSort: Boolean?
-    var dataSource: DataSourceOrCachedDataSource2
+    var dataSource: DataSourceBaseOrCachedDataSource2
     var allowRangePaste: Boolean
     var autoWrapText: Boolean?
     var enableLineBreak: Boolean?
@@ -596,8 +606,8 @@ external interface ListTableProtected {
     var dataConfig: IListTableDataConfig?
     var columns: ColumnsDefine
     var layoutMap: SimpleHeaderLayoutMap
-    var columnWidthConfig: Array<ListTableProtectedColumnWidthConfigOptions>?
-    var rowHeightConfig: Array<ListTableProtectedRowHeightConfigOptions>?
+    var columnWidthConfig: Array<ISheetDefineColumnWidthConfigOptions>?
+    var rowHeightConfig: Array<ISheetDefineRowHeightConfigOptions>?
     var groupBy: GroupByOption
     var groupTitleFieldFormat: (JsAny, Double, Double, BaseTableAPI) -> String?
     var groupTitleCustomLayout: ICustomLayout?
@@ -619,10 +629,10 @@ external interface PivotChartProtected {
     var frozenRowCount: Double
     var rightFrozenColCount: Double
     var bottomFrozenRowCount: Double
-    var defaultRowHeight: DoubleOrString28
-    var defaultHeaderRowHeight: DoubleOrStringOrArrayDoubleOrString29
+    var defaultRowHeight: DoubleOrString32
+    var defaultHeaderRowHeight: DoubleOrStringOrArrayDoubleOrString33
     var defaultColWidth: Double
-    var defaultHeaderColWidth: DoubleOrStringOrArrayDoubleOrString30
+    var defaultHeaderColWidth: DoubleOrStringOrArrayDoubleOrString34
     var keyboardOptions: TableKeyboardOptions?
     var eventOptions: TableEventOptions?
     var rowSeriesNumber: IRowSeriesNumber?
@@ -657,12 +667,12 @@ external interface PivotChartProtected {
     var pixelRatio: Double?
     var menu: IBaseTableProtectedMenuOptions
     var tooltip: IBaseTableProtectedTooltipOptions
-    var dataSourceEventIds: Array<EventListenerId>?
+    var dataSourceEventIds: Array<EventListenerIdBase>?
     var headerValues: HeaderValues?
     var tooltipHandler: TooltipHandler
     var sortState: SortStateOrArraySortState7
     var multipleSort: Boolean?
-    var dataSource: DataSourceOrCachedDataSource3
+    var dataSource: DataSourceBaseOrCachedDataSource3
     var allowRangePaste: Boolean
     var autoWrapText: Boolean?
     var enableLineBreak: Boolean?
@@ -697,9 +707,9 @@ external interface PivotChartProtected {
     var dataConfig: IPivotChartDataConfig?
     var columnTree: Array<IHeaderTreeDefine>?
     var rowTree: Array<IHeaderTreeDefine>?
-    var rows: Array<JsAny>?
+    var rows: Array<IRowDimensionOrString2>?
     var columns: Array<JsAny>?
-    var indicators: Array<JsAny>?
+    var indicators: Array<IIndicatorOrString>?
     var columnWidthConfig: Array<PivotChartProtectedColumnWidthConfigOptions>?
     var columnWidthConfigForRowHeader: Array<PivotChartProtectedColumnWidthConfigOptions>?
 }
@@ -718,10 +728,10 @@ external interface PivotTableProtected {
     var frozenRowCount: Double
     var rightFrozenColCount: Double
     var bottomFrozenRowCount: Double
-    var defaultRowHeight: DoubleOrString31
-    var defaultHeaderRowHeight: DoubleOrStringOrArrayDoubleOrString32
+    var defaultRowHeight: DoubleOrString35
+    var defaultHeaderRowHeight: DoubleOrStringOrArrayDoubleOrString36
     var defaultColWidth: Double
-    var defaultHeaderColWidth: DoubleOrStringOrArrayDoubleOrString33
+    var defaultHeaderColWidth: DoubleOrStringOrArrayDoubleOrString37
     var keyboardOptions: TableKeyboardOptions?
     var eventOptions: TableEventOptions?
     var rowSeriesNumber: IRowSeriesNumber?
@@ -756,12 +766,12 @@ external interface PivotTableProtected {
     var pixelRatio: Double?
     var menu: IBaseTableProtectedMenuOptions
     var tooltip: IBaseTableProtectedTooltipOptions
-    var dataSourceEventIds: Array<EventListenerId>?
+    var dataSourceEventIds: Array<EventListenerIdBase>?
     var headerValues: HeaderValues?
     var tooltipHandler: TooltipHandler
     var sortState: SortStateOrArraySortState8
     var multipleSort: Boolean?
-    var dataSource: DataSourceOrCachedDataSource4
+    var dataSource: DataSourceBaseOrCachedDataSource4
     var allowRangePaste: Boolean
     var autoWrapText: Boolean?
     var enableLineBreak: Boolean?
@@ -797,9 +807,9 @@ external interface PivotTableProtected {
     var dataConfig: IPivotTableDataConfig?
     var columnTree: Array<IHeaderTreeDefine>?
     var rowTree: Array<IHeaderTreeDefine>?
-    var rows: Array<JsAny>?
+    var rows: Array<IRowDimensionOrString3>?
     var columns: Array<JsAny>?
-    var indicators: Array<JsAny>?
+    var indicators: Array<IIndicatorOrString2>?
     var columnWidthConfig: Array<PivotChartProtectedColumnWidthConfigOptions>?
     var columnWidthConfigForRowHeader: Array<PivotChartProtectedColumnWidthConfigOptions>?
 }

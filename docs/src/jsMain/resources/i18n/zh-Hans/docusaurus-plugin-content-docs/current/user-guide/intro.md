@@ -20,16 +20,16 @@ VTable 是一套画在 canvas 上的表格库，发布为 `@visactor/vtable`。�
 | --- | --- | --- |
 | `@visactor/vtable` | `ListTable`、`PivotTable`、`PivotChart`、事件、主题、`register` 命名空间 | 已封装 |
 | `@visactor/vtable-editors` | 输入框、文本域、日期输入三种单元格编辑器 | 已封装 |
-| `@visactor/vtable-export` | CSV / Excel 导出 | 待完成 |
-| `@visactor/vtable-search` | 表内搜索 | 待完成 |
-| `@visactor/vtable-plugins` | 选区、右键菜单等插件 | 待完成 |
-| `@visactor/vtable-gantt` | 甘特视图 | 待完成 |
-| `@visactor/vtable-sheet` | 电子表格视图 | 待完成 |
-| `@visactor/vtable-calendar` | 日历视图 | 待完成 |
+| `@visactor/vtable-export` | CSV / Excel 导出 | 已封装 |
+| `@visactor/vtable-search` | 表内搜索 | 已封装 |
+| `@visactor/vtable-plugins` | 选区、右键菜单等插件 | 已封装 |
+| `@visactor/vtable-gantt` | 甘特视图 | 已封装 |
+| `@visactor/vtable-sheet` | 电子表格视图 | 已封装 |
+| `@visactor/vtable-calendar` | 日历视图 | 已封装 |
 | `@visactor/react-vtable`、`-vue-vtable`、`-openinula-vtable` | 框架绑定 | 明确不做 |
 
-框架绑定不做，因为 Kotlin/JS 用不上 React / Vue / OpenInula 组件——Kotlin 调用方直接构造表格。待完成的
-包按状态列在 [包覆盖](scope.md) 里，那张表是权威清单。
+框架绑定不做，因为 Kotlin/JS 用不上 React / Vue / OpenInula 组件——Kotlin 调用方直接构造表格。逐包细节列在
+[包覆盖](scope.md) 里。
 
 封装发布的东西全是 MIT：VTable 本身是 MIT，封装只多了声明和一层薄 DSL，运行时的代码来自上游包。
 
@@ -42,9 +42,9 @@ VTable 是一套画在 canvas 上的表格库，发布为 `@visactor/vtable`。�
 | `docs` | 本文档站，由 ktjs-docusaurus 构建的 Kotlin/JS 模块 |
 
 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` 是生成目录，禁止手改。上游
-`@visactor/vtable/es` 的目录树映射为子包（`core`、`components`、`tsTypes`…），
-`@visactor/vtable-editors` 单独落在 `editors` 包；旁边的 `dsl` 子包是手写的，生成器不会碰。怎么重新
-生成见 [生成器与生成的声明](../development/generator.md)。
+`@visactor/vtable/es` 的目录树映射为子包（`core`、`components`、`tsTypes`…）；其余包各自一个扁平子包
+（`editors`、`export`、`search`、`plugins`、`gantt`、`sheet`、`calendar`）。旁边的 `dsl` 子包是手写的，
+生成器不会碰。怎么重新生成见 [生成器与生成的声明](../development/generator.md)。
 
 ```mermaid
 flowchart LR

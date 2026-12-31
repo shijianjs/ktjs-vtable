@@ -5,8 +5,8 @@
 
 package io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define
 
+import io.github.shijianjs.ktjs.vtable.gantt.HorizontalOrVertical
 import io.github.shijianjs.ktjs.vtable.state.ColumnOrCell
-import io.github.shijianjs.ktjs.vtable.tsTypes.HorizontalOrVertical
 
 /**
  * 继承上游 `IBasicColumnBodyDefine`。

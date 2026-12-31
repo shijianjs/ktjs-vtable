@@ -16,3 +16,44 @@ external interface AggregatorOptions2 {
     var formatFun: JsAny?
     var isRecord: Boolean?
 }
+
+/**
+ * 上游内联对象类型（`CustomAggregator`）。
+ */
+external interface CustomAggregatorOptions {
+    var key: String
+    var `field`: String
+    var formatFun: JsAny?
+    var isRecord: Boolean?
+    var aggregationFun: Function<*>?
+}
+
+/**
+ * 上游内联对象类型（`RecalculateAggregator`）。
+ */
+external interface RecalculateAggregatorOptions {
+    var key: String
+    var `field`: String
+    var formatFun: JsAny
+    var isRecord: Boolean
+    var calculateFun: Function<*>
+    var dependAggregators: Array<Aggregator>
+    var dependIndicatorKeys: Array<String>
+}
+
+/**
+ * 上游内联对象类型（`SumAggregator`）。
+ */
+external interface SumAggregatorOptions {
+    var key: String
+    var `field`: String
+    var formatFun: JsAny?
+    var isRecord: Boolean?
+    var needSplitPositiveAndNegative: Boolean?
+}
+
+/**
+ * 上游内联对象类型（`registeredAggregators`）。
+ */
+external interface RegisteredAggregatorsOptions {
+}

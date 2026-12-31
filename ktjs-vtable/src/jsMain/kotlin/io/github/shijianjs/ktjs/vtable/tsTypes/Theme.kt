@@ -5,10 +5,10 @@
 
 package io.github.shijianjs.ktjs.vtable.tsTypes
 
-import io.github.shijianjs.ktjs.vtable.bodyHelper.style.ButtonStyle
-import io.github.shijianjs.ktjs.vtable.bodyHelper.style.CheckboxStyle
-import io.github.shijianjs.ktjs.vtable.bodyHelper.style.RadioStyle
-import io.github.shijianjs.ktjs.vtable.bodyHelper.style.SwitchStyle
+import io.github.shijianjs.ktjs.vtable.bodyHelper.style.ButtonStyleBase
+import io.github.shijianjs.ktjs.vtable.bodyHelper.style.CheckboxStyleBase
+import io.github.shijianjs.ktjs.vtable.bodyHelper.style.RadioStyleBase
+import io.github.shijianjs.ktjs.vtable.bodyHelper.style.SwitchStyleBase
 import io.github.shijianjs.ktjs.vtable.themes.TopLeftOrBottomRight
 import io.github.shijianjs.ktjs.vtable.tsTypes.column.ITextStyleOption
 import kotlin.js.JsAny
@@ -41,10 +41,10 @@ external interface ITableThemeDefine {
     var tooltipStyle: TooltipStyle?
     var selectionStyle: ITableThemeDefineSelectionStyleOptions?
     var axisStyle: ITableThemeDefineAxisStyleOptions?
-    var checkboxStyle: CheckboxStyle?
-    var radioStyle: RadioStyle?
-    var switchStyle: SwitchStyle?
-    var buttonStyle: ButtonStyle?
+    var checkboxStyle: CheckboxStyleBase?
+    var radioStyle: RadioStyleBase?
+    var switchStyle: SwitchStyleBase?
+    var buttonStyle: ButtonStyleBase?
     var textPopTipStyle: JsAny?
     var cellInnerBorder: Boolean?
     var cellBorderClipDirection: TopLeftOrBottomRight?

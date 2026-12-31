@@ -11,7 +11,7 @@ import kotlin.js.unsafeCast
 import web.html.HTMLElement
 import web.html.HTMLInputElement
 
-external interface CellAddress {
+external interface CellAddressBase {
     var col: Double
     var row: Double
 }
@@ -33,7 +33,7 @@ external interface IEditor {
     var getInputElement: () -> HTMLElement?
     var setElement: (HTMLInputElement) -> Unit?
     var isEditorElement: (HTMLElement) -> Boolean?
-    var validateValue: (JsAny, JsAny, CellAddress, JsAny, Boolean) -> BooleanOrValidateEnumOrPromiseBooleanOrValidateEnum4?
+    var validateValue: (JsAny, JsAny, CellAddressBase, JsAny, Boolean) -> BooleanOrValidateEnumOrPromiseBooleanOrValidateEnum4?
     var getValue: () -> JsAny
     var prepareEdit: (PrepareEditContext) -> Unit?
     var beginEditing: (HTMLElement, ReferencePosition, JsAny) -> Unit?

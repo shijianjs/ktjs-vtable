@@ -14,25 +14,27 @@ import io.github.shijianjs.ktjs.vtable.PivotChartChartEventMapOptions
 import io.github.shijianjs.ktjs.vtable.components.react.ReactCustomLayout
 import io.github.shijianjs.ktjs.vtable.data.ISortedMapItem
 import io.github.shijianjs.ktjs.vtable.edit.EditManager
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.event.ClipboardRangeStartOptions
-import io.github.shijianjs.ktjs.vtable.event.EventManager
-import io.github.shijianjs.ktjs.vtable.event.EventTarget
+import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
+import io.github.shijianjs.ktjs.vtable.gantt.EventManager
+import io.github.shijianjs.ktjs.vtable.gantt.EventTargetBase
+import io.github.shijianjs.ktjs.vtable.gantt.LayoutObjectId
+import io.github.shijianjs.ktjs.vtable.gantt.PluginManager
+import io.github.shijianjs.ktjs.vtable.gantt.Scenegraph
+import io.github.shijianjs.ktjs.vtable.gantt.StateManager
 import io.github.shijianjs.ktjs.vtable.layout.NumberRangeMap
 import io.github.shijianjs.ktjs.vtable.plugins.CustomCellStylePlugin
-import io.github.shijianjs.ktjs.vtable.plugins.PluginManager
 import io.github.shijianjs.ktjs.vtable.render.layout.Rect
-import io.github.shijianjs.ktjs.vtable.scenegraph.Scenegraph
-import io.github.shijianjs.ktjs.vtable.state.StateManager
+import io.github.shijianjs.ktjs.vtable.sheet.CellRange
+import io.github.shijianjs.ktjs.vtable.sheet.version
 import io.github.shijianjs.ktjs.vtable.theme
 import io.github.shijianjs.ktjs.vtable.themes.TableTheme
 import io.github.shijianjs.ktjs.vtable.tools.NumberMap
 import io.github.shijianjs.ktjs.vtable.tsTypes.AnyFunction
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableConstructorOptions
 import io.github.shijianjs.ktjs.vtable.tsTypes.CellAddressWithBound
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellInfo
 import io.github.shijianjs.ktjs.vtable.tsTypes.CellLocation
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.CellStyle
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColumnIconOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColumnInfo
@@ -52,7 +54,6 @@ import io.github.shijianjs.ktjs.vtable.tsTypes.ICustomLayout
 import io.github.shijianjs.ktjs.vtable.tsTypes.ICustomRender
 import io.github.shijianjs.ktjs.vtable.tsTypes.IPagination
 import io.github.shijianjs.ktjs.vtable.tsTypes.ITableThemeDefine
-import io.github.shijianjs.ktjs.vtable.tsTypes.LayoutObjectId
 import io.github.shijianjs.ktjs.vtable.tsTypes.MaybePromiseOrUndefined
 import io.github.shijianjs.ktjs.vtable.tsTypes.MousePointerCellEvent
 import io.github.shijianjs.ktjs.vtable.tsTypes.RowInfo
@@ -65,7 +66,7 @@ import io.github.shijianjs.ktjs.vtable.tsTypes.WidthAdaptiveModeDef
 import io.github.shijianjs.ktjs.vtable.tsTypes.WidthModeDef
 import io.github.shijianjs.ktjs.vtable.tsTypes.column.ColumnStyleOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.column.ColumnTypeOption
-import io.github.shijianjs.ktjs.vtable.version
+import io.github.shijianjs.ktjs.vtable.tsTypes.column.FullExtendStyle
 import js.collections.JsMap
 import js.objects.Record
 import kotlin.js.JsAny
@@ -73,7 +74,7 @@ import kotlin.js.JsName
 import kotlin.js.Promise
 import web.html.HTMLElement
 
-open external class BaseTable : EventTarget {
+open external class BaseTable : EventTargetBase {
     var internalProps: IBaseTableProtected
     var showFrozenIcon: Boolean
     var _scrollToRowCorrectTimer: JsAny?
@@ -161,7 +162,7 @@ open external class BaseTable : EventTarget {
     var autoFillHeight: Boolean
     var widthAdaptiveMode: WidthAdaptiveModeDef
     var heightAdaptiveMode: HeightAdaptiveModeDef
-    fun _colWidthDefineToPxWidth(width: StringOrDouble26): Double
+    fun _colWidthDefineToPxWidth(width: StringOrDouble28): Double
     fun _getMaxFrozenWidth(): Double
     fun _getMaxRightFrozenWidth(): Double
     fun _getComputedFrozenColCount(frozenColCount: Double): Double
@@ -182,33 +183,33 @@ open external class BaseTable : EventTarget {
     fun setRowHeight(row: Double, height: Double)
     fun getRowsHeight(startRow: Double, endRow: Double): Double
     fun _getRangeSizeForContainerFit(start: Double, end: Double, totalSize: Double, type: ColOrRow?): Double
-    fun getColWidthDefined(col: Double): StringOrDouble27
+    fun getColWidthDefined(col: Double): StringOrDouble29
     fun getColWidthDefinedNumber(col: Double): Double
     fun isAutoRowHeight(row: Double?): Boolean
     fun getColWidth(col: Double): Double
-    fun _setColWidth(col: Double, width: StringOrDouble28, clearCache: Boolean?, skipCheckFrozen: Boolean?)
+    fun _setColWidth(col: Double, width: StringOrDouble30, clearCache: Boolean?, skipCheckFrozen: Boolean?)
     fun setColWidth(col: Double, width: Double)
     fun _clearColRangeWidthsMap(col: Double?)
     fun _clearRowRangeHeightsMap(row: Double?)
     fun _getColContentWidth(col: Double): Double
-    fun _setColContentWidth(col: Double, width: StringOrDouble29)
+    fun _setColContentWidth(col: Double, width: StringOrDouble31)
     fun getAllRowsHeight(): Double
     fun getAllColsWidth(): Double
     fun getColsWidths(): Array<Double>
     fun getMaxColWidth(col: Double): Double
-    fun setMaxColWidth(col: Double, maxwidth: StringOrDouble30)
+    fun setMaxColWidth(col: Double, maxwidth: StringOrDouble32)
     fun getMinColWidth(col: Double): Double
-    fun setMinColWidth(col: Double, minwidth: StringOrDouble31)
+    fun setMinColWidth(col: Double, minwidth: StringOrDouble33)
     fun getCellRect(col: Double, row: Double): Rect
     fun getMergeCellRect(col: Double, row: Double): Rect
     fun getCellRelativeRect(col: Double, row: Double): Rect
-    fun getCellRangeRelativeRect(range: CellRangeOrCellAddress): Rect
-    fun getVisibleCellRangeRelativeRect(range: CellRangeOrCellAddress2): Rect
+    fun getCellRangeRelativeRect(range: CellRangeOrCellAddressBase): Rect
+    fun getVisibleCellRangeRelativeRect(range: CellRangeOrCellAddressBase2): Rect
     fun _getVisiableRect(relativeRectObj: Rect, cellRange: CellRange): Rect
     fun getCellsRect(startCol: Double, startRow: Double, endCol: Double, endRow: Double): Rect
     fun getCellsRectWidth(startCol: Double, startRow: Double, endCol: Double, endRow: Double): Double
-    fun getCellRangeRect(range: CellRangeOrCellAddress3): Rect
-    fun getCellRangeRectWidth(range: CellRangeOrCellAddress4): Double
+    fun getCellRangeRect(range: CellRangeOrCellAddressBase3): Rect
+    fun getCellRangeRectWidth(range: CellRangeOrCellAddressBase4): Double
     fun isFrozenCell(col: Double, row: Double): BaseTableIsFrozenCellOptions?
     fun getRowAt(absoluteY: Double): BaseTableGetRowAtOptions
     fun getColAt(absoluteX: Double): BaseTableGetColAtOptions
@@ -275,7 +276,7 @@ open external class BaseTable : EventTarget {
     fun getHierarchyState(col: Double, row: Double): HierarchyState?
     fun toggleHierarchyState(col: Double, row: Double, recalculateColWidths: Boolean?)
     fun getMenuInfo(col: Double, row: Double, type: String): DropDownMenuEventInfo
-    fun _moveHeaderPosition(source: CellAddress, target: CellAddress): ListTableBaseOptions
+    fun _moveHeaderPosition(source: CellAddressBase, target: CellAddressBase): ListTableBaseOptions
     fun getRecordShowIndexByCell(col: Double, row: Double): Double
     fun getCellOriginRecord(col: Double, row: Double): MaybePromiseOrUndefined
     fun getCellRawRecord(col: Double, row: Double): MaybePromiseOrUndefined
@@ -284,7 +285,7 @@ open external class BaseTable : EventTarget {
     fun getCellRawValue(col: Double, row: Double): FieldData
     fun getTableIndexByRecordIndex(recordIndex: Double): Double
     fun getTableIndexByField(`field`: FieldDef): Double
-    fun getCellAddrByFieldRecord(`field`: FieldDef, recordIndex: Double): CellAddress
+    fun getCellAddrByFieldRecord(`field`: FieldDef, recordIndex: Double): CellAddressBase
     fun updatePagination(pagination: IPagination)
     fun _hasCustomRenderOrLayout(): Boolean
     val recordsCount: JsAny
@@ -292,7 +293,7 @@ open external class BaseTable : EventTarget {
     val rowHeaderLevelCount: Double
     val columnHeaderLevelCount: Double
     val records: JsAny
-    var dataSource: CachedDataSourceOrDataSource
+    var dataSource: CachedDataSourceOrDataSourceBase
     var autoWrapText: Boolean
     var enableLineBreak: Boolean
     fun updateAutoWrapText(autoWrapText: Boolean)
@@ -313,7 +314,7 @@ open external class BaseTable : EventTarget {
     fun getRecordByCell(col: Double, row: Double): MaybePromiseOrUndefined
     fun getRecordByRowCol(col: Double, row: Double): JsAny
     fun getRecordStartRowByRecordIndex(index: Double): Double
-    fun _getHeaderCellBySortState(sortState: SortState): CellAddress?
+    fun _getHeaderCellBySortState(sortState: SortState): CellAddressBase?
     fun getCellRange(col: Double, row: Double): CellRange
     fun hasCustomMerge(): Boolean
     fun getCustomMerge(col: Double, row: Double): CustomMerge
@@ -336,7 +337,7 @@ open external class BaseTable : EventTarget {
     fun isBottomFrozenRow(col: Double, row: Double?): Boolean
     fun getCellInfo(col: Double, row: Double): MousePointerCellEvent
     fun _hasField(`field`: FieldDef, col: Double, row: Double): Boolean
-    fun _getCellStyle(col: Double, row: Double): JsAny
+    fun _getCellStyle(col: Double, row: Double): FullExtendStyle
     fun clearCellStyleCache()
     fun clearRowHeightCache()
     fun clearColWidthCache()
@@ -347,12 +348,12 @@ open external class BaseTable : EventTarget {
     fun showDropDownMenu(col: Double, row: Double, dropDownMenuOptions: DropDownMenuOptions?)
     fun showTooltip(col: Double, row: Double, tooltipOptions: TooltipOptions?)
     fun getCellStyle(col: Double, row: Double): CellStyle
-    fun getAllBodyCells(colMaxCount: Double?, rowMaxCount: Double?): Array<Array<CellInfo>>
-    fun getAllCells(colMaxCount: Double?, rowMaxCount: Double?): Array<Array<CellInfo>>
-    fun getAllColumnHeaderCells(): Array<Array<CellInfo>>
-    fun getAllRowHeaderCells(): Array<Array<CellInfo>>
+    fun getAllBodyCells(colMaxCount: Double?, rowMaxCount: Double?): Array<Array<CellInfoBase>>
+    fun getAllCells(colMaxCount: Double?, rowMaxCount: Double?): Array<Array<CellInfoBase>>
+    fun getAllColumnHeaderCells(): Array<Array<CellInfoBase>>
+    fun getAllRowHeaderCells(): Array<Array<CellInfoBase>>
     fun getCopyValue(getCellValueFunction: JsAny?): String?
-    fun getSelectedCellInfos(): Array<Array<CellInfo>>?
+    fun getSelectedCellInfos(): Array<Array<CellInfoBase>>?
     fun getSelectedCellRanges(): Array<CellRange>
     fun measureText(text: String, font: BaseTableMeasureTextOptions): JsAny
     fun measureTextBounds(attribute: JsAny): JsAny

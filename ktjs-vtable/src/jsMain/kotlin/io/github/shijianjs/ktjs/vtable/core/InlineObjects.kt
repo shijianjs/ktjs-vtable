@@ -6,7 +6,7 @@
 package io.github.shijianjs.ktjs.vtable.core
 
 import io.github.shijianjs.ktjs.vtable.ColumnOrRow
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
 
 /**
@@ -124,8 +124,8 @@ external interface BaseTableGetMouseAbstractPointOptions {
  * 上游内联对象类型（`BaseTable.changeHeaderPosition`）。
  */
 external interface BaseTableChangeHeaderPositionOptions {
-    var source: CellAddress
-    var target: CellAddress
+    var source: CellAddressBase
+    var target: CellAddressBase
     var movingColumnOrRow: ColumnOrRow?
 }
 
@@ -134,7 +134,7 @@ external interface BaseTableChangeHeaderPositionOptions {
  */
 external interface BaseTableMeasureTextOptions {
     var fontSize: Double
-    var fontWeight: StringOrDouble32
+    var fontWeight: StringOrDouble34
     var fontFamily: String
 }
 

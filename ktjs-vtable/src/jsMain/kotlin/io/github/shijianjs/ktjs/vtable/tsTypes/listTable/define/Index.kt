@@ -12,6 +12,20 @@ import kotlin.js.unsafeCast
  */
 external interface AudioColumnDefine : IAudioColumnBodyDefine, HeaderDefine
 
+external interface BuiltinColumnBodyDefine
+
+inline fun BuiltinColumnBodyDefine(value: ILinkColumnBodyDefine): BuiltinColumnBodyDefine = value.unsafeCast<BuiltinColumnBodyDefine>()
+inline fun BuiltinColumnBodyDefine(value: IImageColumnBodyDefine): BuiltinColumnBodyDefine = value.unsafeCast<BuiltinColumnBodyDefine>()
+inline fun BuiltinColumnBodyDefine(value: IAudioColumnBodyDefine): BuiltinColumnBodyDefine = value.unsafeCast<BuiltinColumnBodyDefine>()
+inline fun BuiltinColumnBodyDefine(value: ISparklineColumnBodyDefine): BuiltinColumnBodyDefine = value.unsafeCast<BuiltinColumnBodyDefine>()
+inline fun BuiltinColumnBodyDefine(value: IProgressbarColumnBodyDefine): BuiltinColumnBodyDefine = value.unsafeCast<BuiltinColumnBodyDefine>()
+inline fun BuiltinColumnBodyDefine(value: ICheckboxColumnBodyDefine): BuiltinColumnBodyDefine = value.unsafeCast<BuiltinColumnBodyDefine>()
+inline fun BuiltinColumnBodyDefine(value: IRadioColumnBodyDefine): BuiltinColumnBodyDefine = value.unsafeCast<BuiltinColumnBodyDefine>()
+inline fun BuiltinColumnBodyDefine(value: IChartColumnBodyDefine): BuiltinColumnBodyDefine = value.unsafeCast<BuiltinColumnBodyDefine>()
+inline fun BuiltinColumnBodyDefine(value: ITextColumnBodyDefine): BuiltinColumnBodyDefine = value.unsafeCast<BuiltinColumnBodyDefine>()
+inline fun BuiltinColumnBodyDefine(value: ISwitchColumnBodyDefine): BuiltinColumnBodyDefine = value.unsafeCast<BuiltinColumnBodyDefine>()
+inline fun BuiltinColumnBodyDefine(value: IButtonColumnBodyDefine): BuiltinColumnBodyDefine = value.unsafeCast<BuiltinColumnBodyDefine>()
+
 external interface BuiltinSimpleColumnDefine
 
 inline fun BuiltinSimpleColumnDefine(value: LinkColumnDefine): BuiltinSimpleColumnDefine = value.unsafeCast<BuiltinSimpleColumnDefine>()
@@ -42,6 +56,8 @@ external interface ChartColumnDefine : IChartColumnBodyDefine, HeaderDefine
  */
 external interface CheckboxColumnDefine : ICheckboxColumnBodyDefine, HeaderDefine
 
+typealias ColumnBodyDefine = BuiltinColumnBodyDefine
+
 external interface ColumnDefine
 
 inline fun ColumnDefine(value: SimpleColumnDefine): ColumnDefine = value.unsafeCast<ColumnDefine>()
@@ -53,6 +69,9 @@ typealias ColumnsDefine = Array<ColumnDefine>
  * 上游 `ICompositeColumnBodyDefine & HeaderDefine`。
  */
 external interface CompositeColumnDefine : ICompositeColumnBodyDefine, HeaderDefine
+
+external interface CustomColumnBodyDefineMap {
+}
 
 external interface CustomColumnDefineMap {
 }

@@ -12,17 +12,17 @@ import io.github.shijianjs.ktjs.vtable.GridOrTreeOrGridTree
 import io.github.shijianjs.ktjs.vtable.ListTableBaseOptions
 import io.github.shijianjs.ktjs.vtable.PivotChartLayoutNodeIdOptions
 import io.github.shijianjs.ktjs.vtable.dataset.Dataset
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
+import io.github.shijianjs.ktjs.vtable.gantt.IRowSeriesNumber
+import io.github.shijianjs.ktjs.vtable.gantt.LayoutObjectId
+import io.github.shijianjs.ktjs.vtable.sheet.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.CellLocation
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldDef
 import io.github.shijianjs.ktjs.vtable.tsTypes.IDimensionInfo
 import io.github.shijianjs.ktjs.vtable.tsTypes.IExtensionRowDefine
 import io.github.shijianjs.ktjs.vtable.tsTypes.IHeaderTreeDefine
 import io.github.shijianjs.ktjs.vtable.tsTypes.IPagination
 import io.github.shijianjs.ktjs.vtable.tsTypes.IPivotTableCellHeaderPaths
-import io.github.shijianjs.ktjs.vtable.tsTypes.IRowSeriesNumber
-import io.github.shijianjs.ktjs.vtable.tsTypes.LayoutObjectId
 import io.github.shijianjs.ktjs.vtable.tsTypes.XFieldOrYField
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.HeaderData
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.IndicatorData
@@ -30,6 +30,8 @@ import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.SeriesNumberC
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.WidthData
 import io.github.shijianjs.ktjs.vtable.tsTypes.pivotTable.ICornerDefine
 import io.github.shijianjs.ktjs.vtable.tsTypes.pivotTable.ITitleDefine
+import io.github.shijianjs.ktjs.vtable.tsTypes.pivotTable.dimension.IDimension
+import io.github.shijianjs.ktjs.vtable.tsTypes.pivotTable.indicator.IIndicator
 import js.collections.JsMap
 import kotlin.js.JsAny
 
@@ -45,9 +47,9 @@ open external class PivotHeaderLayoutMap {
     var columnHeaderObjs: Array<HeaderData>
     var rowHeaderObjs: Array<HeaderData>
     var _cornerHeaderCellIds: Array<Array<Double>>
-    var rowsDefine: Array<JsAny>
+    var rowsDefine: Array<IRowDimensionOrString>
     var columnsDefine: Array<JsAny>
-    var indicatorsDefine: Array<JsAny>
+    var indicatorsDefine: Array<IIndicatorOrIChartIndicatorOrString>
     var columnPaths: Array<Array<Double>>
     var _headerObjects: Array<HeaderData>
     var _indicators: Array<IndicatorData>
@@ -86,7 +88,7 @@ open external class PivotHeaderLayoutMap {
     var _chartPaddingInner: Double
     var _chartPaddingOuter: Double
     var _chartItemBandSize: Double
-    var _chartPadding: DoubleOrArrayDouble46?
+    var _chartPadding: DoubleOrArrayDouble69?
     var rowSeriesNumberColumn: Array<SeriesNumberColumnData>
     var leftRowSeriesNumberColumn: Array<SeriesNumberColumnData>
     var leftRowSeriesNumberColumnCount: Double
@@ -152,8 +154,8 @@ open external class PivotHeaderLayoutMap {
     fun getCellId(col: Double, row: Double): LayoutObjectId
     fun getHeader(col: Double, row: Double): HeaderDataOrSeriesNumberColumnData2
     fun getHeaderField(col: Double, row: Double): FieldDef
-    fun getHeaderCellAdressById(id: Double): CellAddress?
-    fun getHeaderCellAddressByField(`field`: String): CellAddress
+    fun getHeaderCellAdressById(id: Double): CellAddressBase?
+    fun getHeaderCellAddressByField(`field`: String): CellAddressBase
     fun getBody(_col: Double, _row: Double): IndicatorDataOrSeriesNumberColumnData2
     fun getCellRange(col: Double, row: Double): CellRange
     fun isCellRangeEqual(col: Double, row: Double, targetCol: Double, targetRow: Double): Boolean
@@ -167,7 +169,7 @@ open external class PivotHeaderLayoutMap {
     fun getTreePathByCellIds(row_pathIds: Array<LayoutObjectId>): Array<ITreeLayoutHeadNode>
     fun getCellHeaderPaths(col: Double, row: Double): IPivotTableCellHeaderPaths
     fun getCellRowHeaderFullPaths(col: Double): Array<IDimensionInfo>
-    fun getHeaderDimension(col: Double, row: Double): JsAny?
+    fun getHeaderDimension(col: Double, row: Double): IDimension?
     fun isColumnIndicatorHeader(col: Double, row: Double): Boolean
     fun isRowIndicatorHeader(col: Double, row: Double): Boolean
     fun isIndicatorHeader(col: Double, row: Double): Boolean
@@ -175,15 +177,15 @@ open external class PivotHeaderLayoutMap {
     fun toggleHierarchyStateForColumnTree(col: Double, row: Double): PivotHeaderLayoutMapToggleHierarchyStateForColumnTreeOptions
     fun isHeaderForColWidth(col: Double, row: Double): Boolean
     fun getHeaderForColWidth(col: Double, row: Double): HeaderDataOrSeriesNumberColumnData3
-    fun getPivotCellAdress(dimensions: Array<IDimensionInfo>): CellAddress?
+    fun getPivotCellAdress(dimensions: Array<IDimensionInfo>): CellAddressBase?
     fun getPivotDimensionInfo(col: Double, row: Double): Array<IDimensionInfo>
     fun getIndicatorKey(col: Double, row: Double): String
     fun getParentCellId(col: Double, row: Double): LayoutObjectId
     fun getRowHeaderCellAddressByCellId(cellId: LayoutObjectId): PivotHeaderLayoutMapUpdateCellPositionsColumnDirectionOptions
-    fun canMoveHeaderPosition(source: CellAddress, target: CellAddress): Boolean
-    fun moveHeaderPosition(source: CellAddress, target: CellAddress): ListTableBaseOptions
+    fun canMoveHeaderPosition(source: CellAddressBase, target: CellAddressBase): Boolean
+    fun moveHeaderPosition(source: CellAddressBase, target: CellAddressBase): ListTableBaseOptions
     var matchDimensionPath: (Array<IDimensionInfo>, Array<IHeaderTreeDefine>, Boolean, Boolean, Double) -> ITreeLayoutHeadNode?
-    fun getCellAdressByHeaderPath(dimensionPaths: IPivotTableCellHeaderPathsOrArrayIDimensionInfo2): CellAddress?
+    fun getCellAdressByHeaderPath(dimensionPaths: IPivotTableCellHeaderPathsOrArrayIDimensionInfo2): CellAddressBase?
     fun setChartInstance(_col: Double, _row: Double, chartInstance: JsAny)
     fun getChartInstance(_col: Double, _row: Double): JsAny
     fun checkHasChart(): Boolean
@@ -215,7 +217,7 @@ open external class PivotHeaderLayoutMap {
     val bottomAxesCount: Double
     fun getColKeysPath(col: Double, row: Double): String
     fun getRowKeysPath(col: Double, row: Double): String
-    fun getIndicatorInfo(indicatorKey: String, indicatorValue: String?): JsAny
+    fun getIndicatorInfo(indicatorKey: String, indicatorValue: String?): IIndicator
     fun getLayoutColumnTree(): Array<LayouTreeNode>
     fun getLayoutRowTree(): Array<LayouTreeNode>
     fun getLayoutColumnTreeCount(): Double

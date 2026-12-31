@@ -18,21 +18,29 @@
 ## 项目概况与模块结构
 
 `ktjs-vtable` 为 [VisActor VTable](https://github.com/VisActor/VTable) 的开源（MIT）部分提供 Kotlin/JS
-wrapper：`@visactor/vtable`（表格主体）与 `@visactor/vtable-editors`（单元格编辑器）。只封装开源免费包；
-React / Vue / OpenInula 绑定明确不做。类型声明由上游自己的 `.d.ts` 生成（`scripts/generate-api.py`），
-日常构造走手写薄 DSL（`.../vtable/dsl/`）。
+wrapper：`@visactor/vtable`（表格主体）及 `-editors` / `-export` / `-search` / `-plugins` / `-gantt` /
+`-sheet` / `-calendar` 七个子包。只封装开源免费包；React / Vue / OpenInula 绑定明确不做。类型声明由上游
+自己的 `.d.ts` 生成（`scripts/generate-api.py`），日常构造走手写薄 DSL（`.../vtable/dsl/`）。
 
 - 生成目录 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` 禁止手改：生成器每次清掉
-  除 `dsl/` 外的全部 `*.kt`，并按上游 `@visactor/vtable/es` 的目录划分 Kotlin 子包
-  （`core`、`components`、`tsTypes`、`bodyHelper`、`headerHelper` 等，连字符目录转小驼峰；
-  `@visactor/vtable-editors` 落在 `editors` 包）。手写代码放 `dsl/` 子包。
-- 上游版本统一在根 `package.json`；`ktjs-vtable/build.gradle.kts` 的 `upstreamVersion` / `editorsVersion`
-  从那里读。版本形如 `1.26.9-kt.1`。
+  除 `dsl/` 外的全部 `*.kt`，并按上游目录划分 Kotlin 子包。核心包 `@visactor/vtable/es` 镜像上游目录
+  （`core`、`components`、`tsTypes`、`bodyHelper`、`headerHelper` 等，连字符目录转小驼峰）；
+  `-editors` / `-export` / `-search` / `-plugins` / `-gantt` / `-sheet` / `-calendar` 各占一个扁平的
+  Kotlin 子包（`editors`、`export`、`search`、`plugins`、`gantt`、`sheet`、`calendar`），同包内重名文件用
+  上游目录段前缀消歧。手写代码放 `dsl/` 子包。
+- 上游版本统一在根 `package.json`；`ktjs-vtable/build.gradle.kts` 从那里读版本并声明全部 8 个 npm 依赖。
+  版本形如 `1.26.9-kt.1`。
 - 重新生成：
 
   ```powershell
   python scripts/generate-api.py --types build/js/node_modules/@visactor/vtable/es `
-      --editors-types build/js/node_modules/@visactor/vtable-editors/es --emit
+      --editors-types build/js/node_modules/@visactor/vtable-editors/es `
+      --extra-types export=build/js/node_modules/@visactor/vtable-export/es `
+      --extra-types search=build/js/node_modules/@visactor/vtable-search/es `
+      --extra-types plugins=build/js/node_modules/@visactor/vtable-plugins/es `
+      --extra-types gantt=build/js/node_modules/@visactor/vtable-gantt/es `
+      --extra-types sheet=build/js/node_modules/@visactor/vtable-sheet/es `
+      --extra-types calendar=build/js/node_modules/@visactor/vtable-calendar/es --emit
   ```
 
   规则与理由见 `docs/development/technical-decisions.md`，生成结果的缺口见

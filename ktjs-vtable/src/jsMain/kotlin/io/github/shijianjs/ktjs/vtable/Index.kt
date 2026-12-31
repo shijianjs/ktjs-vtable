@@ -9,5 +9,3 @@ package io.github.shijianjs.ktjs.vtable
 external fun clearGlobal()
 
 external fun getIcons(): GetIconsOptions
-
-external val version: String

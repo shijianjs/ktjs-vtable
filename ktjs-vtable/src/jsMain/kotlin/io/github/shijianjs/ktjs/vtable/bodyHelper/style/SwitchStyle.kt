@@ -28,7 +28,8 @@ external interface ISwitchStyle : IStyleOption {
     var circleFill: String?
 }
 
-open external class SwitchStyle : Style {
+@JsName("SwitchStyle")
+open external class SwitchStyleBase : Style {
     constructor(style: SwitchStyleOption?, headerStyle: SwitchStyleOption?, switchThemeStyle: JsAny?)
     var spaceBetweenTextAndCircle: Double
     var circleRadius: Double
@@ -39,16 +40,16 @@ open external class SwitchStyle : Style {
     var disableCheckedFill: String
     var disableUncheckedFill: String
     var circleFill: String
-    fun getStyle(style: IStyleOption): SwitchStyle
+    fun getStyle(style: IStyleOption): SwitchStyleBase
     @JsName("clone")
-    fun typedClone(): SwitchStyle
+    fun typedClone(): SwitchStyleBase
     var size: Double?
 }
 
-/** [SwitchStyle] 的静态成员；在 JavaScript 里就是构造函数对象本身。 */
-external interface SwitchStyleStatics {
-    val DEFAULT: SwitchStyle
+/** [SwitchStyleBase] 的静态成员；在 JavaScript 里就是构造函数对象本身。 */
+external interface SwitchStyleBaseStatics {
+    val DEFAULT: SwitchStyleBase
 }
 
 @JsName("SwitchStyle")
-external val switchStyleStatics: SwitchStyleStatics
+external val switchStyleBaseStatics: SwitchStyleBaseStatics

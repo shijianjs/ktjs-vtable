@@ -6,19 +6,21 @@
 
 package io.github.shijianjs.ktjs.vtable.event
 
+import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
+import io.github.shijianjs.ktjs.vtable.sheet.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellInfo
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.DropDownMenuOptionsPositionOptions
 import kotlin.js.JsAny
+import kotlin.js.JsName
 import kotlin.js.Promise
 import web.keyboard.KeyboardEvent
 
-open external class EventManager {
+@JsName("EventManager")
+open external class EventManagerBase {
     var table: BaseTableAPI
     var isTouchdown: Boolean
     var isTouchMove: Boolean
-    var touchMovePoints: Array<EventManagerTouchMovePointsOptions>
+    var touchMovePoints: Array<EventManagerBaseTouchMovePointsOptions>
     var touchSetTimeout: JsAny
     var touchEnd: Boolean
     var isLongTouch: Boolean
@@ -31,13 +33,13 @@ open external class EventManager {
     var scrollYSpeed: Double
     var scrollXSpeed: Double
     var downIcon: JsAny
-    var globalEventListeners: Array<EventManagerGlobalEventListenersOptions>
+    var globalEventListeners: Array<EventManagerBaseGlobalEventListenersOptions>
     var inertiaScroll: InertiaScroll
     var bindSparklineHoverEvent: Boolean
     var _enableTableScroll: Boolean
     var cutWaitPaste: Boolean
     var lastClipboardContent: String
-    var cutCellRange: Array<Array<CellInfo>>?
+    var cutCellRange: Array<Array<CellInfoBase>>?
     var cutRanges: Array<CellRange>?
     var copySourceRange: CopySnapshotCopySourceRangeOptions?
     constructor(table: BaseTableAPI)

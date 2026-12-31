@@ -6,7 +6,7 @@
 
 package io.github.shijianjs.ktjs.vtable.event
 
-import io.github.shijianjs.ktjs.vtable.state.StateManager
+import io.github.shijianjs.ktjs.vtable.gantt.StateManager
 import kotlin.js.JsAny
 
 open external class InertiaScroll {

@@ -6,9 +6,9 @@
 package io.github.shijianjs.ktjs.vtable.core
 
 import io.github.shijianjs.ktjs.vtable.data.CachedDataSource
-import io.github.shijianjs.ktjs.vtable.data.DataSource
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellRange
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
+import io.github.shijianjs.ktjs.vtable.gantt.DataSourceBase
+import io.github.shijianjs.ktjs.vtable.sheet.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.MenuListItem
 import io.github.shijianjs.ktjs.vtable.tsTypes.animation.ITableAnimationOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.ColumnData
@@ -72,10 +72,10 @@ inline fun DoubleOrStringOrArrayDoubleOrString5(value: Array<DoubleOrString5>): 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble26
+external interface StringOrDouble28
 
-inline fun StringOrDouble26(value: String): StringOrDouble26 = value.unsafeCast<StringOrDouble26>()
-inline fun StringOrDouble26(value: Double): StringOrDouble26 = value.unsafeCast<StringOrDouble26>()
+inline fun StringOrDouble28(value: String): StringOrDouble28 = value.unsafeCast<StringOrDouble28>()
+inline fun StringOrDouble28(value: Double): StringOrDouble28 = value.unsafeCast<StringOrDouble28>()
 
 /**
  * 上游联合类型：`number` | `auto`。
@@ -92,22 +92,6 @@ external interface DoubleOrString7
 
 inline fun DoubleOrString7(value: Double): DoubleOrString7 = value.unsafeCast<DoubleOrString7>()
 inline fun DoubleOrString7(value: String): DoubleOrString7 = value.unsafeCast<DoubleOrString7>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
-external interface StringOrDouble27
-
-inline fun StringOrDouble27(value: String): StringOrDouble27 = value.unsafeCast<StringOrDouble27>()
-inline fun StringOrDouble27(value: Double): StringOrDouble27 = value.unsafeCast<StringOrDouble27>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
-external interface StringOrDouble28
-
-inline fun StringOrDouble28(value: String): StringOrDouble28 = value.unsafeCast<StringOrDouble28>()
-inline fun StringOrDouble28(value: Double): StringOrDouble28 = value.unsafeCast<StringOrDouble28>()
 
 /**
  * 上游联合类型：`string` | `number`。
@@ -134,36 +118,52 @@ inline fun StringOrDouble31(value: String): StringOrDouble31 = value.unsafeCast<
 inline fun StringOrDouble31(value: Double): StringOrDouble31 = value.unsafeCast<StringOrDouble31>()
 
 /**
- * 上游联合类型：`CellRange` | `CellAddress`。
+ * 上游联合类型：`string` | `number`。
  */
-external interface CellRangeOrCellAddress
+external interface StringOrDouble32
 
-inline fun CellRangeOrCellAddress(value: CellRange): CellRangeOrCellAddress = value.unsafeCast<CellRangeOrCellAddress>()
-inline fun CellRangeOrCellAddress(value: CellAddress): CellRangeOrCellAddress = value.unsafeCast<CellRangeOrCellAddress>()
+inline fun StringOrDouble32(value: String): StringOrDouble32 = value.unsafeCast<StringOrDouble32>()
+inline fun StringOrDouble32(value: Double): StringOrDouble32 = value.unsafeCast<StringOrDouble32>()
+
+/**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble33
+
+inline fun StringOrDouble33(value: String): StringOrDouble33 = value.unsafeCast<StringOrDouble33>()
+inline fun StringOrDouble33(value: Double): StringOrDouble33 = value.unsafeCast<StringOrDouble33>()
 
 /**
  * 上游联合类型：`CellRange` | `CellAddress`。
  */
-external interface CellRangeOrCellAddress2
+external interface CellRangeOrCellAddressBase
 
-inline fun CellRangeOrCellAddress2(value: CellRange): CellRangeOrCellAddress2 = value.unsafeCast<CellRangeOrCellAddress2>()
-inline fun CellRangeOrCellAddress2(value: CellAddress): CellRangeOrCellAddress2 = value.unsafeCast<CellRangeOrCellAddress2>()
-
-/**
- * 上游联合类型：`CellRange` | `CellAddress`。
- */
-external interface CellRangeOrCellAddress3
-
-inline fun CellRangeOrCellAddress3(value: CellRange): CellRangeOrCellAddress3 = value.unsafeCast<CellRangeOrCellAddress3>()
-inline fun CellRangeOrCellAddress3(value: CellAddress): CellRangeOrCellAddress3 = value.unsafeCast<CellRangeOrCellAddress3>()
+inline fun CellRangeOrCellAddressBase(value: CellRange): CellRangeOrCellAddressBase = value.unsafeCast<CellRangeOrCellAddressBase>()
+inline fun CellRangeOrCellAddressBase(value: CellAddressBase): CellRangeOrCellAddressBase = value.unsafeCast<CellRangeOrCellAddressBase>()
 
 /**
  * 上游联合类型：`CellRange` | `CellAddress`。
  */
-external interface CellRangeOrCellAddress4
+external interface CellRangeOrCellAddressBase2
 
-inline fun CellRangeOrCellAddress4(value: CellRange): CellRangeOrCellAddress4 = value.unsafeCast<CellRangeOrCellAddress4>()
-inline fun CellRangeOrCellAddress4(value: CellAddress): CellRangeOrCellAddress4 = value.unsafeCast<CellRangeOrCellAddress4>()
+inline fun CellRangeOrCellAddressBase2(value: CellRange): CellRangeOrCellAddressBase2 = value.unsafeCast<CellRangeOrCellAddressBase2>()
+inline fun CellRangeOrCellAddressBase2(value: CellAddressBase): CellRangeOrCellAddressBase2 = value.unsafeCast<CellRangeOrCellAddressBase2>()
+
+/**
+ * 上游联合类型：`CellRange` | `CellAddress`。
+ */
+external interface CellRangeOrCellAddressBase3
+
+inline fun CellRangeOrCellAddressBase3(value: CellRange): CellRangeOrCellAddressBase3 = value.unsafeCast<CellRangeOrCellAddressBase3>()
+inline fun CellRangeOrCellAddressBase3(value: CellAddressBase): CellRangeOrCellAddressBase3 = value.unsafeCast<CellRangeOrCellAddressBase3>()
+
+/**
+ * 上游联合类型：`CellRange` | `CellAddress`。
+ */
+external interface CellRangeOrCellAddressBase4
+
+inline fun CellRangeOrCellAddressBase4(value: CellRange): CellRangeOrCellAddressBase4 = value.unsafeCast<CellRangeOrCellAddressBase4>()
+inline fun CellRangeOrCellAddressBase4(value: CellAddressBase): CellRangeOrCellAddressBase4 = value.unsafeCast<CellRangeOrCellAddressBase4>()
 
 /**
  * 上游联合类型：`TouchEvent` | `MouseEvent`。
@@ -176,10 +176,10 @@ inline fun TouchEventOrMouseEvent(value: MouseEvent): TouchEventOrMouseEvent = v
 /**
  * 上游联合类型：`CachedDataSource` | `DataSource`。
  */
-external interface CachedDataSourceOrDataSource
+external interface CachedDataSourceOrDataSourceBase
 
-inline fun CachedDataSourceOrDataSource(value: CachedDataSource): CachedDataSourceOrDataSource = value.unsafeCast<CachedDataSourceOrDataSource>()
-inline fun CachedDataSourceOrDataSource(value: DataSource): CachedDataSourceOrDataSource = value.unsafeCast<CachedDataSourceOrDataSource>()
+inline fun CachedDataSourceOrDataSourceBase(value: CachedDataSource): CachedDataSourceOrDataSourceBase = value.unsafeCast<CachedDataSourceOrDataSourceBase>()
+inline fun CachedDataSourceOrDataSourceBase(value: DataSourceBase): CachedDataSourceOrDataSourceBase = value.unsafeCast<CachedDataSourceOrDataSourceBase>()
 
 /**
  * 上游联合类型：`HeaderData` | `SeriesNumberColumnData`。
@@ -201,10 +201,10 @@ inline fun ColumnDataOrIndicatorDataOrSeriesNumberColumnData(value: SeriesNumber
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble32
+external interface StringOrDouble34
 
-inline fun StringOrDouble32(value: String): StringOrDouble32 = value.unsafeCast<StringOrDouble32>()
-inline fun StringOrDouble32(value: Double): StringOrDouble32 = value.unsafeCast<StringOrDouble32>()
+inline fun StringOrDouble34(value: String): StringOrDouble34 = value.unsafeCast<StringOrDouble34>()
+inline fun StringOrDouble34(value: Double): StringOrDouble34 = value.unsafeCast<StringOrDouble34>()
 
 /**
  * 上游联合类型：`ITableAnimationOption` | `boolean`。

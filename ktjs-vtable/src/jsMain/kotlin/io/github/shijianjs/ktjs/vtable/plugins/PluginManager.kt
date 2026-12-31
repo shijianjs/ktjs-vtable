@@ -8,8 +8,10 @@ package io.github.shijianjs.ktjs.vtable.plugins
 
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableConstructorOptions
+import kotlin.js.JsName
 
-open external class PluginManager {
+@JsName("PluginManager")
+open external class PluginManagerBase {
     constructor(table: BaseTableAPI, options: BaseTableConstructorOptions)
     fun register(plugin: IVTablePlugin)
     fun registerAll(plugins: Array<IVTablePlugin>)

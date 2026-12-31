@@ -7,7 +7,7 @@
 package io.github.shijianjs.ktjs.vtable.bodyHelper.style
 
 import io.github.shijianjs.ktjs.vtable.DEFAULT
-import io.github.shijianjs.ktjs.vtable.event.EventTarget
+import io.github.shijianjs.ktjs.vtable.gantt.EventTargetBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColorPropertyDefine
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColorsPropertyDefine
 import io.github.shijianjs.ktjs.vtable.tsTypes.CursorPropertyDefine
@@ -29,7 +29,7 @@ import io.github.shijianjs.ktjs.vtable.tsTypes.UnderlinePropertyDefine
 import io.github.shijianjs.ktjs.vtable.tsTypes.column.IStyleOption
 import kotlin.js.JsName
 
-open external class Style : EventTarget {
+open external class Style : EventTargetBase {
     constructor(style: IStyleOption?, bodyStyle: IStyleOption?)
     var color: ColorPropertyDefine?
     var strokeColor: ColorPropertyDefine?

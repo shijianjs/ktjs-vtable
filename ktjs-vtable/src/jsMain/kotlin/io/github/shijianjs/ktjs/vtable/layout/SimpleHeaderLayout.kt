@@ -9,14 +9,14 @@ package io.github.shijianjs.ktjs.vtable.layout
 import io.github.shijianjs.ktjs.vtable.ListTableBase
 import io.github.shijianjs.ktjs.vtable.data.DataSourceToggleHierarchyStateOptions
 import io.github.shijianjs.ktjs.vtable.data.GridOrTree
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.event.ClipboardRangeStartOptions
+import io.github.shijianjs.ktjs.vtable.gantt.IRowSeriesNumber
+import io.github.shijianjs.ktjs.vtable.gantt.LayoutObjectId
+import io.github.shijianjs.ktjs.vtable.sheet.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.CellLocation
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldDef
 import io.github.shijianjs.ktjs.vtable.tsTypes.IListTableCellHeaderPaths
-import io.github.shijianjs.ktjs.vtable.tsTypes.IRowSeriesNumber
-import io.github.shijianjs.ktjs.vtable.tsTypes.LayoutObjectId
 import io.github.shijianjs.ktjs.vtable.tsTypes.dataset.Aggregator
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define.ColumnsDefine
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.ColumnData
@@ -104,8 +104,8 @@ open external class SimpleHeaderLayoutMap {
     fun getCellId(col: Double, row: Double): LayoutObjectId
     fun getHeader(col: Double, row: Double): HeaderDataOrSeriesNumberColumnData4
     fun getHeaderField(col: Double, row: Double): FieldDef
-    fun getHeaderCellAdressById(id: Double): CellAddress?
-    fun getHeaderCellAddressByField(`field`: String): CellAddress?
+    fun getHeaderCellAdressById(id: Double): CellAddressBase?
+    fun getHeaderCellAddressByField(`field`: String): CellAddressBase?
     fun getBody(col: Double, _row: Double): ColumnDataOrSeriesNumberColumnData
     fun getBodyLayoutRangeById(id: LayoutObjectId): CellRange
     fun getCellRange(col: Double, row: Double): CellRange
@@ -113,8 +113,8 @@ open external class SimpleHeaderLayoutMap {
     fun getRecordShowIndexByCell(col: Double, row: Double): Double
     fun getRecordStartRowByRecordIndex(index: Double): Double
     fun getCellHeaderPaths(col: Double, row: Double): IListTableCellHeaderPaths
-    fun canMoveHeaderPosition(source: CellAddress, target: CellAddress): Boolean
-    fun moveHeaderPosition(source: CellAddress, target: CellAddress): SimpleHeaderLayoutMapMoveHeaderPositionOptions
+    fun canMoveHeaderPosition(source: CellAddressBase, target: CellAddressBase): Boolean
+    fun moveHeaderPosition(source: CellAddressBase, target: CellAddressBase): SimpleHeaderLayoutMapMoveHeaderPositionOptions
     fun toggleHierarchyState(diffDataIndices: DataSourceToggleHierarchyStateOptions): SimpleHeaderLayoutMapToggleHierarchyStateOptions
     fun setChartInstance(_col: Double, _row: Double, chartInstance: JsAny)
     fun getChartInstance(_col: Double, _row: Double): JsAny
@@ -131,7 +131,7 @@ open external class SimpleHeaderLayoutMap {
     fun release()
     fun clearCellRangeMap()
     fun updateColumnTitle(col: Double, row: Double, title: String)
-    fun getColumnByField(`field`: StringOrDouble45): Array<SimpleHeaderLayoutMapGetColumnByFieldOptions>
+    fun getColumnByField(`field`: StringOrDouble47): Array<SimpleHeaderLayoutMapGetColumnByFieldOptions>
     fun getColumnByKey(key: String): SimpleHeaderLayoutMapGetColumnByFieldOptions
     fun getColumnDefine(col: Double, row: Double): JsAny
 }

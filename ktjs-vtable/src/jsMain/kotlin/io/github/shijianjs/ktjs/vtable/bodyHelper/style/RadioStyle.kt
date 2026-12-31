@@ -23,7 +23,8 @@ external interface IRadioStyle : IStyleOption {
     var innerRadius: Double?
 }
 
-open external class RadioStyle : Style {
+@JsName("RadioStyle")
+open external class RadioStyleBase : Style {
     constructor(style: RadioStyleOption?, headerStyle: RadioStyleOption?, radioThemeStyle: JsAny?)
     var size: Double
     var spaceBetweenTextAndIcon: Double
@@ -37,15 +38,15 @@ open external class RadioStyle : Style {
     var checkedStroke: String
     var disableCheckedFill: String
     var disableCheckedStroke: String
-    fun getStyle(style: IStyleOption): RadioStyle
+    fun getStyle(style: IStyleOption): RadioStyleBase
     @JsName("clone")
-    fun typedClone(): RadioStyle
+    fun typedClone(): RadioStyleBase
 }
 
-/** [RadioStyle] 的静态成员；在 JavaScript 里就是构造函数对象本身。 */
-external interface RadioStyleStatics {
-    val DEFAULT: RadioStyle
+/** [RadioStyleBase] 的静态成员；在 JavaScript 里就是构造函数对象本身。 */
+external interface RadioStyleBaseStatics {
+    val DEFAULT: RadioStyleBase
 }
 
 @JsName("RadioStyle")
-external val radioStyleStatics: RadioStyleStatics
+external val radioStyleBaseStatics: RadioStyleBaseStatics

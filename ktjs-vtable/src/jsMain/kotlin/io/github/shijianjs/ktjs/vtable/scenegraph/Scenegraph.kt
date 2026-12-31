@@ -9,21 +9,23 @@ package io.github.shijianjs.ktjs.vtable.scenegraph
 import io.github.shijianjs.ktjs.vtable.ClickOrBrushOrMultipleSelect
 import io.github.shijianjs.ktjs.vtable.ColumnOrRow
 import io.github.shijianjs.ktjs.vtable.components.legend.continueLegend.ContinueTableLegendGetLegendBoundsOptions
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.event.ClipboardRangeStartOptions
 import io.github.shijianjs.ktjs.vtable.icon
 import io.github.shijianjs.ktjs.vtable.render.layout.Group
 import io.github.shijianjs.ktjs.vtable.render.layout.Icon
 import io.github.shijianjs.ktjs.vtable.scenegraph.component.TableComponent
 import io.github.shijianjs.ktjs.vtable.scenegraph.groupCreater.progress.SceneProxy
+import io.github.shijianjs.ktjs.vtable.sheet.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.CellSubLocation
 import js.collections.JsMap
 import js.objects.Record
 import kotlin.js.JsAny
+import kotlin.js.JsName
 
-open external class Scenegraph {
+@JsName("Scenegraph")
+open external class ScenegraphBase {
     var proxy: SceneProxy
     var tableGroup: Group
     var colHeaderGroup: Group
@@ -45,9 +47,9 @@ open external class Scenegraph {
     var leftBottomCornerSelectGroup: Group
     var rightBottomCornerSelectGroup: Group
     var cornerHeaderSelectGroup: Group
-    var selectedRangeComponents: JsMap<String, ScenegraphSelectedRangeComponentsOptions>
-    var selectingRangeComponents: JsMap<String, ScenegraphSelectedRangeComponentsOptions>
-    var customSelectedRangeComponents: JsMap<String, ScenegraphCustomSelectedRangeComponentsOptions>
+    var selectedRangeComponents: JsMap<String, ScenegraphBaseSelectedRangeComponentsOptions>
+    var selectingRangeComponents: JsMap<String, ScenegraphBaseSelectedRangeComponentsOptions>
+    var customSelectedRangeComponents: JsMap<String, ScenegraphBaseCustomSelectedRangeComponentsOptions>
     var lastSelectId: String
     var component: TableComponent
     var stage: JsAny
@@ -104,7 +106,7 @@ open external class Scenegraph {
     fun showClickIcon(col: Double, row: Double)
     fun getIcon(col: Double, row: Double, x: Double, y: Double): Icon?
     fun setIconHoverStyle(icon: Icon, col: Double, row: Double, cellGroup: Group)
-    fun updateSortIcon(options: ScenegraphUpdateSortIconOptions)
+    fun updateSortIcon(options: ScenegraphBaseUpdateSortIconOptions)
     fun updateFrozenIcon(col: Double, oldFrozenCol: Double)
     fun updateHierarchyIcon(col: Double, row: Double)
     fun setIconNormalStyle(icon: Icon, col: Double, row: Double)
@@ -117,7 +119,7 @@ open external class Scenegraph {
     fun moveSelectingRangeComponentsToSelectedRangeComponents()
     fun deleteLastSelectedRangeComponents()
     fun deleteAllSelectBorder()
-    fun updateCellSelectBorder(selectRange: ScenegraphUpdateCellSelectBorderMerged, extendSelectRange: Boolean?)
+    fun updateCellSelectBorder(selectRange: ScenegraphBaseUpdateCellSelectBorderMerged, extendSelectRange: Boolean?)
     fun removeFillHandleFromSelectComponents()
     fun recreateAllSelectRangeComponents()
     fun updateMergedBodySelectRangeComponents(previousRanges: Array<CellRange>)
@@ -156,14 +158,14 @@ open external class Scenegraph {
     fun setFrozenColsScrollLeft(left: Double)
     fun setRightFrozenColsScrollLeft(left: Double)
     fun updateContainerAttrHeightAndY()
-    fun updateContainer(updateConfig: ScenegraphUpdateContainerOptions?)
+    fun updateContainer(updateConfig: ScenegraphBaseUpdateContainerOptions?)
     fun updateContainerSync(needUpdateCellY: Boolean?)
     fun syncSelectOverlayGroups()
     fun getSelectOverlayGroup(selectRangeType: CellSubLocation): Group
     fun updateCellContentWhileResize(col: Double, row: Double)
     fun createFrameBorder()
-    fun getResizeColAt(abstractX: Double, abstractY: Double, cellGroup: Group?): ScenegraphGetResizeColAtOptions
-    fun getResizeRowAt(abstractX: Double, abstractY: Double, cellGroup: Group?): ScenegraphGetResizeRowAtOptions
+    fun getResizeColAt(abstractX: Double, abstractY: Double, cellGroup: Group?): ScenegraphBaseGetResizeColAtOptions
+    fun getResizeRowAt(abstractX: Double, abstractY: Double, cellGroup: Group?): ScenegraphBaseGetResizeRowAtOptions
     fun updateFrozen()
     fun updateRowFrozen()
     fun dealWidthRightFrozen(rightFrozenColCount: Double)
@@ -174,8 +176,8 @@ open external class Scenegraph {
     fun updateDrill(visible: Boolean, x: Double, y: Double, drillDown: Boolean, drillUp: Boolean)
     fun updateCellContent(col: Double, row: Double, forceFastUpdate: Boolean?): Group
     fun setPixelRatio(pixelRatio: Double)
-    fun updateRow(removeCells: Array<CellAddress>, addCells: Array<CellAddress>, updateCells: Array<CellAddress>?, recalculateColWidths: Boolean?, skipUpdateProxy: Boolean?)
-    fun updateCol(removeCells: Array<CellAddress>, addCells: Array<CellAddress>, updateCells: Array<CellAddress>?)
+    fun updateRow(removeCells: Array<CellAddressBase>, addCells: Array<CellAddressBase>, updateCells: Array<CellAddressBase>?, recalculateColWidths: Boolean?, skipUpdateProxy: Boolean?)
+    fun updateCol(removeCells: Array<CellAddressBase>, addCells: Array<CellAddressBase>, updateCells: Array<CellAddressBase>?)
     fun updateCornerHeaderCells()
     fun updateRowHeaderCells()
     fun updateColumnHeaderCells()

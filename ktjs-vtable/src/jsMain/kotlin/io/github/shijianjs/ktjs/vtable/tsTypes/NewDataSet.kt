@@ -7,6 +7,7 @@ package io.github.shijianjs.ktjs.vtable.tsTypes
 
 import io.github.shijianjs.ktjs.vtable.data.ArrayOrObject
 import io.github.shijianjs.ktjs.vtable.get
+import io.github.shijianjs.ktjs.vtable.tsTypes.dataset.sortBy
 import js.objects.Record
 import kotlin.js.JsAny
 import kotlin.js.unsafeCast
@@ -14,7 +15,7 @@ import kotlin.js.unsafeCast
 external interface Aggregation {
     var aggregationType: AggregationType
     var showOnTop: Boolean?
-    var formatFun: (Double, Double, Double, BaseTableAPI) -> StringOrDouble2?
+    var formatFun: (Double, Double, Double, BaseTableAPI) -> StringOrDouble4?
 }
 
 external interface AggregationRule {
@@ -22,7 +23,7 @@ external interface AggregationRule {
     var `field`: ArrayStringOrString9
     var aggregationType: JsAny
     var aggregationFun: JsAny?
-    var formatFun: (Double, Double, Double, BaseTableAPI) -> DoubleOrString49?
+    var formatFun: (Double, Double, Double, BaseTableAPI) -> DoubleOrString53?
 }
 
 typealias AggregationRules = Array<AggregationRule>
@@ -77,7 +78,7 @@ external interface CustomAggregation {
     var aggregationType: JsAny
     var aggregationFun: (Array<JsAny>, Array<JsAny>) -> JsAny
     var showOnTop: Boolean?
-    var formatFun: (Double, Double, Double, BaseTableAPI) -> StringOrDouble3?
+    var formatFun: (Double, Double, Double, BaseTableAPI) -> StringOrDouble5?
 }
 
 external interface DerivedFieldRule {
@@ -147,7 +148,7 @@ external interface SortByIndicatorRule {
     var sortType: SortType?
     var sortByIndicator: String?
     var query: Array<String>?
-    var sortFunc: (StringOrDouble66, StringOrDouble67, Array<String>, Array<String>, SortType) -> Double?
+    var sortFunc: (StringOrDouble84, StringOrDouble85, Array<String>, Array<String>, SortType) -> Double?
 }
 
 external interface SortByRule {

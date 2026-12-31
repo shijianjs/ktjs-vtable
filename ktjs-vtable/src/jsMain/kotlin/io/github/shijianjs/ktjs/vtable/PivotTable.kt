@@ -9,7 +9,7 @@ package io.github.shijianjs.ktjs.vtable
 import io.github.shijianjs.ktjs.vtable.core.BaseTable
 import io.github.shijianjs.ktjs.vtable.dataset.Dataset
 import io.github.shijianjs.ktjs.vtable.dataset.FlatDataToObjects
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.editors.IEditor
 import io.github.shijianjs.ktjs.vtable.layout.LayouTreeNode
 import io.github.shijianjs.ktjs.vtable.tsTypes.DropDownMenuOptionsPositionOptions
@@ -59,10 +59,10 @@ open external class PivotTableBase : BaseTable {
     fun sort(col: Double, row: Double, order: SortOrder)
     fun getPivotSortState(col: Double, row: Double): SortOrder
     @JsName("_moveHeaderPosition")
-    fun typedMoveHeaderPosition(source: CellAddress, target: CellAddress): PivotChartMoveHeaderPositionOptions
+    fun typedMoveHeaderPosition(source: CellAddressBase, target: CellAddressBase): PivotChartMoveHeaderPositionOptions
     fun _refreshHierarchyState(col: Double, row: Double, recalculateColWidths: Boolean?, beforeUpdateCell: Function<*>?)
-    fun getHeaderCellAddressByPath(dimensionPaths: Array<IDimensionInfo>): CellAddress
-    fun getCellAddressByHeaderPaths(dimensionPaths: PivotTableBaseGetCellAddressByHeaderPathsOptionsOrArrayIDimensionInfo): CellAddress
+    fun getHeaderCellAddressByPath(dimensionPaths: Array<IDimensionInfo>): CellAddressBase
+    fun getCellAddressByHeaderPaths(dimensionPaths: PivotTableBaseGetCellAddressByHeaderPathsOptionsOrArrayIDimensionInfo): CellAddressBase
     fun getHeaderPathByXY(coordinate: DropDownMenuOptionsPositionOptions?): ICellHeaderPaths
     @JsName("getHierarchyState")
     fun typedGetHierarchyState(col: Double, row: Double): HierarchyState
@@ -73,13 +73,13 @@ open external class PivotTableBase : BaseTable {
     fun getCellHeaderTreeNodes(col: Double, row: Double): ICellHeaderPaths
     @JsName("setRecords")
     fun typedSetRecords(records: Array<JsAny>)
-    fun startEditCell(col: Double?, row: Double?, value: StringOrDouble22?)
+    fun startEditCell(col: Double?, row: Double?, value: StringOrDouble24?)
     fun completeEditCell()
     fun cancelEditCell()
     fun getEditor(col: Double, row: Double): IEditor
     fun isHasEditorDefine(col: Double, row: Double): Boolean
     fun changeCellValue(col: Double, row: Double, value: String?, workOnEditableCell: Boolean?)
-    fun changeCellValues(startCol: Double, startRow: Double, values: Array<Array<StringOrDouble23>>, workOnEditableCell: Boolean?, triggerEvent: Boolean?, _noTriggerChangeCellValuesEvent: Boolean?, shouldCancel: JsAny?): Array<Array<Boolean>>
+    fun changeCellValues(startCol: Double, startRow: Double, values: Array<Array<StringOrDouble25>>, workOnEditableCell: Boolean?, triggerEvent: Boolean?, _noTriggerChangeCellValuesEvent: Boolean?, shouldCancel: JsAny?): Array<Array<Boolean>>
     fun setTreeNodeChildren(children: Array<IHeaderTreeDefine>, records: Array<JsAny>, col: Double, row: Double)
     fun updateFilterRules(filterRules: FilterRules, isResetTree: Boolean?)
     fun getFilteredRecords(): ArrayJsAnyOrRecordStringArrayJsAny

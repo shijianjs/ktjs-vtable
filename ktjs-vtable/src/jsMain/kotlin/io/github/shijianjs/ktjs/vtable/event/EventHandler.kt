@@ -6,16 +6,19 @@
 
 package io.github.shijianjs.ktjs.vtable.event
 
-import io.github.shijianjs.ktjs.vtable.tsTypes.EventListenerId
+import io.github.shijianjs.ktjs.vtable.gantt.EventListenerIdBase
+import io.github.shijianjs.ktjs.vtable.gantt.EventTargetBase
 import kotlin.js.JsAny
+import kotlin.js.JsName
 
-open external class EventHandler {
+@JsName("EventHandler")
+open external class EventHandlerBase {
     var resizeTime: Double?
-    fun on(target: JsAny, type: String, listener: JsAny, options: Array<Array<JsAny>>): EventListenerId
-    fun once(target: JsAny, type: String, listener: JsAny, options: Array<Array<JsAny>>): EventListenerId
-    fun off(id: EventListenerId?)
-    fun fire(target: EventTarget, type: String, args: Array<Array<JsAny>>)
-    fun hasListener(target: EventTarget, type: String): Boolean
+    fun on(target: JsAny, type: String, listener: JsAny, options: Array<Array<JsAny>>): EventListenerIdBase
+    fun once(target: JsAny, type: String, listener: JsAny, options: Array<Array<JsAny>>): EventListenerIdBase
+    fun off(id: EventListenerIdBase?)
+    fun fire(target: EventTargetBase, type: String, args: Array<Array<JsAny>>)
+    fun hasListener(target: EventTargetBase, type: String): Boolean
     fun clear()
     fun release()
 }

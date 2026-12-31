@@ -25,6 +25,8 @@ from dataclasses import dataclass, field
 
 KOTLIN_PACKAGE = "io.github.shijianjs.ktjs.vtable"
 EDITORS_PACKAGE = KOTLIN_PACKAGE + ".editors"
+#: One Kotlin sub-package per wrapped npm package; the core package keeps the base package.
+SUBPACKAGE_NAMES = ("export", "search", "plugins", "gantt", "sheet", "calendar")
 
 
 def kotlin_package(upstream: str) -> str:
@@ -33,19 +35,30 @@ def kotlin_package(upstream: str) -> str:
     The upstream directory tree is mirrored as sub-packages: ``vtable/core/BaseTable.d.ts`` ->
     ``...vtable.core``, ``vtable/ts-types/table-engine.d.ts`` -> ``...vtable.tsTypes``,
     ``vtable/components/legend/continue-legend/ContinueLegend.d.ts`` ->
-    ``...vtable.components.legend.continueLegend``. ``@visactor/vtable-editors`` keeps its own
-    package (``.editors``). Hyphenated directories become lower-camel segments.
+    ``...vtable.components.legend.continueLegend``. Every other wrapped npm package keeps its own
+    top-level package (``.editors``, ``.export``, ``.search``, ``.plugins``, ``.gantt``,
+    ``.sheet``, ``.calendar``). Hyphenated directories become lower-camel segments.
     """
     parts = upstream.split("/")
     root = parts[0]
-    base = EDITORS_PACKAGE if root == "editors" else KOTLIN_PACKAGE
+    if root == "vtable":
+        base = KOTLIN_PACKAGE
+    elif root == "editors":
+        base = EDITORS_PACKAGE
+    elif root in SUBPACKAGE_NAMES:
+        base = KOTLIN_PACKAGE + "." + root
+    else:
+        base = KOTLIN_PACKAGE
     dirs = []
-    for part in parts[1:-1]:
-        words = [w for w in re.split(r"[^0-9A-Za-z]+", part) if w]
-        if not words:
-            continue
-        seg = words[0].lower() + "".join(pascal(w) for w in words[1:])
-        dirs.append(seg)
+    # Only the core package mirrors its upstream directory tree; every sibling npm package is one
+    # Kotlin package (one folder) regardless of its internal es/ layout.
+    if root == "vtable":
+        for part in parts[1:-1]:
+            words = [w for w in re.split(r"[^0-9A-Za-z]+", part) if w]
+            if not words:
+                continue
+            seg = words[0].lower() + "".join(pascal(w) for w in words[1:])
+            dirs.append(seg)
     return base + ("." + ".".join(dirs) if dirs else "")
 
 PRIMITIVES = {

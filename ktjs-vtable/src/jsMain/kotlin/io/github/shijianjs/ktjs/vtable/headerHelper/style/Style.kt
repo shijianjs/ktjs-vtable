@@ -8,7 +8,7 @@ package io.github.shijianjs.ktjs.vtable.headerHelper.style
 
 import io.github.shijianjs.ktjs.vtable.DEFAULT
 import io.github.shijianjs.ktjs.vtable.bodyHelper.style.Style
-import io.github.shijianjs.ktjs.vtable.event.EventTarget
+import io.github.shijianjs.ktjs.vtable.gantt.EventTargetBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColorPropertyDefine
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColorsPropertyDefine
 import io.github.shijianjs.ktjs.vtable.tsTypes.CursorPropertyDefine
@@ -31,7 +31,7 @@ import io.github.shijianjs.ktjs.vtable.tsTypes.column.IStyleOption
 import kotlin.js.JsName
 
 @JsName("Style")
-open external class StyleBase : EventTarget {
+open external class StyleBase : EventTargetBase {
     constructor(style: IStyleOption?, headerStyle: IStyleOption?)
     var bgColor: ColorPropertyDefine?
     var color: ColorPropertyDefine?

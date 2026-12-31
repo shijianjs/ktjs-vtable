@@ -98,16 +98,16 @@ external interface IPivotTableCellHeaderPaths {
 }
 
 /**
- * 上游字符串枚举：`InteractionState(String)` 取值工厂，常量见 `InteractionStates`。
+ * 上游字符串枚举：`InteractionStateBase(String)` 取值工厂，常量见 `InteractionStateBases`。
  */
-sealed external interface InteractionState
+sealed external interface InteractionStateBase
 
-inline fun InteractionState(value: String): InteractionState = value.unsafeCast<InteractionState>()
+inline fun InteractionStateBase(value: String): InteractionStateBase = value.unsafeCast<InteractionStateBase>()
 
-object InteractionStates {
-    inline val default: InteractionState get() = InteractionState("default")
-    inline val grabing: InteractionState get() = InteractionState("grabing")
-    inline val scrolling: InteractionState get() = InteractionState("scrolling")
+object InteractionStateBases {
+    inline val default: InteractionStateBase get() = InteractionStateBase("default")
+    inline val grabing: InteractionStateBase get() = InteractionStateBase("grabing")
+    inline val scrolling: InteractionStateBase get() = InteractionStateBase("scrolling")
 }
 
 external interface LineDashsDef

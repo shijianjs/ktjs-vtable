@@ -13,8 +13,9 @@ dependencies {
 }
 ```
 
-模块已经把 `@visactor/vtable` 与 `@visactor/vtable-editors` 声明为 npm 依赖，使用方不必再加。两者都是
-MIT 许可，不会额外拉进 VTable 的其它包。
+模块已经把全部 8 个开源 npm 包（`@visactor/vtable`、`-editors`、`-export`、`-search`、`-plugins`、
+`-gantt`、`-sheet`、`-calendar`）声明为依赖，使用方不必再加。它们都是 MIT 许可，不会额外拉进 VTable
+的其它包。
 
 ## 第一张表
 
@@ -65,7 +66,7 @@ fun main() {
 
 ```mermaid
 flowchart TD
-    A["implementation(io.github.shijianjs:ktjs-vtable)"] --> B["模块自己声明 @visactor/vtable<br/>与 @visactor/vtable-editors"]
+    A["implementation(io.github.shijianjs:ktjs-vtable)"] --> B["模块自己声明 8 个<br/>VTable 开源 npm 包"]
     B --> C["ListTable(container, listTableOptions { … })"]
     C --> D["VTable 在容器里生成 div + canvas<br/>尺寸必须先由 CSS 给到容器"]
     D --> E["表格画进 canvas"]
@@ -73,7 +74,8 @@ flowchart TD
 
 ## 声明在哪些包里
 
-基础包是 `io.github.shijianjs.ktjs.vtable`，子包镜像上游源码目录。常用 import：
+基础包是 `io.github.shijianjs.ktjs.vtable`：核心包的子包镜像上游源码目录，其余包各自一个扁平子包。常用
+import：
 
 | 声明 | 包 |
 | --- | --- |
@@ -82,6 +84,12 @@ flowchart TD
 | `ListTableConstructorOptions`、`PivotTableConstructorOptions`、`StandardOrAdaptiveOrAutoWidths` | `io.github.shijianjs.ktjs.vtable.tsTypes` |
 | `ColumnDefine`、`TextColumnDefine`、`GroupColumnDefine` | `io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define` |
 | `InputEditor`、`TextAreaEditor`、`DateInputEditor`、`IEditor` | `io.github.shijianjs.ktjs.vtable.editors` |
+| `exportVTableToCsv`、`exportVTableToExcel`、`downloadCsv` | `io.github.shijianjs.ktjs.vtable.export` |
+| `SearchComponent`、`SearchComponentOption` | `io.github.shijianjs.ktjs.vtable.search` |
+| `TableExportPlugin`、`ContextMenuPlugin`、`HistoryPlugin` | `io.github.shijianjs.ktjs.vtable.plugins` |
+| `Gantt`、`GanttConstructorOptions` | `io.github.shijianjs.ktjs.vtable.gantt` |
+| `VTableSheet`、`IVTableSheetOptions`、`ISheetDefine` | `io.github.shijianjs.ktjs.vtable.sheet` |
+| `Calendar`、`CalendarConstructorOptions` | `io.github.shijianjs.ktjs.vtable.calendar` |
 | `listTableOptions`、`pivotTableOptions`、`textColumn`、`row` | `io.github.shijianjs.ktjs.vtable.dsl` |
 
 ## 接下来

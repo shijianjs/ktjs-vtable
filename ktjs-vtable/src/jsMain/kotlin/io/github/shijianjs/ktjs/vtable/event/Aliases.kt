@@ -5,7 +5,7 @@
 
 package io.github.shijianjs.ktjs.vtable.event
 
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellInfo
+import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
 import kotlin.js.JsAny
 
 external interface ClipboardRange {
@@ -16,7 +16,7 @@ external interface ClipboardRange {
 external interface CopySnapshot {
     var ranges: Array<ClipboardRange>
     var copySourceRange: CopySnapshotCopySourceRangeOptions?
-    var cellInfos: Array<Array<CellInfo>>?
+    var cellInfos: Array<Array<CellInfoBase>>?
     var sourceCells: Array<SourceCell>
     var sourceCellMatrix: SourceCellMatrix
     var sourceColCount: Double

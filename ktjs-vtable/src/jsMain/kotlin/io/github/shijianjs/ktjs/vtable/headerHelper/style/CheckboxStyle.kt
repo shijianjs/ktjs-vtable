@@ -7,7 +7,7 @@
 package io.github.shijianjs.ktjs.vtable.headerHelper.style
 
 import io.github.shijianjs.ktjs.vtable.DEFAULT
-import io.github.shijianjs.ktjs.vtable.bodyHelper.style.CheckboxStyle
+import io.github.shijianjs.ktjs.vtable.bodyHelper.style.CheckboxStyleBase
 import io.github.shijianjs.ktjs.vtable.bodyHelper.style.Style
 import io.github.shijianjs.ktjs.vtable.tsTypes.column.CheckboxStyleOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.column.IStyleOption
@@ -15,7 +15,7 @@ import kotlin.js.JsAny
 import kotlin.js.JsName
 
 @JsName("CheckboxStyle")
-open external class CheckboxStyleBase : Style {
+open external class CheckboxStyle2 : Style {
     constructor(style: CheckboxStyleOption?, headerStyle: CheckboxStyleOption?, checkboxThemeStyle: JsAny?)
     var size: Double
     var spaceBetweenTextAndIcon: Double
@@ -28,15 +28,15 @@ open external class CheckboxStyleBase : Style {
     var disableCheckedStroke: String
     var checkIconImage: String
     var indeterminateIconImage: String
-    fun getStyle(style: IStyleOption): CheckboxStyle
+    fun getStyle(style: IStyleOption): CheckboxStyleBase
     @JsName("clone")
-    fun typedClone(): CheckboxStyle
+    fun typedClone(): CheckboxStyleBase
 }
 
-/** [CheckboxStyleBase] 的静态成员；在 JavaScript 里就是构造函数对象本身。 */
-external interface CheckboxStyleBaseStatics {
-    val DEFAULT: CheckboxStyle
+/** [CheckboxStyle2] 的静态成员；在 JavaScript 里就是构造函数对象本身。 */
+external interface CheckboxStyle2Statics {
+    val DEFAULT: CheckboxStyleBase
 }
 
 @JsName("CheckboxStyle")
-external val checkboxStyleBaseStatics: CheckboxStyleBaseStatics
+external val checkboxStyle2Statics: CheckboxStyle2Statics

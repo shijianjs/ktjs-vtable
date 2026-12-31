@@ -6,14 +6,17 @@
 package io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap
 
 import io.github.shijianjs.ktjs.vtable.core.BaseTableGlobalDropDownMenuOptions
+import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.Aggregation
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellInfo
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColumnIconOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.CustomRenderFunctionArg
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldGetter
 import io.github.shijianjs.ktjs.vtable.tsTypes.MenuListItem
 import io.github.shijianjs.ktjs.vtable.tsTypes.SparklineSpec
+import io.github.shijianjs.ktjs.vtable.tsTypes.column.ColumnStyle
 import io.github.shijianjs.ktjs.vtable.tsTypes.column.ColumnTypeOption
+import io.github.shijianjs.ktjs.vtable.tsTypes.column.HeaderStyleOption
+import io.github.shijianjs.ktjs.vtable.tsTypes.column.HeaderTypeOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.dataset.Aggregator
 import kotlin.js.unsafeCast
 
@@ -51,23 +54,23 @@ external interface ColumnDataIcon
 inline fun ColumnDataIcon(value: String): ColumnDataIcon = value.unsafeCast<ColumnDataIcon>()
 inline fun ColumnDataIcon(value: ColumnIconOption): ColumnDataIcon = value.unsafeCast<ColumnDataIcon>()
 inline fun ColumnDataIcon(value: Array<StringOrColumnIconOption12>): ColumnDataIcon = value.unsafeCast<ColumnDataIcon>()
-inline fun ColumnDataIcon(noinline value: (CellInfo) -> StringOrColumnIconOptionOrArrayStringOrColumnIconOption13?): ColumnDataIcon = value.unsafeCast<ColumnDataIcon>()
+inline fun ColumnDataIcon(noinline value: (CellInfoBase) -> StringOrColumnIconOptionOrArrayStringOrColumnIconOption13?): ColumnDataIcon = value.unsafeCast<ColumnDataIcon>()
 
 /**
  * 上游联合类型：`ColumnTypeOption` | `(…) => …`。
  */
-external interface ColumnTypeOptionOrCellInfoColumnTypeOption
+external interface ColumnTypeOptionOrCellInfoBaseColumnTypeOption
 
-inline fun ColumnTypeOptionOrCellInfoColumnTypeOption(value: ColumnTypeOption): ColumnTypeOptionOrCellInfoColumnTypeOption = value.unsafeCast<ColumnTypeOptionOrCellInfoColumnTypeOption>()
-inline fun ColumnTypeOptionOrCellInfoColumnTypeOption(noinline value: (CellInfo) -> ColumnTypeOption): ColumnTypeOptionOrCellInfoColumnTypeOption = value.unsafeCast<ColumnTypeOptionOrCellInfoColumnTypeOption>()
+inline fun ColumnTypeOptionOrCellInfoBaseColumnTypeOption(value: ColumnTypeOption): ColumnTypeOptionOrCellInfoBaseColumnTypeOption = value.unsafeCast<ColumnTypeOptionOrCellInfoBaseColumnTypeOption>()
+inline fun ColumnTypeOptionOrCellInfoBaseColumnTypeOption(noinline value: (CellInfoBase) -> ColumnTypeOption): ColumnTypeOptionOrCellInfoBaseColumnTypeOption = value.unsafeCast<ColumnTypeOptionOrCellInfoBaseColumnTypeOption>()
 
 /**
  * 上游联合类型：`SparklineSpec` | `(…) => …`。
  */
-external interface SparklineSpecOrCellInfoSparklineSpec3
+external interface SparklineSpecOrCellInfoBaseSparklineSpec3
 
-inline fun SparklineSpecOrCellInfoSparklineSpec3(value: SparklineSpec): SparklineSpecOrCellInfoSparklineSpec3 = value.unsafeCast<SparklineSpecOrCellInfoSparklineSpec3>()
-inline fun SparklineSpecOrCellInfoSparklineSpec3(noinline value: (CellInfo) -> SparklineSpec): SparklineSpecOrCellInfoSparklineSpec3 = value.unsafeCast<SparklineSpecOrCellInfoSparklineSpec3>()
+inline fun SparklineSpecOrCellInfoBaseSparklineSpec3(value: SparklineSpec): SparklineSpecOrCellInfoBaseSparklineSpec3 = value.unsafeCast<SparklineSpecOrCellInfoBaseSparklineSpec3>()
+inline fun SparklineSpecOrCellInfoBaseSparklineSpec3(noinline value: (CellInfoBase) -> SparklineSpec): SparklineSpecOrCellInfoBaseSparklineSpec3 = value.unsafeCast<SparklineSpecOrCellInfoBaseSparklineSpec3>()
 
 /**
  * 上游联合类型：`string` | `FieldGetter`。
@@ -135,7 +138,7 @@ external interface HeaderDataHeaderIcon
 inline fun HeaderDataHeaderIcon(value: String): HeaderDataHeaderIcon = value.unsafeCast<HeaderDataHeaderIcon>()
 inline fun HeaderDataHeaderIcon(value: ColumnIconOption): HeaderDataHeaderIcon = value.unsafeCast<HeaderDataHeaderIcon>()
 inline fun HeaderDataHeaderIcon(value: Array<StringOrColumnIconOption14>): HeaderDataHeaderIcon = value.unsafeCast<HeaderDataHeaderIcon>()
-inline fun HeaderDataHeaderIcon(noinline value: (CellInfo) -> StringOrColumnIconOptionOrArrayStringOrColumnIconOption15?): HeaderDataHeaderIcon = value.unsafeCast<HeaderDataHeaderIcon>()
+inline fun HeaderDataHeaderIcon(noinline value: (CellInfoBase) -> StringOrColumnIconOptionOrArrayStringOrColumnIconOption15?): HeaderDataHeaderIcon = value.unsafeCast<HeaderDataHeaderIcon>()
 
 /**
  * 上游联合类型：`string` | `ColumnIconOption`。
@@ -156,10 +159,26 @@ inline fun StringOrColumnIconOption17(value: ColumnIconOption): StringOrColumnIc
 /**
  * 上游联合类型：`array<union(ref:ColumnIconOption|ref:string)>` | `(…) => …`。
  */
-external interface ArrayStringOrColumnIconOption16OrCellInfoArrayStringOrColumnIconOption17
+external interface ArrayStringOrColumnIconOption16OrCellInfoBaseArrayStringOrColumnIconOption17
 
-inline fun ArrayStringOrColumnIconOption16OrCellInfoArrayStringOrColumnIconOption17(value: Array<StringOrColumnIconOption16>): ArrayStringOrColumnIconOption16OrCellInfoArrayStringOrColumnIconOption17 = value.unsafeCast<ArrayStringOrColumnIconOption16OrCellInfoArrayStringOrColumnIconOption17>()
-inline fun ArrayStringOrColumnIconOption16OrCellInfoArrayStringOrColumnIconOption17(noinline value: (CellInfo) -> Array<StringOrColumnIconOption17>): ArrayStringOrColumnIconOption16OrCellInfoArrayStringOrColumnIconOption17 = value.unsafeCast<ArrayStringOrColumnIconOption16OrCellInfoArrayStringOrColumnIconOption17>()
+inline fun ArrayStringOrColumnIconOption16OrCellInfoBaseArrayStringOrColumnIconOption17(value: Array<StringOrColumnIconOption16>): ArrayStringOrColumnIconOption16OrCellInfoBaseArrayStringOrColumnIconOption17 = value.unsafeCast<ArrayStringOrColumnIconOption16OrCellInfoBaseArrayStringOrColumnIconOption17>()
+inline fun ArrayStringOrColumnIconOption16OrCellInfoBaseArrayStringOrColumnIconOption17(noinline value: (CellInfoBase) -> Array<StringOrColumnIconOption17>): ArrayStringOrColumnIconOption16OrCellInfoBaseArrayStringOrColumnIconOption17 = value.unsafeCast<ArrayStringOrColumnIconOption16OrCellInfoBaseArrayStringOrColumnIconOption17>()
+
+/**
+ * 上游联合类型：`HeaderStyleOption` | `ColumnStyle`。
+ */
+external interface HeaderStyleOptionOrColumnStyle
+
+inline fun HeaderStyleOptionOrColumnStyle(value: HeaderStyleOption): HeaderStyleOptionOrColumnStyle = value.unsafeCast<HeaderStyleOptionOrColumnStyle>()
+inline fun HeaderStyleOptionOrColumnStyle(value: ColumnStyle): HeaderStyleOptionOrColumnStyle = value.unsafeCast<HeaderStyleOptionOrColumnStyle>()
+
+/**
+ * 上游联合类型：`HeaderTypeOption` | `(…) => …`。
+ */
+external interface HeaderTypeOptionOrCellInfoBaseHeaderTypeOption
+
+inline fun HeaderTypeOptionOrCellInfoBaseHeaderTypeOption(value: HeaderTypeOption): HeaderTypeOptionOrCellInfoBaseHeaderTypeOption = value.unsafeCast<HeaderTypeOptionOrCellInfoBaseHeaderTypeOption>()
+inline fun HeaderTypeOptionOrCellInfoBaseHeaderTypeOption(noinline value: (CellInfoBase) -> HeaderTypeOption): HeaderTypeOptionOrCellInfoBaseHeaderTypeOption = value.unsafeCast<HeaderTypeOptionOrCellInfoBaseHeaderTypeOption>()
 
 /**
  * 上游联合类型：`array<ref:MenuListItem>` | `(…) => …`。
@@ -180,18 +199,18 @@ inline fun BooleanOrBaseTableGlobalDropDownMenuOptionsBoolean(noinline value: (B
 /**
  * 上游联合类型：`string` | `(…) => …`。
  */
-external interface StringOrCellInfoString
+external interface StringOrCellInfoBaseString
 
-inline fun StringOrCellInfoString(value: String): StringOrCellInfoString = value.unsafeCast<StringOrCellInfoString>()
-inline fun StringOrCellInfoString(noinline value: (CellInfo) -> String): StringOrCellInfoString = value.unsafeCast<StringOrCellInfoString>()
+inline fun StringOrCellInfoBaseString(value: String): StringOrCellInfoBaseString = value.unsafeCast<StringOrCellInfoBaseString>()
+inline fun StringOrCellInfoBaseString(noinline value: (CellInfoBase) -> String): StringOrCellInfoBaseString = value.unsafeCast<StringOrCellInfoBaseString>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble97
+external interface StringOrDouble116
 
-inline fun StringOrDouble97(value: String): StringOrDouble97 = value.unsafeCast<StringOrDouble97>()
-inline fun StringOrDouble97(value: Double): StringOrDouble97 = value.unsafeCast<StringOrDouble97>()
+inline fun StringOrDouble116(value: String): StringOrDouble116 = value.unsafeCast<StringOrDouble116>()
+inline fun StringOrDouble116(value: Double): StringOrDouble116 = value.unsafeCast<StringOrDouble116>()
 
 /**
  * 上游联合类型：`string` | `ColumnIconOption`。
@@ -227,7 +246,7 @@ external interface IndicatorDataIcon
 inline fun IndicatorDataIcon(value: String): IndicatorDataIcon = value.unsafeCast<IndicatorDataIcon>()
 inline fun IndicatorDataIcon(value: ColumnIconOption): IndicatorDataIcon = value.unsafeCast<IndicatorDataIcon>()
 inline fun IndicatorDataIcon(value: Array<StringOrColumnIconOption18>): IndicatorDataIcon = value.unsafeCast<IndicatorDataIcon>()
-inline fun IndicatorDataIcon(noinline value: (CellInfo) -> StringOrColumnIconOptionOrArrayStringOrColumnIconOption19?): IndicatorDataIcon = value.unsafeCast<IndicatorDataIcon>()
+inline fun IndicatorDataIcon(noinline value: (CellInfoBase) -> StringOrColumnIconOptionOrArrayStringOrColumnIconOption19?): IndicatorDataIcon = value.unsafeCast<IndicatorDataIcon>()
 
 /**
  * 上游联合类型：`SparklineSpec` | `(…) => …`。
@@ -273,10 +292,10 @@ inline fun StringOrString4(noinline value: () -> String): StringOrString4 = valu
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble98
+external interface StringOrDouble117
 
-inline fun StringOrDouble98(value: String): StringOrDouble98 = value.unsafeCast<StringOrDouble98>()
-inline fun StringOrDouble98(value: Double): StringOrDouble98 = value.unsafeCast<StringOrDouble98>()
+inline fun StringOrDouble117(value: String): StringOrDouble117 = value.unsafeCast<StringOrDouble117>()
+inline fun StringOrDouble117(value: Double): StringOrDouble117 = value.unsafeCast<StringOrDouble117>()
 
 /**
  * 上游联合类型：`string` | `ColumnIconOption`。
@@ -312,7 +331,7 @@ external interface SeriesNumberColumnDataIcon
 inline fun SeriesNumberColumnDataIcon(value: String): SeriesNumberColumnDataIcon = value.unsafeCast<SeriesNumberColumnDataIcon>()
 inline fun SeriesNumberColumnDataIcon(value: ColumnIconOption): SeriesNumberColumnDataIcon = value.unsafeCast<SeriesNumberColumnDataIcon>()
 inline fun SeriesNumberColumnDataIcon(value: Array<StringOrColumnIconOption20>): SeriesNumberColumnDataIcon = value.unsafeCast<SeriesNumberColumnDataIcon>()
-inline fun SeriesNumberColumnDataIcon(noinline value: (CellInfo) -> StringOrColumnIconOptionOrArrayStringOrColumnIconOption21?): SeriesNumberColumnDataIcon = value.unsafeCast<SeriesNumberColumnDataIcon>()
+inline fun SeriesNumberColumnDataIcon(noinline value: (CellInfoBase) -> StringOrColumnIconOptionOrArrayStringOrColumnIconOption21?): SeriesNumberColumnDataIcon = value.unsafeCast<SeriesNumberColumnDataIcon>()
 
 /**
  * 上游联合类型：`string` | `ColumnIconOption`。
@@ -334,23 +353,23 @@ inline fun StringOrColumnIconOptionOrArrayStringOrColumnIconOption22(value: Arra
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString102
+external interface DoubleOrString106
 
-inline fun DoubleOrString102(value: Double): DoubleOrString102 = value.unsafeCast<DoubleOrString102>()
-inline fun DoubleOrString102(value: String): DoubleOrString102 = value.unsafeCast<DoubleOrString102>()
-
-/**
- * 上游联合类型：`number` | `string`。
- */
-external interface DoubleOrString103
-
-inline fun DoubleOrString103(value: Double): DoubleOrString103 = value.unsafeCast<DoubleOrString103>()
-inline fun DoubleOrString103(value: String): DoubleOrString103 = value.unsafeCast<DoubleOrString103>()
+inline fun DoubleOrString106(value: Double): DoubleOrString106 = value.unsafeCast<DoubleOrString106>()
+inline fun DoubleOrString106(value: String): DoubleOrString106 = value.unsafeCast<DoubleOrString106>()
 
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString104
+external interface DoubleOrString107
 
-inline fun DoubleOrString104(value: Double): DoubleOrString104 = value.unsafeCast<DoubleOrString104>()
-inline fun DoubleOrString104(value: String): DoubleOrString104 = value.unsafeCast<DoubleOrString104>()
+inline fun DoubleOrString107(value: Double): DoubleOrString107 = value.unsafeCast<DoubleOrString107>()
+inline fun DoubleOrString107(value: String): DoubleOrString107 = value.unsafeCast<DoubleOrString107>()
+
+/**
+ * 上游联合类型：`number` | `string`。
+ */
+external interface DoubleOrString108
+
+inline fun DoubleOrString108(value: Double): DoubleOrString108 = value.unsafeCast<DoubleOrString108>()
+inline fun DoubleOrString108(value: String): DoubleOrString108 = value.unsafeCast<DoubleOrString108>()

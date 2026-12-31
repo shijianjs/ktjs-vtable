@@ -17,6 +17,12 @@
   "dependencies": {
     "@docusaurus/theme-mermaid": "3.10.2",
     "@visactor/vtable": "1.26.9",
-    "@visactor/vtable-editors": "1.26.9"
+    "@visactor/vtable-calendar": "1.26.9",
+    "@visactor/vtable-editors": "1.26.9",
+    "@visactor/vtable-export": "1.26.9",
+    "@visactor/vtable-gantt": "1.26.9",
+    "@visactor/vtable-plugins": "1.26.9",
+    "@visactor/vtable-search": "1.26.9",
+    "@visactor/vtable-sheet": "1.26.9"
   }
 }

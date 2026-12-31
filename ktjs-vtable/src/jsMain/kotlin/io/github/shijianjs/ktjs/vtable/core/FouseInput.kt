@@ -6,12 +6,12 @@
 
 package io.github.shijianjs.ktjs.vtable.core
 
-import io.github.shijianjs.ktjs.vtable.event.EventTarget
+import io.github.shijianjs.ktjs.vtable.gantt.EventTargetBase
 import io.github.shijianjs.ktjs.vtable.render.layout.Rect
 import web.html.HTMLElement
 import web.html.HTMLInputElement
 
-open external class FocusInput : EventTarget {
+open external class FocusInput : EventTargetBase {
     constructor(table: BaseTable, parentElement: HTMLElement)
     fun focus()
     fun setFocusRect(rect: Rect, value: String)

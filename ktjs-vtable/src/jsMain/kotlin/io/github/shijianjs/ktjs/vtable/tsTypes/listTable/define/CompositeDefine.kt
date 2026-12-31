@@ -6,7 +6,7 @@
 package io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define
 
 import io.github.shijianjs.ktjs.vtable.chartModule
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellInfo
+import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.column.ColumnTypeOption
 import kotlin.js.JsAny
 
@@ -15,7 +15,7 @@ import kotlin.js.JsAny
  */
 external interface ICompositeColumnBodyDefine : IBasicColumnBodyDefine {
     var style: ITextStyleOptionOrStylePropertyFunctionArgITextStyleOption5?
-    var cellType: (CellInfo) -> ColumnTypeOption
+    var cellType: (CellInfoBase) -> ColumnTypeOption
     var linkJump: Boolean?
     var linkDetect: Boolean?
     var templateLink: StringOrFieldGetter?
@@ -29,7 +29,7 @@ external interface ICompositeColumnBodyDefine : IBasicColumnBodyDefine {
     var max: Double?
     var barType: DefaultOrNegativeOrNegativeNoAxis?
     var dependField: String?
-    var sparklineSpec: SparklineSpecOrCellInfoSparklineSpec?
+    var sparklineSpec: SparklineSpecOrCellInfoBaseSparklineSpec?
     var checked: BooleanOrStylePropertyFunctionArgBoolean7?
     var disable: BooleanOrStylePropertyFunctionArgBoolean8?
 }

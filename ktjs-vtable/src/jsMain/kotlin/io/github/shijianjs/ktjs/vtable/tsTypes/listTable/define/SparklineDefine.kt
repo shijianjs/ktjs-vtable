@@ -11,5 +11,5 @@ package io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define
 external interface ISparklineColumnBodyDefine : IBasicColumnBodyDefine {
     var style: IStyleOptionOrStylePropertyFunctionArgIStyleOption2?
     var cellType: String
-    var sparklineSpec: SparklineSpecOrCellInfoSparklineSpec2?
+    var sparklineSpec: SparklineSpecOrCellInfoBaseSparklineSpec2?
 }

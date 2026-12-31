@@ -32,7 +32,7 @@ external interface DropDownMenuEventInfo {
     var value: FieldData?
     var dataValue: FieldData?
     var subIndex: Double?
-    var dimensionKey: StringOrDouble?
+    var dimensionKey: StringOrDouble3?
     var isPivotCorner: Boolean?
     var customInfo: JsAny?
     var cellHeaderPaths: ICellHeaderPaths?

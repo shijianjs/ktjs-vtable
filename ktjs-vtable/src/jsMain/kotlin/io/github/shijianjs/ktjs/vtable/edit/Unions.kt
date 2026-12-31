@@ -11,10 +11,10 @@ import kotlin.js.unsafeCast
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble44
+external interface StringOrDouble46
 
-inline fun StringOrDouble44(value: String): StringOrDouble44 = value.unsafeCast<StringOrDouble44>()
-inline fun StringOrDouble44(value: Double): StringOrDouble44 = value.unsafeCast<StringOrDouble44>()
+inline fun StringOrDouble46(value: String): StringOrDouble46 = value.unsafeCast<StringOrDouble46>()
+inline fun StringOrDouble46(value: Double): StringOrDouble46 = value.unsafeCast<StringOrDouble46>()
 
 /**
  * 上游联合类型：`boolean` | `Promise`。

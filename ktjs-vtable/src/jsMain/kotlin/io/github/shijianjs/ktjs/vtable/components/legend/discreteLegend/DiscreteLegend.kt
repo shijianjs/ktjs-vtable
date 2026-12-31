@@ -19,7 +19,7 @@ open external class DiscreteTableLegend {
     var orient: IOrientType
     var visible: Boolean
     var position: StartOrMiddleOrEnd
-    var selectedData: Array<StringOrDouble25>
+    var selectedData: Array<StringOrDouble27>
     var legendComponent: JsAny
     constructor(option: IDiscreteTableLegendOption, table: BaseTableAPI)
     fun createComponent()

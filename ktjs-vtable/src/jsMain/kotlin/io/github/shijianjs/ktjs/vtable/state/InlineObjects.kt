@@ -8,9 +8,9 @@ package io.github.shijianjs.ktjs.vtable.state
 import io.github.shijianjs.ktjs.vtable.ColumnOrRow
 import io.github.shijianjs.ktjs.vtable.icon
 import io.github.shijianjs.ktjs.vtable.render.layout.Icon
-import io.github.shijianjs.ktjs.vtable.scenegraph.ScenegraphUpdateCellSelectBorderMerged
+import io.github.shijianjs.ktjs.vtable.scenegraph.ScenegraphBaseUpdateCellSelectBorderMerged
+import io.github.shijianjs.ktjs.vtable.sheet.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.CellPosition
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.CustomSelectionStyle
 import io.github.shijianjs.ktjs.vtable.tsTypes.DropDownMenuHighlightInfo
 import io.github.shijianjs.ktjs.vtable.tsTypes.HighlightScope
@@ -20,20 +20,20 @@ import io.github.shijianjs.ktjs.vtable.tsTypes.component.LeftOrTopOrRightOrBotto
 import kotlin.js.JsAny
 
 /**
- * 上游内联对象类型（`StateManager.customSelectRanges`）。
+ * 上游内联对象类型（`StateManagerBase.customSelectRanges`）。
  */
-external interface StateManagerCustomSelectRangesOptions {
+external interface StateManagerBaseCustomSelectRangesOptions {
     var range: CellRange
     var style: CustomSelectionStyle
 }
 
 /**
- * 上游内联对象类型（`StateManager.select`）。
+ * 上游内联对象类型（`StateManagerBase.select`）。
  */
-external interface StateManagerSelectOptions {
+external interface StateManagerBaseSelectOptions {
     var isSelectAll: Boolean?
     var selectInline: ColOrRow2?
-    var ranges: Array<ScenegraphUpdateCellSelectBorderMerged>
+    var ranges: Array<ScenegraphBaseUpdateCellSelectBorderMerged>
     var highlightScope: HighlightScope
     var cellPos: CellPosition
     var singleStyle: Boolean?
@@ -44,13 +44,13 @@ external interface StateManagerSelectOptions {
     var cornerHeaderSelectMode: InlineOrCellOrBodyOrAll?
     var highlightInRange: Boolean?
     var selecting: Boolean
-    var customSelectRanges: Array<StateManagerCustomSelectRangesOptions>?
+    var customSelectRanges: Array<StateManagerBaseCustomSelectRangesOptions>?
 }
 
 /**
- * 上游内联对象类型（`StateManager.fillHandle`）。
+ * 上游内联对象类型（`StateManagerBase.fillHandle`）。
  */
-external interface StateManagerFillHandleOptions {
+external interface StateManagerBaseFillHandleOptions {
     var direction: LeftOrTopOrRightOrBottom?
     var directionRow: Boolean?
     var isFilling: Boolean
@@ -63,9 +63,9 @@ external interface StateManagerFillHandleOptions {
 }
 
 /**
- * 上游内联对象类型（`StateManager.hover`）。
+ * 上游内联对象类型（`StateManagerBase.hover`）。
  */
-external interface StateManagerHoverOptions {
+external interface StateManagerBaseHoverOptions {
     var highlightScope: HighlightScope
     var singleStyle: Boolean?
     var disableHeader: Boolean?
@@ -74,18 +74,18 @@ external interface StateManagerHoverOptions {
 }
 
 /**
- * 上游内联对象类型（`StateManager.hoverIcon`）。
+ * 上游内联对象类型（`StateManagerBase.hoverIcon`）。
  */
-external interface StateManagerHoverIconOptions {
+external interface StateManagerBaseHoverIconOptions {
     var col: Double
     var row: Double
     var icon: Icon?
 }
 
 /**
- * 上游内联对象类型（`StateManager.columnResize`）。
+ * 上游内联对象类型（`StateManagerBase.columnResize`）。
  */
-external interface StateManagerColumnResizeOptions {
+external interface StateManagerBaseColumnResizeOptions {
     var col: Double
     var x: Double
     var resizing: Boolean
@@ -93,9 +93,9 @@ external interface StateManagerColumnResizeOptions {
 }
 
 /**
- * 上游内联对象类型（`StateManager.rowResize`）。
+ * 上游内联对象类型（`StateManagerBase.rowResize`）。
  */
-external interface StateManagerRowResizeOptions {
+external interface StateManagerBaseRowResizeOptions {
     var row: Double
     var y: Double
     var resizing: Boolean
@@ -103,9 +103,9 @@ external interface StateManagerRowResizeOptions {
 }
 
 /**
- * 上游内联对象类型（`StateManager.columnMove`）。
+ * 上游内联对象类型（`StateManagerBase.columnMove`）。
  */
-external interface StateManagerColumnMoveOptions {
+external interface StateManagerBaseColumnMoveOptions {
     var colSource: Double
     var colTarget: Double
     var rowSource: Double
@@ -119,9 +119,9 @@ external interface StateManagerColumnMoveOptions {
 }
 
 /**
- * 上游内联对象类型（`StateManager.menu`）。
+ * 上游内联对象类型（`StateManagerBase.menu`）。
  */
-external interface StateManagerMenuOptions {
+external interface StateManagerBaseMenuOptions {
     var x: Double
     var y: Double
     var isShow: Boolean
@@ -132,9 +132,9 @@ external interface StateManagerMenuOptions {
 }
 
 /**
- * 上游内联对象类型（`StateManager.sort`）。
+ * 上游内联对象类型（`StateManagerBase.sort`）。
  */
-external interface StateManagerSortOptions {
+external interface StateManagerBaseSortOptions {
     var col: Double
     var row: Double
     var `field`: String?
@@ -143,18 +143,18 @@ external interface StateManagerSortOptions {
 }
 
 /**
- * 上游内联对象类型（`StateManager.frozen`）。
+ * 上游内联对象类型（`StateManagerBase.frozen`）。
  */
-external interface StateManagerFrozenOptions {
+external interface StateManagerBaseFrozenOptions {
     var col: Double
     var row: Double
     var icon: Icon?
 }
 
 /**
- * 上游内联对象类型（`StateManager.scroll`）。
+ * 上游内联对象类型（`StateManagerBase.scroll`）。
  */
-external interface StateManagerScrollOptions {
+external interface StateManagerBaseScrollOptions {
     var horizontalBarPos: Double
     var verticalBarPos: Double
     var frozenHorizontalBarPos: Double
@@ -162,17 +162,17 @@ external interface StateManagerScrollOptions {
 }
 
 /**
- * 上游内联对象类型（`StateManager.tablePosition`）。
+ * 上游内联对象类型（`StateManagerBase.tablePosition`）。
  */
-external interface StateManagerTablePositionOptions {
+external interface StateManagerBaseTablePositionOptions {
     var absoluteX: Double
     var absoluteY: Double
 }
 
 /**
- * 上游内联对象类型（`StateManager.drill`）。
+ * 上游内联对象类型（`StateManagerBase.drill`）。
  */
-external interface StateManagerDrillOptions {
+external interface StateManagerBaseDrillOptions {
     var dimensionKey: String?
     var title: String?
     var drillDown: Boolean?

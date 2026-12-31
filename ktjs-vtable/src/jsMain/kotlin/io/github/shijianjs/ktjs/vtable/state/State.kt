@@ -7,50 +7,52 @@
 package io.github.shijianjs.ktjs.vtable.state
 
 import io.github.shijianjs.ktjs.vtable.ColumnOrRow
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.event.ClipboardRangeStartOptions
+import io.github.shijianjs.ktjs.vtable.gantt.InteractionState
 import io.github.shijianjs.ktjs.vtable.render.layout.Group
 import io.github.shijianjs.ktjs.vtable.render.layout.Icon
 import io.github.shijianjs.ktjs.vtable.scenegraph.component.BodyOrFrozenOrRightFrozenOrAll
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
 import io.github.shijianjs.ktjs.vtable.tsTypes.DropDownMenuHighlightInfo
 import io.github.shijianjs.ktjs.vtable.tsTypes.HighlightScope
-import io.github.shijianjs.ktjs.vtable.tsTypes.InteractionState
 import io.github.shijianjs.ktjs.vtable.tsTypes.SortState
 import js.collections.JsMap
 import js.objects.Record
 import kotlin.js.JsAny
+import kotlin.js.JsName
 import web.events.Event
 
-open external class StateManager {
+@JsName("StateManager")
+open external class StateManagerBase {
     var table: BaseTableAPI
     var interactionState: InteractionState
     var interactionStateBeforeScroll: InteractionState?
-    var select: StateManagerSelectOptions
-    var fillHandle: StateManagerFillHandleOptions
-    var hover: StateManagerHoverOptions
-    var hoverIcon: StateManagerHoverIconOptions
-    var residentHoverIcon: StateManagerHoverIconOptions?
-    var columnResize: StateManagerColumnResizeOptions
-    var rowResize: StateManagerRowResizeOptions
-    var columnMove: StateManagerColumnMoveOptions
-    var menu: StateManagerMenuOptions
-    var sort: Array<StateManagerSortOptions>
-    var frozen: StateManagerFrozenOptions
-    var scroll: StateManagerScrollOptions
-    var tablePosition: StateManagerTablePositionOptions
-    var drill: StateManagerDrillOptions
+    var select: StateManagerBaseSelectOptions
+    var fillHandle: StateManagerBaseFillHandleOptions
+    var hover: StateManagerBaseHoverOptions
+    var hoverIcon: StateManagerBaseHoverIconOptions
+    var residentHoverIcon: StateManagerBaseHoverIconOptions?
+    var columnResize: StateManagerBaseColumnResizeOptions
+    var rowResize: StateManagerBaseRowResizeOptions
+    var columnMove: StateManagerBaseColumnMoveOptions
+    var menu: StateManagerBaseMenuOptions
+    var sort: Array<StateManagerBaseSortOptions>
+    var frozen: StateManagerBaseFrozenOptions
+    var scroll: StateManagerBaseScrollOptions
+    var tablePosition: StateManagerBaseTablePositionOptions
+    var drill: StateManagerBaseDrillOptions
     var sparkLine: ClipboardRangeStartOptions
     var _clearVerticalScrollBar: JsAny
     var _clearHorizontalScrollBar: JsAny
     var _frozenObserver: JsAny?
     var _frozenObserverCheckTimer: JsAny?
     var fastScrolling: Boolean
-    var checkedState: JsMap<StringOrDouble46, Record<String, BooleanOrString9>>
+    var checkedState: JsMap<StringOrDouble65, Record<String, BooleanOrString9>>
     var headerCheckedState: Record<String, BooleanOrString10>
-    var _checkboxCellTypeFields: Array<StringOrDouble47>
+    var _checkboxCellTypeFields: Array<StringOrDouble66>
     var _headerCheckFuncs: Record<String, Function<*>>
-    var radioState: Record<String, StateManagerRadioState>
+    var radioState: Record<String, StateManagerBaseRadioState>
     var resetInteractionState: (JsAny, Array<JsAny>) -> JsAny
     constructor(table: BaseTableAPI)
     fun initState()
@@ -67,7 +69,7 @@ open external class StateManager {
     fun updateHoverhighlightScope(mode: HighlightScope)
     fun updateHoverPos(col: Double, row: Double)
     fun updateSelectPos(col: Double, row: Double, enableShiftSelectMode: Boolean?, enableCtrlSelectMode: Boolean?, isSelectAll: Boolean?, makeSelectCellVisible: Boolean?, skipBodyMerge: Boolean?)
-    fun checkCellRangeInSelect(cellPosStart: CellAddress, cellPosEnd: CellAddress): Boolean
+    fun checkCellRangeInSelect(cellPosStart: CellAddressBase, cellPosEnd: CellAddressBase): Boolean
     fun updateHoverIcon(col: Double, row: Double, target: JsAny, cellGroup: Group)
     fun isResizeCol(): Boolean
     fun isResizeRow(): Boolean
@@ -119,15 +121,15 @@ open external class StateManager {
     fun updateCursor(mode: String?)
     fun updateDrillState(dimensionKey: String, title: String, drillDown: Boolean, drillUp: Boolean, col: Double, row: Double)
     fun updateSparklineHoverPose(col: Double, row: Double, x: Double, y: Double)
-    fun setCheckedState(col: Double, row: Double, `field`: StringOrDouble48, checked: BooleanOrString11)
-    fun setHeaderCheckedState(`field`: StringOrDouble49, checked: BooleanOrString12)
-    fun syncCheckedState(col: Double, row: Double, `field`: StringOrDouble50, checked: Boolean): BooleanOrString13
+    fun setCheckedState(col: Double, row: Double, `field`: StringOrDouble67, checked: BooleanOrString11)
+    fun setHeaderCheckedState(`field`: StringOrDouble68, checked: BooleanOrString12)
+    fun syncCheckedState(col: Double, row: Double, `field`: StringOrDouble69, checked: Boolean): BooleanOrString13
     fun initCheckedState(records: Array<JsAny>)
-    fun updateHeaderCheckedState(`field`: StringOrDouble51, col: Double, row: Double): BooleanOrString14
+    fun updateHeaderCheckedState(`field`: StringOrDouble70, col: Double, row: Double): BooleanOrString14
     fun initLeftRecordsCheckState(records: Array<JsAny>)
-    fun setRadioState(col: Double, row: Double, `field`: StringOrDouble52, radioType: ColumnOrCell, indexInCell: Double?)
-    fun syncRadioState(col: Double, row: Double, `field`: StringOrDouble53, radioType: ColumnOrCell, indexInCell: Double?, isChecked: Boolean): Boolean
-    fun changeCheckboxOrder(sourceRecordPath: DoubleOrArrayDouble49, targetRecordPath: DoubleOrArrayDouble50)
-    fun changeRadioOrder(sourceRecordPath: DoubleOrArrayDouble51, targetRecordPath: DoubleOrArrayDouble52)
-    fun setCustomSelectRanges(customSelectRanges: Array<StateManagerCustomSelectRangesOptions>)
+    fun setRadioState(col: Double, row: Double, `field`: StringOrDouble71, radioType: ColumnOrCell, indexInCell: Double?)
+    fun syncRadioState(col: Double, row: Double, `field`: StringOrDouble72, radioType: ColumnOrCell, indexInCell: Double?, isChecked: Boolean): Boolean
+    fun changeCheckboxOrder(sourceRecordPath: DoubleOrArrayDouble76, targetRecordPath: DoubleOrArrayDouble77)
+    fun changeRadioOrder(sourceRecordPath: DoubleOrArrayDouble78, targetRecordPath: DoubleOrArrayDouble79)
+    fun setCustomSelectRanges(customSelectRanges: Array<StateManagerBaseCustomSelectRangesOptions>)
 }

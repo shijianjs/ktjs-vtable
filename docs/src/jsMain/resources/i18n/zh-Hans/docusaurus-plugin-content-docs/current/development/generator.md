@@ -7,14 +7,20 @@ title: 生成器与生成的声明
 
 ## 生成的声明
 
-`ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` 由两个 npm 包生成，禁止手改。
-`scripts/generate-api.py` 读每个包的 `.d.ts` 树，按上游目录划分 Kotlin 子包、每个上游模块输出一个
-文件，另外生成联合类型、字面量常量和 API 面报告：
+`ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` 由 8 个 npm 包生成，禁止手改。
+`scripts/generate-api.py` 读每个包的 `.d.ts` 树，给每个上游模块输出一个 Kotlin 文件（核心包放在镜像
+上游目录的子包里，其余包放在各自的扁平子包里），另外生成联合类型、字面量常量和 API 面报告：
 
 ```bash
 python scripts/generate-api.py \
     --types node_modules/@visactor/vtable/es \
     --editors-types node_modules/@visactor/vtable-editors/es \
+    --extra-types export=node_modules/@visactor/vtable-export/es \
+    --extra-types search=node_modules/@visactor/vtable-search/es \
+    --extra-types plugins=node_modules/@visactor/vtable-plugins/es \
+    --extra-types gantt=node_modules/@visactor/vtable-gantt/es \
+    --extra-types sheet=node_modules/@visactor/vtable-sheet/es \
+    --extra-types calendar=node_modules/@visactor/vtable-calendar/es \
     --emit
 ```
 
@@ -22,11 +28,12 @@ python scripts/generate-api.py \
 | --- | --- |
 | `--types` | `@visactor/vtable` 的 `.d.ts` 目录 |
 | `--editors-types` | `@visactor/vtable-editors` 的 `.d.ts` 目录 |
+| `--extra-types ROOT=DIR` | 其它要封装的包：包根名（决定它落在哪个扁平子包）与它的 `.d.ts` 目录，可重复 |
 | `--emit` | 写出 Kotlin 文件（不带时只报告） |
 | `--out` | 输出目录，默认 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable` |
 | `--report` | 报告位置，默认 `docs/development/api-surface-report.md` |
 
-当前产出：444 个可达声明、277 个导出名、206 个 Kotlin 文件。报告列出无法直接表达的声明（索引签名、
+当前产出：878 个可达声明、631 个导出名、356 个 Kotlin 文件。报告列出无法直接表达的声明（索引签名、
 交叉类型、未解析引用），让缺口是可见的而不是藏起来的。
 
 ```mermaid
@@ -44,12 +51,15 @@ flowchart LR
 
 ## 生成器遵循的规则
 
-- 上游目录树映射为子包（`core`、`components`、`tsTypes`、`bodyHelper`、`headerHelper`…），
-  `@visactor/vtable-editors` 单独落在 `editors` 包；带连字符的目录转成小驼峰段。不同包之间按简单名
-  互相 import。
+- 核心包的上游目录树映射为子包（`core`、`components`、`tsTypes`、`bodyHelper`、`headerHelper`…），
+  带连字符的目录转成小驼峰段。其余包（`editors`、`export`、`search`、`plugins`、`gantt`、`sheet`、
+  `calendar`）各占一个扁平子包；同包内重名文件用上游目录段前缀消歧（`export/csv/index.d.ts` →
+  `CsvIndex.kt`）。不同包之间按简单名互相 import。
 - 每个上游模块一个 Kotlin 文件，`@file:JsModule` 指向运行时的 `.js` 路径
-  （`@visactor/vtable/es/...js`）。`@visactor/vtable-editors` 的 `exports` 只暴露根，所以它的声明
-  统一从包根导入。
+  （`@visactor/vtable/es/...js`）。其余包的 `exports` 只暴露包根，所以它们的声明统一从
+  `@visactor/vtable-<name>` 导入。
+- `export * from './dir'` 会把目录解析到 `dir/index.d.ts`；默认导出再具名导出（`export default class X`
+  + `import X from` + `export { X }`）经模块的默认导出解析；少了这两条，整包会生成空表面。
 - 公开别名优先拿短 Kotlin 名（`ListTableAll` 变成 `ListTable`），上游导出名通过 `@JsName` 保留原拼写。
 - external 类一律 `open`（上游会继承自己的类型），且不能实现接口，所以 `implements` 子句折进类体；
   继承来的同名同签名成员跳过，签名不同的改名并用 `@JsName` 映射回去。

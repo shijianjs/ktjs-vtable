@@ -1,9 +1,30 @@
 package io.github.shijianjs.ktjs.vtable
 
+import io.github.shijianjs.ktjs.vtable.calendar.Calendar
+import io.github.shijianjs.ktjs.vtable.calendar.CalendarConstructorOptions
 import io.github.shijianjs.ktjs.vtable.dsl.*
 import io.github.shijianjs.ktjs.vtable.editors.IEditor
 import io.github.shijianjs.ktjs.vtable.editors.InputEditor
+import io.github.shijianjs.ktjs.vtable.export.IVTable
+import io.github.shijianjs.ktjs.vtable.export.exportVTableToCsv
+import io.github.shijianjs.ktjs.vtable.gantt.Gantt
+import io.github.shijianjs.ktjs.vtable.gantt.GanttConstructorOptions
+import io.github.shijianjs.ktjs.vtable.gantt.GanttConstructorOptionsTimelineHeaderOptions
+import io.github.shijianjs.ktjs.vtable.gantt.IGridVerticalLineDependenceOnTimeScales
+import io.github.shijianjs.ktjs.vtable.gantt.ITimelineScale
+import io.github.shijianjs.ktjs.vtable.plugins.ContextMenuOptions
+import io.github.shijianjs.ktjs.vtable.plugins.ContextMenuPlugin
+import io.github.shijianjs.ktjs.vtable.plugins.HistoryPlugin
+import io.github.shijianjs.ktjs.vtable.plugins.TableExportPlugin
+import io.github.shijianjs.ktjs.vtable.plugins.TableExportPluginOptions
+import io.github.shijianjs.ktjs.vtable.search.SearchComponent
+import io.github.shijianjs.ktjs.vtable.search.SearchComponentOption
+import io.github.shijianjs.ktjs.vtable.sheet.ISheetDefine
+import io.github.shijianjs.ktjs.vtable.sheet.IVTableSheetOptions
+import io.github.shijianjs.ktjs.vtable.sheet.VTableSheet
+import io.github.shijianjs.ktjs.vtable.tsTypes.IIndicatorOrString3
 import io.github.shijianjs.ktjs.vtable.tsTypes.IPivotTableDataConfig
+import io.github.shijianjs.ktjs.vtable.tsTypes.IRowDimensionOrString6
 import io.github.shijianjs.ktjs.vtable.tsTypes.ITableThemeDefine
 import io.github.shijianjs.ktjs.vtable.tsTypes.StandardOrAdaptiveOrAutoWidths
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define.GroupColumnDefine
@@ -148,10 +169,11 @@ class VTableTest {
                 row("region" to "West", "category" to "A", "sales" to 150.0),
             )
             rows = arrayOf<JsAny>(unsafeJso<TestPivotDimension> { dimensionKey = "region"; title = "Region" })
+                .unsafeCast<Array<IRowDimensionOrString6>>()
             columns = arrayOf<JsAny>(unsafeJso<TestPivotDimension> { dimensionKey = "category"; title = "Category" })
             indicators = arrayOf<JsAny>(
                 unsafeJso<TestPivotIndicator> { indicatorKey = "sales"; title = "Sales" },
-            )
+            ).unsafeCast<Array<IIndicatorOrString3>>()
             dataConfig = unsafeJso<TestPivotDataConfig> {
                 aggregationRules = arrayOf(
                     unsafeJso<TestAggregationRule> {
@@ -169,6 +191,128 @@ class VTableTest {
         assertTrue(table.getLayoutColumnTreeCount() > 0, "the column dimension has a header tree")
 
         table.release()
+        cleanup(host)
+    }
+
+    @Test
+    fun exportSubpackageExportsTheTableAsCsv() {
+        val host = host()
+        val table = ListTable(host, listTableOptions {
+            columns(
+                textColumn("name", "Name", 160.0),
+                textColumn("role", "Role", 160.0),
+            )
+            records(
+                row("name" to "Ada Lovelace", "role" to "Analytical Engine"),
+                row("name" to "Grace Hopper", "role" to "Compiler"),
+            )
+        })
+
+        val csv = exportVTableToCsv(table.unsafeCast<IVTable>(), null)
+        assertTrue(csv.contains("Ada Lovelace"), "the CSV carries the table rows")
+        assertTrue(csv.contains("Grace Hopper"))
+
+        table.release()
+        cleanup(host)
+    }
+
+    @Test
+    fun searchSubpackageFindsCellsInTheTable() {
+        val host = host()
+        val table = ListTable(host, listTableOptions {
+            columns(
+                textColumn("name", "Name", 160.0),
+                textColumn("role", "Role", 160.0),
+            )
+            records(
+                row("name" to "Ada Lovelace", "role" to "Analytical Engine"),
+                row("name" to "Grace Hopper", "role" to "Compiler"),
+            )
+        })
+        val search = SearchComponent(unsafeJso<SearchComponentOption> {
+            this.table = table.unsafeCast<IVTable>()
+        })
+
+        val result = search.search("Hopper")
+        assertTrue(result.results.isNotEmpty(), "the component finds the matching row")
+        assertEquals(1.0, result.results.size.toDouble())
+
+        search.clear()
+        table.release()
+        cleanup(host)
+    }
+
+    @Test
+    fun pluginsSubpackageConstructsUpstreamPlugins() {
+        val exportPlugin = TableExportPlugin(unsafeJso<TableExportPluginOptions> {})
+        val contextMenu = ContextMenuPlugin(unsafeJso<ContextMenuOptions> {})
+        val history = HistoryPlugin(null)
+
+        assertNotNull(exportPlugin, "TableExportPlugin builds from its options")
+        assertNotNull(contextMenu, "ContextMenuPlugin builds from an empty option object")
+        assertNotNull(history, "HistoryPlugin builds without options")
+
+        val host = host()
+        val table = ListTable(host, listTableOptions {
+            columns(textColumn("name", "Name", 160.0))
+            records(row("name" to "Ada Lovelace"))
+        })
+        assertNotNull(table, "a table can still be built alongside plugin construction")
+
+        table.release()
+        cleanup(host)
+    }
+
+    @Test
+    fun ganttSubpackageConstructsFromMinimalOptions() {
+        val host = host()
+        val gantt = Gantt(host, unsafeJso<GanttConstructorOptions> {
+            records = arrayOf<JsAny>()
+            timelineHeader = unsafeJso<GanttConstructorOptionsTimelineHeaderOptions> {
+                scales = arrayOf(
+                    unsafeJso<ITimelineScale> {
+                        unit = IGridVerticalLineDependenceOnTimeScales.day
+                        step = 1.0
+                    },
+                )
+            }
+        })
+
+        assertNotNull(gantt, "the gantt constructs from typed options")
+        assertNotNull(gantt.getElement(), "the gantt creates its root element")
+
+        cleanup(host)
+    }
+
+    @Test
+    fun sheetSubpackageShowsTheInitialSheet() {
+        val host = host()
+        val sheet = VTableSheet(host, unsafeJso<IVTableSheetOptions> {
+            sheets = arrayOf(
+                unsafeJso<ISheetDefine> {
+                    sheetTitle = "Sheet1"
+                    sheetKey = "sheet1"
+                    columnCount = 5.0
+                    rowCount = 10.0
+                },
+            )
+        })
+
+        assertEquals(1.0, sheet.getSheetCount(), "the initial sheet is registered")
+        assertEquals("Sheet1", sheet.getSheet("sheet1")?.sheetTitle)
+
+        sheet.release()
+        cleanup(host)
+    }
+
+    @Test
+    fun calendarSubpackageRendersTheCurrentMonth() {
+        val host = host()
+        val calendar = Calendar(host, unsafeJso<CalendarConstructorOptions> { })
+
+        assertNotNull(calendar.getYearAndMonth(), "the calendar resolves a visible year and month")
+        assertTrue(calendar.currentMonth > 0, "a month is selected")
+
         cleanup(host)
     }
 }

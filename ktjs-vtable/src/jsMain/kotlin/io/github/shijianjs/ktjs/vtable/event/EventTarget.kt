@@ -6,14 +6,14 @@
 
 package io.github.shijianjs.ktjs.vtable.event
 
-import io.github.shijianjs.ktjs.vtable.tsTypes.EventListenerId
-import io.github.shijianjs.ktjs.vtable.tsTypes.TableEventListener
+import io.github.shijianjs.ktjs.vtable.gantt.EventListenerIdBase
+import io.github.shijianjs.ktjs.vtable.gantt.TableEventListener
 import kotlin.js.JsAny
 
 open external class EventTarget {
-    fun on(type: JsAny, listener: TableEventListener): EventListenerId
+    fun on(type: JsAny, listener: TableEventListener): EventListenerIdBase
     fun off(type: String, listener: TableEventListener)
-    fun off(id: EventListenerId)
+    fun off(id: EventListenerIdBase)
     fun addEventListener(type: JsAny, listener: TableEventListener, option: JsAny?)
     fun removeEventListener(type: String, listener: TableEventListener)
     fun hasListeners(type: String): Boolean

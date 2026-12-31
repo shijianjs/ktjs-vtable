@@ -6,7 +6,7 @@
 package io.github.shijianjs.ktjs.vtable.layout
 
 import io.github.shijianjs.ktjs.vtable.ColumnOrRow
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.event.ClipboardRangeStartOptions
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.ColumnData
 import kotlin.js.JsAny
@@ -15,12 +15,12 @@ import kotlin.js.JsAny
  * 上游内联对象类型（`PivotHeaderLayoutMap.toggleHierarchyState`）。
  */
 external interface PivotHeaderLayoutMapToggleHierarchyStateOptions {
-    var addCellPositionsRowDirection: Array<CellAddress>?
-    var removeCellPositionsRowDirection: Array<CellAddress>?
-    var updateCellPositionsRowDirection: Array<CellAddress>?
-    var addCellPositionsColumnDirection: Array<CellAddress>?
-    var removeCellPositionsColumnDirection: Array<CellAddress>?
-    var updateCellPositionsColumnDirection: Array<CellAddress>?
+    var addCellPositionsRowDirection: Array<CellAddressBase>?
+    var removeCellPositionsRowDirection: Array<CellAddressBase>?
+    var updateCellPositionsRowDirection: Array<CellAddressBase>?
+    var addCellPositionsColumnDirection: Array<CellAddressBase>?
+    var removeCellPositionsColumnDirection: Array<CellAddressBase>?
+    var updateCellPositionsColumnDirection: Array<CellAddressBase>?
 }
 
 /**
@@ -36,7 +36,7 @@ external interface PivotHeaderLayoutMapUpdateCellPositionsColumnDirectionOptions
  */
 external interface PivotHeaderLayoutMapToggleHierarchyStateForColumnTreeOptions {
     var addCellPositionsColumnDirection: Array<ClipboardRangeStartOptions>
-    var removeCellPositionsColumnDirection: Array<CellAddress>
+    var removeCellPositionsColumnDirection: Array<CellAddressBase>
     var updateCellPositionsColumnDirection: Array<PivotHeaderLayoutMapUpdateCellPositionsColumnDirectionOptions>
     var addCellPositionsRowDirection: Array<ClipboardRangeStartOptions>
     var removeCellPositionsRowDirection: Array<ClipboardRangeStartOptions>

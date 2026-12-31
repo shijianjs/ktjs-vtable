@@ -29,3 +29,19 @@ object ColumnTypeOptions {
     inline val switch: ColumnTypeOption get() = ColumnTypeOption("switch")
     inline val button: ColumnTypeOption get() = ColumnTypeOption("button")
 }
+
+/**
+ * 上游字符串字面量联合：`text`、`image`、`video`、`audio`、`link`、`checkbox`。
+ */
+sealed external interface HeaderTypeOption
+
+inline fun HeaderTypeOption(value: String): HeaderTypeOption = value.unsafeCast<HeaderTypeOption>()
+
+object HeaderTypeOptions {
+    inline val text: HeaderTypeOption get() = HeaderTypeOption("text")
+    inline val image: HeaderTypeOption get() = HeaderTypeOption("image")
+    inline val video: HeaderTypeOption get() = HeaderTypeOption("video")
+    inline val audio: HeaderTypeOption get() = HeaderTypeOption("audio")
+    inline val link: HeaderTypeOption get() = HeaderTypeOption("link")
+    inline val checkbox: HeaderTypeOption get() = HeaderTypeOption("checkbox")
+}

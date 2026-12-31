@@ -24,18 +24,18 @@ external interface CopySnapshotCopySourceRangeOptions {
 }
 
 /**
- * 上游内联对象类型（`EventManager.touchMovePoints`）。
+ * 上游内联对象类型（`EventManagerBase.touchMovePoints`）。
  */
-external interface EventManagerTouchMovePointsOptions {
+external interface EventManagerBaseTouchMovePointsOptions {
     var x: Double
     var y: Double
     var timestamp: Double
 }
 
 /**
- * 上游内联对象类型（`EventManager.globalEventListeners`）。
+ * 上游内联对象类型（`EventManagerBase.globalEventListeners`）。
  */
-external interface EventManagerGlobalEventListenersOptions {
+external interface EventManagerBaseGlobalEventListenersOptions {
     var name: String
     var env: DocumentOrBodyOrWindowOrVglobal
     var callback: (JsAny) -> Unit

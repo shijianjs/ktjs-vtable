@@ -67,12 +67,12 @@ open external class Dataset {
     var rowHeaderTree: Array<JsAny>
     var rowHierarchyType: GridOrTreeOrGridTree
     var columnHierarchyType: GridOrGridTree
-    var indicators: Array<JsAny>?
+    var indicators: Array<StringOrIIndicator>?
     var indicatorsAsCol: Boolean
     var totalRecordsTree: Record<String, Record<String, Array<Aggregator>>>
     var hasExtensionRowTree: Boolean?
     var parseCustomTreeToMatchRecords: Boolean?
-    constructor(dataConfig: IPivotTableDataConfigOrIPivotChartDataConfig2?, rows: Array<String>, columns: Array<String>, indicatorKeys: Array<String>, indicators: Array<JsAny>?, indicatorsAsCol: Boolean, records: ArrayJsAnyOrRecordStringArrayJsAny4?, rowHierarchyType: GridOrTreeOrGridTree?, columnHierarchyType: GridOrGridTree?, customColTree: Array<IHeaderTreeDefine>?, customRowTree: Array<IHeaderTreeDefine>?, needSplitPositiveAndNegative: Boolean?, hasExtensionRowTree: Boolean?, parseCustomTreeToMatchRecords: Boolean?)
+    constructor(dataConfig: IPivotTableDataConfigOrIPivotChartDataConfig2?, rows: Array<String>, columns: Array<String>, indicatorKeys: Array<String>, indicators: Array<StringOrIIndicator2>?, indicatorsAsCol: Boolean, records: ArrayJsAnyOrRecordStringArrayJsAny4?, rowHierarchyType: GridOrTreeOrGridTree?, columnHierarchyType: GridOrGridTree?, customColTree: Array<IHeaderTreeDefine>?, customRowTree: Array<IHeaderTreeDefine>?, needSplitPositiveAndNegative: Boolean?, hasExtensionRowTree: Boolean?, parseCustomTreeToMatchRecords: Boolean?)
     fun setRecords(records: ArrayJsAnyOrRecordStringArrayJsAny5)
     fun registerAggregator(type: String, aggregator: JsAny)
     fun registerAggregators()
@@ -83,9 +83,9 @@ open external class Dataset {
     fun arrSort(fieldArr: Array<String>, isRow: Boolean, pathPrefix: Array<String>?): (Array<String>, Array<String>) -> JsAny
     fun getSort(sortRule: SortRule, isSortRow: Boolean): (Array<String>, Array<String>, SortType) -> Double
     fun totalStatistics()
-    fun changeTreeNodeValue(rowKey: ArrayStringOrString3, colKey: ArrayStringOrString4, indicator: String, newValue: StringOrDouble38, indicatorPosition: DatasetGetAggregatorOptions?)
+    fun changeTreeNodeValue(rowKey: ArrayStringOrString3, colKey: ArrayStringOrString4, indicator: String, newValue: StringOrDouble40, indicatorPosition: DatasetGetAggregatorOptions?)
     fun recalculateTotals(rowKey: ArrayStringOrString5, colKey: ArrayStringOrString6, indicator: String, newCellAggregator: IAggregator?)
-    fun changeRecordFieldValue(fieldName: String, oldValue: StringOrDouble39, value: StringOrDouble40)
+    fun changeRecordFieldValue(fieldName: String, oldValue: StringOrDouble41, value: StringOrDouble42)
     fun _rowTreeHasChanged()
     fun changeDataConfig(dataConfig: DatasetChangeDataConfigOptions)
     fun addRecords(records: Array<JsAny>)

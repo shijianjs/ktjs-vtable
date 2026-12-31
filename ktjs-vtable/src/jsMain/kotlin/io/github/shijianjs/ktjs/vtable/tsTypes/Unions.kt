@@ -10,13 +10,15 @@ import io.github.shijianjs.ktjs.vtable.components.legend.continueLegend.Continue
 import io.github.shijianjs.ktjs.vtable.components.legend.discreteLegend.DiscreteTableLegend
 import io.github.shijianjs.ktjs.vtable.core.BaseTableGlobalDropDownMenuOptions
 import io.github.shijianjs.ktjs.vtable.data.CachedDataSource
-import io.github.shijianjs.ktjs.vtable.data.DataSource
-import io.github.shijianjs.ktjs.vtable.editors.CellAddress
+import io.github.shijianjs.ktjs.vtable.editors.CellAddressBase
 import io.github.shijianjs.ktjs.vtable.editors.IEditor
 import io.github.shijianjs.ktjs.vtable.editors.RectProps
+import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
+import io.github.shijianjs.ktjs.vtable.gantt.DataSourceBase
 import io.github.shijianjs.ktjs.vtable.layout.PivotHeaderLayoutMap
 import io.github.shijianjs.ktjs.vtable.layout.SimpleHeaderLayoutMap
 import io.github.shijianjs.ktjs.vtable.render.layout.Rect
+import io.github.shijianjs.ktjs.vtable.sheet.CellRange
 import io.github.shijianjs.ktjs.vtable.tsTypes.animation.IAnimationAppear
 import io.github.shijianjs.ktjs.vtable.tsTypes.animation.ITableAnimationOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.column.ColumnStyleOption
@@ -27,6 +29,9 @@ import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.ColumnData
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.HeaderData
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.IndicatorData
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.SeriesNumberColumnData
+import io.github.shijianjs.ktjs.vtable.tsTypes.pivotTable.dimension.IRowDimension
+import io.github.shijianjs.ktjs.vtable.tsTypes.pivotTable.indicator.IChartIndicator
+import io.github.shijianjs.ktjs.vtable.tsTypes.pivotTable.indicator.IIndicator
 import js.objects.Record
 import kotlin.js.JsAny
 import kotlin.js.Promise
@@ -62,10 +67,10 @@ inline fun DoubleOrString(value: String): DoubleOrString = value.unsafeCast<Doub
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble
+external interface StringOrDouble3
 
-inline fun StringOrDouble(value: String): StringOrDouble = value.unsafeCast<StringOrDouble>()
-inline fun StringOrDouble(value: Double): StringOrDouble = value.unsafeCast<StringOrDouble>()
+inline fun StringOrDouble3(value: String): StringOrDouble3 = value.unsafeCast<StringOrDouble3>()
+inline fun StringOrDouble3(value: Double): StringOrDouble3 = value.unsafeCast<StringOrDouble3>()
 
 /**
  * 上游联合类型：`HTMLElement` | `array<ref:MenuListItem>`。
@@ -86,10 +91,10 @@ inline fun HTMLElementOrArrayMenuListItem2(value: Array<MenuListItem>): HTMLElem
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble2
+external interface StringOrDouble4
 
-inline fun StringOrDouble2(value: String): StringOrDouble2 = value.unsafeCast<StringOrDouble2>()
-inline fun StringOrDouble2(value: Double): StringOrDouble2 = value.unsafeCast<StringOrDouble2>()
+inline fun StringOrDouble4(value: String): StringOrDouble4 = value.unsafeCast<StringOrDouble4>()
+inline fun StringOrDouble4(value: Double): StringOrDouble4 = value.unsafeCast<StringOrDouble4>()
 
 /**
  * 上游联合类型：`number` | `sum` | `max`。
@@ -102,10 +107,10 @@ inline fun DoubleOrStringOrString(value: String): DoubleOrStringOrString = value
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble3
+external interface StringOrDouble5
 
-inline fun StringOrDouble3(value: String): StringOrDouble3 = value.unsafeCast<StringOrDouble3>()
-inline fun StringOrDouble3(value: Double): StringOrDouble3 = value.unsafeCast<StringOrDouble3>()
+inline fun StringOrDouble5(value: String): StringOrDouble5 = value.unsafeCast<StringOrDouble5>()
+inline fun StringOrDouble5(value: Double): StringOrDouble5 = value.unsafeCast<StringOrDouble5>()
 
 /**
  * 上游联合类型：`FilterFuncRule` | `FilterValueRule`。
@@ -118,18 +123,18 @@ inline fun FilterFuncRuleOrFilterValueRule(value: FilterValueRule): FilterFuncRu
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble4
+external interface StringOrDouble6
 
-inline fun StringOrDouble4(value: String): StringOrDouble4 = value.unsafeCast<StringOrDouble4>()
-inline fun StringOrDouble4(value: Double): StringOrDouble4 = value.unsafeCast<StringOrDouble4>()
+inline fun StringOrDouble6(value: String): StringOrDouble6 = value.unsafeCast<StringOrDouble6>()
+inline fun StringOrDouble6(value: Double): StringOrDouble6 = value.unsafeCast<StringOrDouble6>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble5
+external interface StringOrDouble7
 
-inline fun StringOrDouble5(value: String): StringOrDouble5 = value.unsafeCast<StringOrDouble5>()
-inline fun StringOrDouble5(value: Double): StringOrDouble5 = value.unsafeCast<StringOrDouble5>()
+inline fun StringOrDouble7(value: String): StringOrDouble7 = value.unsafeCast<StringOrDouble7>()
+inline fun StringOrDouble7(value: Double): StringOrDouble7 = value.unsafeCast<StringOrDouble7>()
 
 /**
  * 上游联合类型：`string` | `ColumnIconOption`。
@@ -174,36 +179,36 @@ inline fun DoubleOrScrollStyleHorizontalPaddingTuple3(value: ScrollStyleHorizont
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString8
+external interface DoubleOrString12
 
-inline fun DoubleOrString8(value: Double): DoubleOrString8 = value.unsafeCast<DoubleOrString8>()
-inline fun DoubleOrString8(value: String): DoubleOrString8 = value.unsafeCast<DoubleOrString8>()
+inline fun DoubleOrString12(value: Double): DoubleOrString12 = value.unsafeCast<DoubleOrString12>()
+inline fun DoubleOrString12(value: String): DoubleOrString12 = value.unsafeCast<DoubleOrString12>()
 
 /**
  * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
  */
-external interface DoubleOrStringOrArrayDoubleOrString8
+external interface DoubleOrStringOrArrayDoubleOrString12
 
-inline fun DoubleOrStringOrArrayDoubleOrString8(value: Double): DoubleOrStringOrArrayDoubleOrString8 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString8>()
-inline fun DoubleOrStringOrArrayDoubleOrString8(value: String): DoubleOrStringOrArrayDoubleOrString8 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString8>()
-inline fun DoubleOrStringOrArrayDoubleOrString8(value: Array<DoubleOrString8>): DoubleOrStringOrArrayDoubleOrString8 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString8>()
+inline fun DoubleOrStringOrArrayDoubleOrString12(value: Double): DoubleOrStringOrArrayDoubleOrString12 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString12>()
+inline fun DoubleOrStringOrArrayDoubleOrString12(value: String): DoubleOrStringOrArrayDoubleOrString12 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString12>()
+inline fun DoubleOrStringOrArrayDoubleOrString12(value: Array<DoubleOrString12>): DoubleOrStringOrArrayDoubleOrString12 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString12>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString9
+external interface DoubleOrString13
 
-inline fun DoubleOrString9(value: Double): DoubleOrString9 = value.unsafeCast<DoubleOrString9>()
-inline fun DoubleOrString9(value: String): DoubleOrString9 = value.unsafeCast<DoubleOrString9>()
+inline fun DoubleOrString13(value: Double): DoubleOrString13 = value.unsafeCast<DoubleOrString13>()
+inline fun DoubleOrString13(value: String): DoubleOrString13 = value.unsafeCast<DoubleOrString13>()
 
 /**
  * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
  */
-external interface DoubleOrStringOrArrayDoubleOrString9
+external interface DoubleOrStringOrArrayDoubleOrString13
 
-inline fun DoubleOrStringOrArrayDoubleOrString9(value: Double): DoubleOrStringOrArrayDoubleOrString9 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString9>()
-inline fun DoubleOrStringOrArrayDoubleOrString9(value: String): DoubleOrStringOrArrayDoubleOrString9 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString9>()
-inline fun DoubleOrStringOrArrayDoubleOrString9(value: Array<DoubleOrString9>): DoubleOrStringOrArrayDoubleOrString9 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString9>()
+inline fun DoubleOrStringOrArrayDoubleOrString13(value: Double): DoubleOrStringOrArrayDoubleOrString13 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString13>()
+inline fun DoubleOrStringOrArrayDoubleOrString13(value: String): DoubleOrStringOrArrayDoubleOrString13 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString13>()
+inline fun DoubleOrStringOrArrayDoubleOrString13(value: Array<DoubleOrString13>): DoubleOrStringOrArrayDoubleOrString13 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString13>()
 
 /**
  * 上游联合类型：`array<ref:MenuListItem>` | `(…) => …`。
@@ -224,98 +229,98 @@ inline fun TouchEventOrMouseEvent2(value: MouseEvent): TouchEventOrMouseEvent2 =
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString10
+external interface DoubleOrString14
 
-inline fun DoubleOrString10(value: Double): DoubleOrString10 = value.unsafeCast<DoubleOrString10>()
-inline fun DoubleOrString10(value: String): DoubleOrString10 = value.unsafeCast<DoubleOrString10>()
+inline fun DoubleOrString14(value: Double): DoubleOrString14 = value.unsafeCast<DoubleOrString14>()
+inline fun DoubleOrString14(value: String): DoubleOrString14 = value.unsafeCast<DoubleOrString14>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString11
+external interface DoubleOrString15
 
-inline fun DoubleOrString11(value: Double): DoubleOrString11 = value.unsafeCast<DoubleOrString11>()
-inline fun DoubleOrString11(value: String): DoubleOrString11 = value.unsafeCast<DoubleOrString11>()
+inline fun DoubleOrString15(value: Double): DoubleOrString15 = value.unsafeCast<DoubleOrString15>()
+inline fun DoubleOrString15(value: String): DoubleOrString15 = value.unsafeCast<DoubleOrString15>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble54
+external interface StringOrDouble73
 
-inline fun StringOrDouble54(value: String): StringOrDouble54 = value.unsafeCast<StringOrDouble54>()
-inline fun StringOrDouble54(value: Double): StringOrDouble54 = value.unsafeCast<StringOrDouble54>()
+inline fun StringOrDouble73(value: String): StringOrDouble73 = value.unsafeCast<StringOrDouble73>()
+inline fun StringOrDouble73(value: Double): StringOrDouble73 = value.unsafeCast<StringOrDouble73>()
 
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString12
+external interface DoubleOrString16
 
-inline fun DoubleOrString12(value: Double): DoubleOrString12 = value.unsafeCast<DoubleOrString12>()
-inline fun DoubleOrString12(value: String): DoubleOrString12 = value.unsafeCast<DoubleOrString12>()
+inline fun DoubleOrString16(value: Double): DoubleOrString16 = value.unsafeCast<DoubleOrString16>()
+inline fun DoubleOrString16(value: String): DoubleOrString16 = value.unsafeCast<DoubleOrString16>()
 
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString13
+external interface DoubleOrString17
 
-inline fun DoubleOrString13(value: Double): DoubleOrString13 = value.unsafeCast<DoubleOrString13>()
-inline fun DoubleOrString13(value: String): DoubleOrString13 = value.unsafeCast<DoubleOrString13>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
-external interface StringOrDouble55
-
-inline fun StringOrDouble55(value: String): StringOrDouble55 = value.unsafeCast<StringOrDouble55>()
-inline fun StringOrDouble55(value: Double): StringOrDouble55 = value.unsafeCast<StringOrDouble55>()
+inline fun DoubleOrString17(value: Double): DoubleOrString17 = value.unsafeCast<DoubleOrString17>()
+inline fun DoubleOrString17(value: String): DoubleOrString17 = value.unsafeCast<DoubleOrString17>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble56
+external interface StringOrDouble74
 
-inline fun StringOrDouble56(value: String): StringOrDouble56 = value.unsafeCast<StringOrDouble56>()
-inline fun StringOrDouble56(value: Double): StringOrDouble56 = value.unsafeCast<StringOrDouble56>()
+inline fun StringOrDouble74(value: String): StringOrDouble74 = value.unsafeCast<StringOrDouble74>()
+inline fun StringOrDouble74(value: Double): StringOrDouble74 = value.unsafeCast<StringOrDouble74>()
+
+/**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble75
+
+inline fun StringOrDouble75(value: String): StringOrDouble75 = value.unsafeCast<StringOrDouble75>()
+inline fun StringOrDouble75(value: Double): StringOrDouble75 = value.unsafeCast<StringOrDouble75>()
 
 /**
  * 上游联合类型：`CellRange` | `CellAddress`。
  */
-external interface CellRangeOrCellAddress5
+external interface CellRangeOrCellAddressBase5
 
-inline fun CellRangeOrCellAddress5(value: CellRange): CellRangeOrCellAddress5 = value.unsafeCast<CellRangeOrCellAddress5>()
-inline fun CellRangeOrCellAddress5(value: CellAddress): CellRangeOrCellAddress5 = value.unsafeCast<CellRangeOrCellAddress5>()
-
-/**
- * 上游联合类型：`CellRange` | `CellAddress`。
- */
-external interface CellRangeOrCellAddress6
-
-inline fun CellRangeOrCellAddress6(value: CellRange): CellRangeOrCellAddress6 = value.unsafeCast<CellRangeOrCellAddress6>()
-inline fun CellRangeOrCellAddress6(value: CellAddress): CellRangeOrCellAddress6 = value.unsafeCast<CellRangeOrCellAddress6>()
+inline fun CellRangeOrCellAddressBase5(value: CellRange): CellRangeOrCellAddressBase5 = value.unsafeCast<CellRangeOrCellAddressBase5>()
+inline fun CellRangeOrCellAddressBase5(value: CellAddressBase): CellRangeOrCellAddressBase5 = value.unsafeCast<CellRangeOrCellAddressBase5>()
 
 /**
  * 上游联合类型：`CellRange` | `CellAddress`。
  */
-external interface CellRangeOrCellAddress7
+external interface CellRangeOrCellAddressBase6
 
-inline fun CellRangeOrCellAddress7(value: CellRange): CellRangeOrCellAddress7 = value.unsafeCast<CellRangeOrCellAddress7>()
-inline fun CellRangeOrCellAddress7(value: CellAddress): CellRangeOrCellAddress7 = value.unsafeCast<CellRangeOrCellAddress7>()
+inline fun CellRangeOrCellAddressBase6(value: CellRange): CellRangeOrCellAddressBase6 = value.unsafeCast<CellRangeOrCellAddressBase6>()
+inline fun CellRangeOrCellAddressBase6(value: CellAddressBase): CellRangeOrCellAddressBase6 = value.unsafeCast<CellRangeOrCellAddressBase6>()
+
+/**
+ * 上游联合类型：`CellRange` | `CellAddress`。
+ */
+external interface CellRangeOrCellAddressBase7
+
+inline fun CellRangeOrCellAddressBase7(value: CellRange): CellRangeOrCellAddressBase7 = value.unsafeCast<CellRangeOrCellAddressBase7>()
+inline fun CellRangeOrCellAddressBase7(value: CellAddressBase): CellRangeOrCellAddressBase7 = value.unsafeCast<CellRangeOrCellAddressBase7>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble53
+external interface DoubleOrArrayDouble80
 
-inline fun DoubleOrArrayDouble53(value: Double): DoubleOrArrayDouble53 = value.unsafeCast<DoubleOrArrayDouble53>()
-inline fun DoubleOrArrayDouble53(value: Array<Double>): DoubleOrArrayDouble53 = value.unsafeCast<DoubleOrArrayDouble53>()
+inline fun DoubleOrArrayDouble80(value: Double): DoubleOrArrayDouble80 = value.unsafeCast<DoubleOrArrayDouble80>()
+inline fun DoubleOrArrayDouble80(value: Array<Double>): DoubleOrArrayDouble80 = value.unsafeCast<DoubleOrArrayDouble80>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble54
+external interface DoubleOrArrayDouble81
 
-inline fun DoubleOrArrayDouble54(value: Double): DoubleOrArrayDouble54 = value.unsafeCast<DoubleOrArrayDouble54>()
-inline fun DoubleOrArrayDouble54(value: Array<Double>): DoubleOrArrayDouble54 = value.unsafeCast<DoubleOrArrayDouble54>()
+inline fun DoubleOrArrayDouble81(value: Double): DoubleOrArrayDouble81 = value.unsafeCast<DoubleOrArrayDouble81>()
+inline fun DoubleOrArrayDouble81(value: Array<Double>): DoubleOrArrayDouble81 = value.unsafeCast<DoubleOrArrayDouble81>()
 
 /**
  * 上游联合类型：`HeaderData` | `SeriesNumberColumnData`。
@@ -337,18 +342,18 @@ inline fun ColumnDataOrIndicatorDataOrSeriesNumberColumnData2(value: SeriesNumbe
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble57
+external interface StringOrDouble76
 
-inline fun StringOrDouble57(value: String): StringOrDouble57 = value.unsafeCast<StringOrDouble57>()
-inline fun StringOrDouble57(value: Double): StringOrDouble57 = value.unsafeCast<StringOrDouble57>()
+inline fun StringOrDouble76(value: String): StringOrDouble76 = value.unsafeCast<StringOrDouble76>()
+inline fun StringOrDouble76(value: Double): StringOrDouble76 = value.unsafeCast<StringOrDouble76>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble58
+external interface StringOrDouble77
 
-inline fun StringOrDouble58(value: String): StringOrDouble58 = value.unsafeCast<StringOrDouble58>()
-inline fun StringOrDouble58(value: Double): StringOrDouble58 = value.unsafeCast<StringOrDouble58>()
+inline fun StringOrDouble77(value: String): StringOrDouble77 = value.unsafeCast<StringOrDouble77>()
+inline fun StringOrDouble77(value: Double): StringOrDouble77 = value.unsafeCast<StringOrDouble77>()
 
 /**
  * 上游联合类型：`ITableAnimationOption` | `boolean`。
@@ -377,60 +382,60 @@ inline fun ITableAnimationOptionOrBoolean7(value: Boolean): ITableAnimationOptio
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString14
-
-inline fun DoubleOrString14(value: Double): DoubleOrString14 = value.unsafeCast<DoubleOrString14>()
-inline fun DoubleOrString14(value: String): DoubleOrString14 = value.unsafeCast<DoubleOrString14>()
-
-/**
- * 上游联合类型：`number` | `string`。
- */
-external interface DoubleOrString15
-
-inline fun DoubleOrString15(value: Double): DoubleOrString15 = value.unsafeCast<DoubleOrString15>()
-inline fun DoubleOrString15(value: String): DoubleOrString15 = value.unsafeCast<DoubleOrString15>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
-external interface DoubleOrString16
-
-inline fun DoubleOrString16(value: Double): DoubleOrString16 = value.unsafeCast<DoubleOrString16>()
-inline fun DoubleOrString16(value: String): DoubleOrString16 = value.unsafeCast<DoubleOrString16>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
-external interface DoubleOrString17
-
-inline fun DoubleOrString17(value: Double): DoubleOrString17 = value.unsafeCast<DoubleOrString17>()
-inline fun DoubleOrString17(value: String): DoubleOrString17 = value.unsafeCast<DoubleOrString17>()
-
-/**
- * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
- */
-external interface DoubleOrStringOrArrayDoubleOrString17
-
-inline fun DoubleOrStringOrArrayDoubleOrString17(value: Double): DoubleOrStringOrArrayDoubleOrString17 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString17>()
-inline fun DoubleOrStringOrArrayDoubleOrString17(value: String): DoubleOrStringOrArrayDoubleOrString17 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString17>()
-inline fun DoubleOrStringOrArrayDoubleOrString17(value: Array<DoubleOrString17>): DoubleOrStringOrArrayDoubleOrString17 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString17>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
 external interface DoubleOrString18
 
 inline fun DoubleOrString18(value: Double): DoubleOrString18 = value.unsafeCast<DoubleOrString18>()
 inline fun DoubleOrString18(value: String): DoubleOrString18 = value.unsafeCast<DoubleOrString18>()
 
 /**
+ * 上游联合类型：`number` | `string`。
+ */
+external interface DoubleOrString19
+
+inline fun DoubleOrString19(value: Double): DoubleOrString19 = value.unsafeCast<DoubleOrString19>()
+inline fun DoubleOrString19(value: String): DoubleOrString19 = value.unsafeCast<DoubleOrString19>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString20
+
+inline fun DoubleOrString20(value: Double): DoubleOrString20 = value.unsafeCast<DoubleOrString20>()
+inline fun DoubleOrString20(value: String): DoubleOrString20 = value.unsafeCast<DoubleOrString20>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString21
+
+inline fun DoubleOrString21(value: Double): DoubleOrString21 = value.unsafeCast<DoubleOrString21>()
+inline fun DoubleOrString21(value: String): DoubleOrString21 = value.unsafeCast<DoubleOrString21>()
+
+/**
  * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
  */
-external interface DoubleOrStringOrArrayDoubleOrString18
+external interface DoubleOrStringOrArrayDoubleOrString21
 
-inline fun DoubleOrStringOrArrayDoubleOrString18(value: Double): DoubleOrStringOrArrayDoubleOrString18 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString18>()
-inline fun DoubleOrStringOrArrayDoubleOrString18(value: String): DoubleOrStringOrArrayDoubleOrString18 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString18>()
-inline fun DoubleOrStringOrArrayDoubleOrString18(value: Array<DoubleOrString18>): DoubleOrStringOrArrayDoubleOrString18 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString18>()
+inline fun DoubleOrStringOrArrayDoubleOrString21(value: Double): DoubleOrStringOrArrayDoubleOrString21 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString21>()
+inline fun DoubleOrStringOrArrayDoubleOrString21(value: String): DoubleOrStringOrArrayDoubleOrString21 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString21>()
+inline fun DoubleOrStringOrArrayDoubleOrString21(value: Array<DoubleOrString21>): DoubleOrStringOrArrayDoubleOrString21 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString21>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString22
+
+inline fun DoubleOrString22(value: Double): DoubleOrString22 = value.unsafeCast<DoubleOrString22>()
+inline fun DoubleOrString22(value: String): DoubleOrString22 = value.unsafeCast<DoubleOrString22>()
+
+/**
+ * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
+ */
+external interface DoubleOrStringOrArrayDoubleOrString22
+
+inline fun DoubleOrStringOrArrayDoubleOrString22(value: Double): DoubleOrStringOrArrayDoubleOrString22 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString22>()
+inline fun DoubleOrStringOrArrayDoubleOrString22(value: String): DoubleOrStringOrArrayDoubleOrString22 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString22>()
+inline fun DoubleOrStringOrArrayDoubleOrString22(value: Array<DoubleOrString22>): DoubleOrStringOrArrayDoubleOrString22 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString22>()
 
 /**
  * 上游联合类型：`boolean` | `(…) => …`。
@@ -523,18 +528,18 @@ inline fun BooleanOrIEmptyTip(value: IEmptyTip): BooleanOrIEmptyTip = value.unsa
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString19
+external interface DoubleOrString23
 
-inline fun DoubleOrString19(value: Double): DoubleOrString19 = value.unsafeCast<DoubleOrString19>()
-inline fun DoubleOrString19(value: String): DoubleOrString19 = value.unsafeCast<DoubleOrString19>()
+inline fun DoubleOrString23(value: Double): DoubleOrString23 = value.unsafeCast<DoubleOrString23>()
+inline fun DoubleOrString23(value: String): DoubleOrString23 = value.unsafeCast<DoubleOrString23>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString20
+external interface DoubleOrString24
 
-inline fun DoubleOrString20(value: Double): DoubleOrString20 = value.unsafeCast<DoubleOrString20>()
-inline fun DoubleOrString20(value: String): DoubleOrString20 = value.unsafeCast<DoubleOrString20>()
+inline fun DoubleOrString24(value: Double): DoubleOrString24 = value.unsafeCast<DoubleOrString24>()
+inline fun DoubleOrString24(value: String): DoubleOrString24 = value.unsafeCast<DoubleOrString24>()
 
 /**
  * 上游联合类型：`boolean` | `IAnimationAppear`。
@@ -547,52 +552,52 @@ inline fun BooleanOrIAnimationAppear(value: IAnimationAppear): BooleanOrIAnimati
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString21
+external interface DoubleOrString25
 
-inline fun DoubleOrString21(value: Double): DoubleOrString21 = value.unsafeCast<DoubleOrString21>()
-inline fun DoubleOrString21(value: String): DoubleOrString21 = value.unsafeCast<DoubleOrString21>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
-external interface DoubleOrString22
-
-inline fun DoubleOrString22(value: Double): DoubleOrString22 = value.unsafeCast<DoubleOrString22>()
-inline fun DoubleOrString22(value: String): DoubleOrString22 = value.unsafeCast<DoubleOrString22>()
+inline fun DoubleOrString25(value: Double): DoubleOrString25 = value.unsafeCast<DoubleOrString25>()
+inline fun DoubleOrString25(value: String): DoubleOrString25 = value.unsafeCast<DoubleOrString25>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString23
+external interface DoubleOrString26
 
-inline fun DoubleOrString23(value: Double): DoubleOrString23 = value.unsafeCast<DoubleOrString23>()
-inline fun DoubleOrString23(value: String): DoubleOrString23 = value.unsafeCast<DoubleOrString23>()
+inline fun DoubleOrString26(value: Double): DoubleOrString26 = value.unsafeCast<DoubleOrString26>()
+inline fun DoubleOrString26(value: String): DoubleOrString26 = value.unsafeCast<DoubleOrString26>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString27
+
+inline fun DoubleOrString27(value: Double): DoubleOrString27 = value.unsafeCast<DoubleOrString27>()
+inline fun DoubleOrString27(value: String): DoubleOrString27 = value.unsafeCast<DoubleOrString27>()
 
 /**
  * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
  */
-external interface DoubleOrStringOrArrayDoubleOrString23
+external interface DoubleOrStringOrArrayDoubleOrString27
 
-inline fun DoubleOrStringOrArrayDoubleOrString23(value: Double): DoubleOrStringOrArrayDoubleOrString23 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString23>()
-inline fun DoubleOrStringOrArrayDoubleOrString23(value: String): DoubleOrStringOrArrayDoubleOrString23 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString23>()
-inline fun DoubleOrStringOrArrayDoubleOrString23(value: Array<DoubleOrString23>): DoubleOrStringOrArrayDoubleOrString23 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString23>()
+inline fun DoubleOrStringOrArrayDoubleOrString27(value: Double): DoubleOrStringOrArrayDoubleOrString27 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString27>()
+inline fun DoubleOrStringOrArrayDoubleOrString27(value: String): DoubleOrStringOrArrayDoubleOrString27 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString27>()
+inline fun DoubleOrStringOrArrayDoubleOrString27(value: Array<DoubleOrString27>): DoubleOrStringOrArrayDoubleOrString27 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString27>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString24
+external interface DoubleOrString28
 
-inline fun DoubleOrString24(value: Double): DoubleOrString24 = value.unsafeCast<DoubleOrString24>()
-inline fun DoubleOrString24(value: String): DoubleOrString24 = value.unsafeCast<DoubleOrString24>()
+inline fun DoubleOrString28(value: Double): DoubleOrString28 = value.unsafeCast<DoubleOrString28>()
+inline fun DoubleOrString28(value: String): DoubleOrString28 = value.unsafeCast<DoubleOrString28>()
 
 /**
  * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
  */
-external interface DoubleOrStringOrArrayDoubleOrString24
+external interface DoubleOrStringOrArrayDoubleOrString28
 
-inline fun DoubleOrStringOrArrayDoubleOrString24(value: Double): DoubleOrStringOrArrayDoubleOrString24 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString24>()
-inline fun DoubleOrStringOrArrayDoubleOrString24(value: String): DoubleOrStringOrArrayDoubleOrString24 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString24>()
-inline fun DoubleOrStringOrArrayDoubleOrString24(value: Array<DoubleOrString24>): DoubleOrStringOrArrayDoubleOrString24 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString24>()
+inline fun DoubleOrStringOrArrayDoubleOrString28(value: Double): DoubleOrStringOrArrayDoubleOrString28 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString28>()
+inline fun DoubleOrStringOrArrayDoubleOrString28(value: String): DoubleOrStringOrArrayDoubleOrString28 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString28>()
+inline fun DoubleOrStringOrArrayDoubleOrString28(value: Array<DoubleOrString28>): DoubleOrStringOrArrayDoubleOrString28 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString28>()
 
 /**
  * 上游联合类型：`array<ref:MenuListItem>` | `(…) => …`。
@@ -637,10 +642,10 @@ inline fun SortStateOrArraySortState5(value: Array<SortState>): SortStateOrArray
 /**
  * 上游联合类型：`DataSource` | `CachedDataSource`。
  */
-external interface DataSourceOrCachedDataSource
+external interface DataSourceBaseOrCachedDataSource
 
-inline fun DataSourceOrCachedDataSource(value: DataSource): DataSourceOrCachedDataSource = value.unsafeCast<DataSourceOrCachedDataSource>()
-inline fun DataSourceOrCachedDataSource(value: CachedDataSource): DataSourceOrCachedDataSource = value.unsafeCast<DataSourceOrCachedDataSource>()
+inline fun DataSourceBaseOrCachedDataSource(value: DataSourceBase): DataSourceBaseOrCachedDataSource = value.unsafeCast<DataSourceBaseOrCachedDataSource>()
+inline fun DataSourceBaseOrCachedDataSource(value: CachedDataSource): DataSourceBaseOrCachedDataSource = value.unsafeCast<DataSourceBaseOrCachedDataSource>()
 
 /**
  * 上游联合类型：`boolean` | `number`。
@@ -661,109 +666,10 @@ inline fun DiscreteTableLegendOrContinueTableLegend(value: ContinueTableLegend):
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString25
-
-inline fun DoubleOrString25(value: Double): DoubleOrString25 = value.unsafeCast<DoubleOrString25>()
-inline fun DoubleOrString25(value: String): DoubleOrString25 = value.unsafeCast<DoubleOrString25>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
-external interface DoubleOrString26
-
-inline fun DoubleOrString26(value: Double): DoubleOrString26 = value.unsafeCast<DoubleOrString26>()
-inline fun DoubleOrString26(value: String): DoubleOrString26 = value.unsafeCast<DoubleOrString26>()
-
-/**
- * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
- */
-external interface DoubleOrStringOrArrayDoubleOrString26
-
-inline fun DoubleOrStringOrArrayDoubleOrString26(value: Double): DoubleOrStringOrArrayDoubleOrString26 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString26>()
-inline fun DoubleOrStringOrArrayDoubleOrString26(value: String): DoubleOrStringOrArrayDoubleOrString26 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString26>()
-inline fun DoubleOrStringOrArrayDoubleOrString26(value: Array<DoubleOrString26>): DoubleOrStringOrArrayDoubleOrString26 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString26>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
-external interface DoubleOrString27
-
-inline fun DoubleOrString27(value: Double): DoubleOrString27 = value.unsafeCast<DoubleOrString27>()
-inline fun DoubleOrString27(value: String): DoubleOrString27 = value.unsafeCast<DoubleOrString27>()
-
-/**
- * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
- */
-external interface DoubleOrStringOrArrayDoubleOrString27
-
-inline fun DoubleOrStringOrArrayDoubleOrString27(value: Double): DoubleOrStringOrArrayDoubleOrString27 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString27>()
-inline fun DoubleOrStringOrArrayDoubleOrString27(value: String): DoubleOrStringOrArrayDoubleOrString27 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString27>()
-inline fun DoubleOrStringOrArrayDoubleOrString27(value: Array<DoubleOrString27>): DoubleOrStringOrArrayDoubleOrString27 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString27>()
-
-/**
- * 上游联合类型：`SortState` | `array<ref:SortState>`。
- */
-external interface SortStateOrArraySortState6
-
-inline fun SortStateOrArraySortState6(value: SortState): SortStateOrArraySortState6 = value.unsafeCast<SortStateOrArraySortState6>()
-inline fun SortStateOrArraySortState6(value: Array<SortState>): SortStateOrArraySortState6 = value.unsafeCast<SortStateOrArraySortState6>()
-
-/**
- * 上游联合类型：`DataSource` | `CachedDataSource`。
- */
-external interface DataSourceOrCachedDataSource2
-
-inline fun DataSourceOrCachedDataSource2(value: DataSource): DataSourceOrCachedDataSource2 = value.unsafeCast<DataSourceOrCachedDataSource2>()
-inline fun DataSourceOrCachedDataSource2(value: CachedDataSource): DataSourceOrCachedDataSource2 = value.unsafeCast<DataSourceOrCachedDataSource2>()
-
-/**
- * 上游联合类型：`boolean` | `number`。
- */
-external interface BooleanOrDouble7
-
-inline fun BooleanOrDouble7(value: Boolean): BooleanOrDouble7 = value.unsafeCast<BooleanOrDouble7>()
-inline fun BooleanOrDouble7(value: Double): BooleanOrDouble7 = value.unsafeCast<BooleanOrDouble7>()
-
-/**
- * 上游联合类型：`DiscreteTableLegend` | `ContinueTableLegend`。
- */
-external interface DiscreteTableLegendOrContinueTableLegend2
-
-inline fun DiscreteTableLegendOrContinueTableLegend2(value: DiscreteTableLegend): DiscreteTableLegendOrContinueTableLegend2 = value.unsafeCast<DiscreteTableLegendOrContinueTableLegend2>()
-inline fun DiscreteTableLegendOrContinueTableLegend2(value: ContinueTableLegend): DiscreteTableLegendOrContinueTableLegend2 = value.unsafeCast<DiscreteTableLegendOrContinueTableLegend2>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
-external interface StringOrDouble59
-
-inline fun StringOrDouble59(value: String): StringOrDouble59 = value.unsafeCast<StringOrDouble59>()
-inline fun StringOrDouble59(value: Double): StringOrDouble59 = value.unsafeCast<StringOrDouble59>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
-external interface DoubleOrString28
-
-inline fun DoubleOrString28(value: Double): DoubleOrString28 = value.unsafeCast<DoubleOrString28>()
-inline fun DoubleOrString28(value: String): DoubleOrString28 = value.unsafeCast<DoubleOrString28>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
 external interface DoubleOrString29
 
 inline fun DoubleOrString29(value: Double): DoubleOrString29 = value.unsafeCast<DoubleOrString29>()
 inline fun DoubleOrString29(value: String): DoubleOrString29 = value.unsafeCast<DoubleOrString29>()
-
-/**
- * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
- */
-external interface DoubleOrStringOrArrayDoubleOrString29
-
-inline fun DoubleOrStringOrArrayDoubleOrString29(value: Double): DoubleOrStringOrArrayDoubleOrString29 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString29>()
-inline fun DoubleOrStringOrArrayDoubleOrString29(value: String): DoubleOrStringOrArrayDoubleOrString29 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString29>()
-inline fun DoubleOrStringOrArrayDoubleOrString29(value: Array<DoubleOrString29>): DoubleOrStringOrArrayDoubleOrString29 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString29>()
 
 /**
  * 上游联合类型：`number` | `auto`。
@@ -783,6 +689,97 @@ inline fun DoubleOrStringOrArrayDoubleOrString30(value: String): DoubleOrStringO
 inline fun DoubleOrStringOrArrayDoubleOrString30(value: Array<DoubleOrString30>): DoubleOrStringOrArrayDoubleOrString30 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString30>()
 
 /**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString31
+
+inline fun DoubleOrString31(value: Double): DoubleOrString31 = value.unsafeCast<DoubleOrString31>()
+inline fun DoubleOrString31(value: String): DoubleOrString31 = value.unsafeCast<DoubleOrString31>()
+
+/**
+ * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
+ */
+external interface DoubleOrStringOrArrayDoubleOrString31
+
+inline fun DoubleOrStringOrArrayDoubleOrString31(value: Double): DoubleOrStringOrArrayDoubleOrString31 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString31>()
+inline fun DoubleOrStringOrArrayDoubleOrString31(value: String): DoubleOrStringOrArrayDoubleOrString31 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString31>()
+inline fun DoubleOrStringOrArrayDoubleOrString31(value: Array<DoubleOrString31>): DoubleOrStringOrArrayDoubleOrString31 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString31>()
+
+/**
+ * 上游联合类型：`SortState` | `array<ref:SortState>`。
+ */
+external interface SortStateOrArraySortState6
+
+inline fun SortStateOrArraySortState6(value: SortState): SortStateOrArraySortState6 = value.unsafeCast<SortStateOrArraySortState6>()
+inline fun SortStateOrArraySortState6(value: Array<SortState>): SortStateOrArraySortState6 = value.unsafeCast<SortStateOrArraySortState6>()
+
+/**
+ * 上游联合类型：`DataSource` | `CachedDataSource`。
+ */
+external interface DataSourceBaseOrCachedDataSource2
+
+inline fun DataSourceBaseOrCachedDataSource2(value: DataSourceBase): DataSourceBaseOrCachedDataSource2 = value.unsafeCast<DataSourceBaseOrCachedDataSource2>()
+inline fun DataSourceBaseOrCachedDataSource2(value: CachedDataSource): DataSourceBaseOrCachedDataSource2 = value.unsafeCast<DataSourceBaseOrCachedDataSource2>()
+
+/**
+ * 上游联合类型：`boolean` | `number`。
+ */
+external interface BooleanOrDouble7
+
+inline fun BooleanOrDouble7(value: Boolean): BooleanOrDouble7 = value.unsafeCast<BooleanOrDouble7>()
+inline fun BooleanOrDouble7(value: Double): BooleanOrDouble7 = value.unsafeCast<BooleanOrDouble7>()
+
+/**
+ * 上游联合类型：`DiscreteTableLegend` | `ContinueTableLegend`。
+ */
+external interface DiscreteTableLegendOrContinueTableLegend2
+
+inline fun DiscreteTableLegendOrContinueTableLegend2(value: DiscreteTableLegend): DiscreteTableLegendOrContinueTableLegend2 = value.unsafeCast<DiscreteTableLegendOrContinueTableLegend2>()
+inline fun DiscreteTableLegendOrContinueTableLegend2(value: ContinueTableLegend): DiscreteTableLegendOrContinueTableLegend2 = value.unsafeCast<DiscreteTableLegendOrContinueTableLegend2>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString32
+
+inline fun DoubleOrString32(value: Double): DoubleOrString32 = value.unsafeCast<DoubleOrString32>()
+inline fun DoubleOrString32(value: String): DoubleOrString32 = value.unsafeCast<DoubleOrString32>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString33
+
+inline fun DoubleOrString33(value: Double): DoubleOrString33 = value.unsafeCast<DoubleOrString33>()
+inline fun DoubleOrString33(value: String): DoubleOrString33 = value.unsafeCast<DoubleOrString33>()
+
+/**
+ * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
+ */
+external interface DoubleOrStringOrArrayDoubleOrString33
+
+inline fun DoubleOrStringOrArrayDoubleOrString33(value: Double): DoubleOrStringOrArrayDoubleOrString33 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString33>()
+inline fun DoubleOrStringOrArrayDoubleOrString33(value: String): DoubleOrStringOrArrayDoubleOrString33 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString33>()
+inline fun DoubleOrStringOrArrayDoubleOrString33(value: Array<DoubleOrString33>): DoubleOrStringOrArrayDoubleOrString33 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString33>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString34
+
+inline fun DoubleOrString34(value: Double): DoubleOrString34 = value.unsafeCast<DoubleOrString34>()
+inline fun DoubleOrString34(value: String): DoubleOrString34 = value.unsafeCast<DoubleOrString34>()
+
+/**
+ * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
+ */
+external interface DoubleOrStringOrArrayDoubleOrString34
+
+inline fun DoubleOrStringOrArrayDoubleOrString34(value: Double): DoubleOrStringOrArrayDoubleOrString34 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString34>()
+inline fun DoubleOrStringOrArrayDoubleOrString34(value: String): DoubleOrStringOrArrayDoubleOrString34 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString34>()
+inline fun DoubleOrStringOrArrayDoubleOrString34(value: Array<DoubleOrString34>): DoubleOrStringOrArrayDoubleOrString34 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString34>()
+
+/**
  * 上游联合类型：`SortState` | `array<ref:SortState>`。
  */
 external interface SortStateOrArraySortState7
@@ -793,10 +790,10 @@ inline fun SortStateOrArraySortState7(value: Array<SortState>): SortStateOrArray
 /**
  * 上游联合类型：`DataSource` | `CachedDataSource`。
  */
-external interface DataSourceOrCachedDataSource3
+external interface DataSourceBaseOrCachedDataSource3
 
-inline fun DataSourceOrCachedDataSource3(value: DataSource): DataSourceOrCachedDataSource3 = value.unsafeCast<DataSourceOrCachedDataSource3>()
-inline fun DataSourceOrCachedDataSource3(value: CachedDataSource): DataSourceOrCachedDataSource3 = value.unsafeCast<DataSourceOrCachedDataSource3>()
+inline fun DataSourceBaseOrCachedDataSource3(value: DataSourceBase): DataSourceBaseOrCachedDataSource3 = value.unsafeCast<DataSourceBaseOrCachedDataSource3>()
+inline fun DataSourceBaseOrCachedDataSource3(value: CachedDataSource): DataSourceBaseOrCachedDataSource3 = value.unsafeCast<DataSourceBaseOrCachedDataSource3>()
 
 /**
  * 上游联合类型：`boolean` | `number`。
@@ -823,46 +820,62 @@ inline fun ArrayJsAnyOrRecordStringArrayJsAny6(value: Array<JsAny>): ArrayJsAnyO
 inline fun ArrayJsAnyOrRecordStringArrayJsAny6(value: Record<String, Array<JsAny>>): ArrayJsAnyOrRecordStringArrayJsAny6 = value.unsafeCast<ArrayJsAnyOrRecordStringArrayJsAny6>()
 
 /**
- * 上游联合类型：`number` | `auto`。
+ * 上游联合类型：`IRowDimension` | `string`。
  */
-external interface DoubleOrString31
+external interface IRowDimensionOrString2
 
-inline fun DoubleOrString31(value: Double): DoubleOrString31 = value.unsafeCast<DoubleOrString31>()
-inline fun DoubleOrString31(value: String): DoubleOrString31 = value.unsafeCast<DoubleOrString31>()
+inline fun IRowDimensionOrString2(value: IRowDimension): IRowDimensionOrString2 = value.unsafeCast<IRowDimensionOrString2>()
+inline fun IRowDimensionOrString2(value: String): IRowDimensionOrString2 = value.unsafeCast<IRowDimensionOrString2>()
+
+/**
+ * 上游联合类型：`IIndicator` | `string`。
+ */
+external interface IIndicatorOrString
+
+inline fun IIndicatorOrString(value: IIndicator): IIndicatorOrString = value.unsafeCast<IIndicatorOrString>()
+inline fun IIndicatorOrString(value: String): IIndicatorOrString = value.unsafeCast<IIndicatorOrString>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString32
+external interface DoubleOrString35
 
-inline fun DoubleOrString32(value: Double): DoubleOrString32 = value.unsafeCast<DoubleOrString32>()
-inline fun DoubleOrString32(value: String): DoubleOrString32 = value.unsafeCast<DoubleOrString32>()
+inline fun DoubleOrString35(value: Double): DoubleOrString35 = value.unsafeCast<DoubleOrString35>()
+inline fun DoubleOrString35(value: String): DoubleOrString35 = value.unsafeCast<DoubleOrString35>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString36
+
+inline fun DoubleOrString36(value: Double): DoubleOrString36 = value.unsafeCast<DoubleOrString36>()
+inline fun DoubleOrString36(value: String): DoubleOrString36 = value.unsafeCast<DoubleOrString36>()
 
 /**
  * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
  */
-external interface DoubleOrStringOrArrayDoubleOrString32
+external interface DoubleOrStringOrArrayDoubleOrString36
 
-inline fun DoubleOrStringOrArrayDoubleOrString32(value: Double): DoubleOrStringOrArrayDoubleOrString32 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString32>()
-inline fun DoubleOrStringOrArrayDoubleOrString32(value: String): DoubleOrStringOrArrayDoubleOrString32 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString32>()
-inline fun DoubleOrStringOrArrayDoubleOrString32(value: Array<DoubleOrString32>): DoubleOrStringOrArrayDoubleOrString32 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString32>()
+inline fun DoubleOrStringOrArrayDoubleOrString36(value: Double): DoubleOrStringOrArrayDoubleOrString36 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString36>()
+inline fun DoubleOrStringOrArrayDoubleOrString36(value: String): DoubleOrStringOrArrayDoubleOrString36 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString36>()
+inline fun DoubleOrStringOrArrayDoubleOrString36(value: Array<DoubleOrString36>): DoubleOrStringOrArrayDoubleOrString36 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString36>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString33
+external interface DoubleOrString37
 
-inline fun DoubleOrString33(value: Double): DoubleOrString33 = value.unsafeCast<DoubleOrString33>()
-inline fun DoubleOrString33(value: String): DoubleOrString33 = value.unsafeCast<DoubleOrString33>()
+inline fun DoubleOrString37(value: Double): DoubleOrString37 = value.unsafeCast<DoubleOrString37>()
+inline fun DoubleOrString37(value: String): DoubleOrString37 = value.unsafeCast<DoubleOrString37>()
 
 /**
  * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
  */
-external interface DoubleOrStringOrArrayDoubleOrString33
+external interface DoubleOrStringOrArrayDoubleOrString37
 
-inline fun DoubleOrStringOrArrayDoubleOrString33(value: Double): DoubleOrStringOrArrayDoubleOrString33 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString33>()
-inline fun DoubleOrStringOrArrayDoubleOrString33(value: String): DoubleOrStringOrArrayDoubleOrString33 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString33>()
-inline fun DoubleOrStringOrArrayDoubleOrString33(value: Array<DoubleOrString33>): DoubleOrStringOrArrayDoubleOrString33 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString33>()
+inline fun DoubleOrStringOrArrayDoubleOrString37(value: Double): DoubleOrStringOrArrayDoubleOrString37 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString37>()
+inline fun DoubleOrStringOrArrayDoubleOrString37(value: String): DoubleOrStringOrArrayDoubleOrString37 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString37>()
+inline fun DoubleOrStringOrArrayDoubleOrString37(value: Array<DoubleOrString37>): DoubleOrStringOrArrayDoubleOrString37 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString37>()
 
 /**
  * 上游联合类型：`SortState` | `array<ref:SortState>`。
@@ -875,10 +888,10 @@ inline fun SortStateOrArraySortState8(value: Array<SortState>): SortStateOrArray
 /**
  * 上游联合类型：`DataSource` | `CachedDataSource`。
  */
-external interface DataSourceOrCachedDataSource4
+external interface DataSourceBaseOrCachedDataSource4
 
-inline fun DataSourceOrCachedDataSource4(value: DataSource): DataSourceOrCachedDataSource4 = value.unsafeCast<DataSourceOrCachedDataSource4>()
-inline fun DataSourceOrCachedDataSource4(value: CachedDataSource): DataSourceOrCachedDataSource4 = value.unsafeCast<DataSourceOrCachedDataSource4>()
+inline fun DataSourceBaseOrCachedDataSource4(value: DataSourceBase): DataSourceBaseOrCachedDataSource4 = value.unsafeCast<DataSourceBaseOrCachedDataSource4>()
+inline fun DataSourceBaseOrCachedDataSource4(value: CachedDataSource): DataSourceBaseOrCachedDataSource4 = value.unsafeCast<DataSourceBaseOrCachedDataSource4>()
 
 /**
  * 上游联合类型：`boolean` | `number`。
@@ -897,21 +910,37 @@ inline fun DiscreteTableLegendOrContinueTableLegend4(value: DiscreteTableLegend)
 inline fun DiscreteTableLegendOrContinueTableLegend4(value: ContinueTableLegend): DiscreteTableLegendOrContinueTableLegend4 = value.unsafeCast<DiscreteTableLegendOrContinueTableLegend4>()
 
 /**
+ * 上游联合类型：`IRowDimension` | `string`。
+ */
+external interface IRowDimensionOrString3
+
+inline fun IRowDimensionOrString3(value: IRowDimension): IRowDimensionOrString3 = value.unsafeCast<IRowDimensionOrString3>()
+inline fun IRowDimensionOrString3(value: String): IRowDimensionOrString3 = value.unsafeCast<IRowDimensionOrString3>()
+
+/**
+ * 上游联合类型：`IIndicator` | `string`。
+ */
+external interface IIndicatorOrString2
+
+inline fun IIndicatorOrString2(value: IIndicator): IIndicatorOrString2 = value.unsafeCast<IIndicatorOrString2>()
+inline fun IIndicatorOrString2(value: String): IIndicatorOrString2 = value.unsafeCast<IIndicatorOrString2>()
+
+/**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString34
+external interface DoubleOrString38
 
-inline fun DoubleOrString34(value: Double): DoubleOrString34 = value.unsafeCast<DoubleOrString34>()
-inline fun DoubleOrString34(value: String): DoubleOrString34 = value.unsafeCast<DoubleOrString34>()
+inline fun DoubleOrString38(value: Double): DoubleOrString38 = value.unsafeCast<DoubleOrString38>()
+inline fun DoubleOrString38(value: String): DoubleOrString38 = value.unsafeCast<DoubleOrString38>()
 
 /**
  * 上游联合类型：`number` | `string` | `(…) => …`。
  */
-external interface DoubleOrStringOrStringDoubleOrString34
+external interface DoubleOrStringOrStringDoubleOrString38
 
-inline fun DoubleOrStringOrStringDoubleOrString34(value: Double): DoubleOrStringOrStringDoubleOrString34 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString34>()
-inline fun DoubleOrStringOrStringDoubleOrString34(value: String): DoubleOrStringOrStringDoubleOrString34 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString34>()
-inline fun DoubleOrStringOrStringDoubleOrString34(noinline value: (String) -> DoubleOrString34): DoubleOrStringOrStringDoubleOrString34 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString34>()
+inline fun DoubleOrStringOrStringDoubleOrString38(value: Double): DoubleOrStringOrStringDoubleOrString38 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString38>()
+inline fun DoubleOrStringOrStringDoubleOrString38(value: String): DoubleOrStringOrStringDoubleOrString38 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString38>()
+inline fun DoubleOrStringOrStringDoubleOrString38(noinline value: (String) -> DoubleOrString38): DoubleOrStringOrStringDoubleOrString38 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString38>()
 
 /**
  * 上游联合类型：`number` | `(…) => …`。
@@ -948,19 +977,19 @@ inline fun StringOrStringString2(noinline value: (String) -> String): StringOrSt
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString35
+external interface DoubleOrString39
 
-inline fun DoubleOrString35(value: Double): DoubleOrString35 = value.unsafeCast<DoubleOrString35>()
-inline fun DoubleOrString35(value: String): DoubleOrString35 = value.unsafeCast<DoubleOrString35>()
+inline fun DoubleOrString39(value: Double): DoubleOrString39 = value.unsafeCast<DoubleOrString39>()
+inline fun DoubleOrString39(value: String): DoubleOrString39 = value.unsafeCast<DoubleOrString39>()
 
 /**
  * 上游联合类型：`number` | `string` | `(…) => …`。
  */
-external interface DoubleOrStringOrStringDoubleOrString35
+external interface DoubleOrStringOrStringDoubleOrString39
 
-inline fun DoubleOrStringOrStringDoubleOrString35(value: Double): DoubleOrStringOrStringDoubleOrString35 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString35>()
-inline fun DoubleOrStringOrStringDoubleOrString35(value: String): DoubleOrStringOrStringDoubleOrString35 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString35>()
-inline fun DoubleOrStringOrStringDoubleOrString35(noinline value: (String) -> DoubleOrString35): DoubleOrStringOrStringDoubleOrString35 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString35>()
+inline fun DoubleOrStringOrStringDoubleOrString39(value: Double): DoubleOrStringOrStringDoubleOrString39 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString39>()
+inline fun DoubleOrStringOrStringDoubleOrString39(value: String): DoubleOrStringOrStringDoubleOrString39 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString39>()
+inline fun DoubleOrStringOrStringDoubleOrString39(noinline value: (String) -> DoubleOrString39): DoubleOrStringOrStringDoubleOrString39 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString39>()
 
 /**
  * 上游联合类型：`string` | `(…) => …`。
@@ -985,56 +1014,6 @@ external interface StringOrStringString5
 
 inline fun StringOrStringString5(value: String): StringOrStringString5 = value.unsafeCast<StringOrStringString5>()
 inline fun StringOrStringString5(noinline value: (String) -> String): StringOrStringString5 = value.unsafeCast<StringOrStringString5>()
-
-/**
- * 上游联合类型：`number` | `string`。
- */
-external interface DoubleOrString36
-
-inline fun DoubleOrString36(value: Double): DoubleOrString36 = value.unsafeCast<DoubleOrString36>()
-inline fun DoubleOrString36(value: String): DoubleOrString36 = value.unsafeCast<DoubleOrString36>()
-
-/**
- * 上游联合类型：`number` | `string` | `(…) => …`。
- */
-external interface DoubleOrStringOrStringDoubleOrString36
-
-inline fun DoubleOrStringOrStringDoubleOrString36(value: Double): DoubleOrStringOrStringDoubleOrString36 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString36>()
-inline fun DoubleOrStringOrStringDoubleOrString36(value: String): DoubleOrStringOrStringDoubleOrString36 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString36>()
-inline fun DoubleOrStringOrStringDoubleOrString36(noinline value: (String) -> DoubleOrString36): DoubleOrStringOrStringDoubleOrString36 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString36>()
-
-/**
- * 上游联合类型：`number` | `string`。
- */
-external interface DoubleOrString37
-
-inline fun DoubleOrString37(value: Double): DoubleOrString37 = value.unsafeCast<DoubleOrString37>()
-inline fun DoubleOrString37(value: String): DoubleOrString37 = value.unsafeCast<DoubleOrString37>()
-
-/**
- * 上游联合类型：`number` | `string` | `(…) => …`。
- */
-external interface DoubleOrStringOrStringDoubleOrString37
-
-inline fun DoubleOrStringOrStringDoubleOrString37(value: Double): DoubleOrStringOrStringDoubleOrString37 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString37>()
-inline fun DoubleOrStringOrStringDoubleOrString37(value: String): DoubleOrStringOrStringDoubleOrString37 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString37>()
-inline fun DoubleOrStringOrStringDoubleOrString37(noinline value: (String) -> DoubleOrString37): DoubleOrStringOrStringDoubleOrString37 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString37>()
-
-/**
- * 上游联合类型：`number` | `string`。
- */
-external interface DoubleOrString38
-
-inline fun DoubleOrString38(value: Double): DoubleOrString38 = value.unsafeCast<DoubleOrString38>()
-inline fun DoubleOrString38(value: String): DoubleOrString38 = value.unsafeCast<DoubleOrString38>()
-
-/**
- * 上游联合类型：`number` | `string`。
- */
-external interface DoubleOrString39
-
-inline fun DoubleOrString39(value: Double): DoubleOrString39 = value.unsafeCast<DoubleOrString39>()
-inline fun DoubleOrString39(value: String): DoubleOrString39 = value.unsafeCast<DoubleOrString39>()
 
 /**
  * 上游联合类型：`number` | `string`。
@@ -1071,14 +1050,6 @@ inline fun DoubleOrStringOrStringDoubleOrString41(value: String): DoubleOrString
 inline fun DoubleOrStringOrStringDoubleOrString41(noinline value: (String) -> DoubleOrString41): DoubleOrStringOrStringDoubleOrString41 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString41>()
 
 /**
- * 上游联合类型：`string` | `(…) => …`。
- */
-external interface StringOrStringString6
-
-inline fun StringOrStringString6(value: String): StringOrStringString6 = value.unsafeCast<StringOrStringString6>()
-inline fun StringOrStringString6(noinline value: (String) -> String): StringOrStringString6 = value.unsafeCast<StringOrStringString6>()
-
-/**
  * 上游联合类型：`number` | `string`。
  */
 external interface DoubleOrString42
@@ -1087,38 +1058,12 @@ inline fun DoubleOrString42(value: Double): DoubleOrString42 = value.unsafeCast<
 inline fun DoubleOrString42(value: String): DoubleOrString42 = value.unsafeCast<DoubleOrString42>()
 
 /**
- * 上游联合类型：`number` | `string` | `(…) => …`。
- */
-external interface DoubleOrStringOrStringDoubleOrString42
-
-inline fun DoubleOrStringOrStringDoubleOrString42(value: Double): DoubleOrStringOrStringDoubleOrString42 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString42>()
-inline fun DoubleOrStringOrStringDoubleOrString42(value: String): DoubleOrStringOrStringDoubleOrString42 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString42>()
-inline fun DoubleOrStringOrStringDoubleOrString42(noinline value: (String) -> DoubleOrString42): DoubleOrStringOrStringDoubleOrString42 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString42>()
-
-/**
  * 上游联合类型：`number` | `string`。
  */
 external interface DoubleOrString43
 
 inline fun DoubleOrString43(value: Double): DoubleOrString43 = value.unsafeCast<DoubleOrString43>()
 inline fun DoubleOrString43(value: String): DoubleOrString43 = value.unsafeCast<DoubleOrString43>()
-
-/**
- * 上游联合类型：`number` | `string` | `(…) => …`。
- */
-external interface DoubleOrStringOrStringDoubleOrString43
-
-inline fun DoubleOrStringOrStringDoubleOrString43(value: Double): DoubleOrStringOrStringDoubleOrString43 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString43>()
-inline fun DoubleOrStringOrStringDoubleOrString43(value: String): DoubleOrStringOrStringDoubleOrString43 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString43>()
-inline fun DoubleOrStringOrStringDoubleOrString43(noinline value: (String) -> DoubleOrString43): DoubleOrStringOrStringDoubleOrString43 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString43>()
-
-/**
- * 上游联合类型：`string` | `(…) => …`。
- */
-external interface StringOrStringString7
-
-inline fun StringOrStringString7(value: String): StringOrStringString7 = value.unsafeCast<StringOrStringString7>()
-inline fun StringOrStringString7(noinline value: (String) -> String): StringOrStringString7 = value.unsafeCast<StringOrStringString7>()
 
 /**
  * 上游联合类型：`number` | `string`。
@@ -1157,18 +1102,10 @@ inline fun DoubleOrStringOrStringDoubleOrString45(noinline value: (String) -> Do
 /**
  * 上游联合类型：`string` | `(…) => …`。
  */
-external interface StringOrStringString8
+external interface StringOrStringString6
 
-inline fun StringOrStringString8(value: String): StringOrStringString8 = value.unsafeCast<StringOrStringString8>()
-inline fun StringOrStringString8(noinline value: (String) -> String): StringOrStringString8 = value.unsafeCast<StringOrStringString8>()
-
-/**
- * 上游联合类型：`string` | `(…) => …`。
- */
-external interface StringOrStringString9
-
-inline fun StringOrStringString9(value: String): StringOrStringString9 = value.unsafeCast<StringOrStringString9>()
-inline fun StringOrStringString9(noinline value: (String) -> String): StringOrStringString9 = value.unsafeCast<StringOrStringString9>()
+inline fun StringOrStringString6(value: String): StringOrStringString6 = value.unsafeCast<StringOrStringString6>()
+inline fun StringOrStringString6(noinline value: (String) -> String): StringOrStringString6 = value.unsafeCast<StringOrStringString6>()
 
 /**
  * 上游联合类型：`number` | `string`。
@@ -1186,6 +1123,98 @@ external interface DoubleOrStringOrStringDoubleOrString46
 inline fun DoubleOrStringOrStringDoubleOrString46(value: Double): DoubleOrStringOrStringDoubleOrString46 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString46>()
 inline fun DoubleOrStringOrStringDoubleOrString46(value: String): DoubleOrStringOrStringDoubleOrString46 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString46>()
 inline fun DoubleOrStringOrStringDoubleOrString46(noinline value: (String) -> DoubleOrString46): DoubleOrStringOrStringDoubleOrString46 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString46>()
+
+/**
+ * 上游联合类型：`number` | `string`。
+ */
+external interface DoubleOrString47
+
+inline fun DoubleOrString47(value: Double): DoubleOrString47 = value.unsafeCast<DoubleOrString47>()
+inline fun DoubleOrString47(value: String): DoubleOrString47 = value.unsafeCast<DoubleOrString47>()
+
+/**
+ * 上游联合类型：`number` | `string` | `(…) => …`。
+ */
+external interface DoubleOrStringOrStringDoubleOrString47
+
+inline fun DoubleOrStringOrStringDoubleOrString47(value: Double): DoubleOrStringOrStringDoubleOrString47 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString47>()
+inline fun DoubleOrStringOrStringDoubleOrString47(value: String): DoubleOrStringOrStringDoubleOrString47 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString47>()
+inline fun DoubleOrStringOrStringDoubleOrString47(noinline value: (String) -> DoubleOrString47): DoubleOrStringOrStringDoubleOrString47 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString47>()
+
+/**
+ * 上游联合类型：`string` | `(…) => …`。
+ */
+external interface StringOrStringString7
+
+inline fun StringOrStringString7(value: String): StringOrStringString7 = value.unsafeCast<StringOrStringString7>()
+inline fun StringOrStringString7(noinline value: (String) -> String): StringOrStringString7 = value.unsafeCast<StringOrStringString7>()
+
+/**
+ * 上游联合类型：`number` | `string`。
+ */
+external interface DoubleOrString48
+
+inline fun DoubleOrString48(value: Double): DoubleOrString48 = value.unsafeCast<DoubleOrString48>()
+inline fun DoubleOrString48(value: String): DoubleOrString48 = value.unsafeCast<DoubleOrString48>()
+
+/**
+ * 上游联合类型：`number` | `string` | `(…) => …`。
+ */
+external interface DoubleOrStringOrStringDoubleOrString48
+
+inline fun DoubleOrStringOrStringDoubleOrString48(value: Double): DoubleOrStringOrStringDoubleOrString48 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString48>()
+inline fun DoubleOrStringOrStringDoubleOrString48(value: String): DoubleOrStringOrStringDoubleOrString48 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString48>()
+inline fun DoubleOrStringOrStringDoubleOrString48(noinline value: (String) -> DoubleOrString48): DoubleOrStringOrStringDoubleOrString48 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString48>()
+
+/**
+ * 上游联合类型：`number` | `string`。
+ */
+external interface DoubleOrString49
+
+inline fun DoubleOrString49(value: Double): DoubleOrString49 = value.unsafeCast<DoubleOrString49>()
+inline fun DoubleOrString49(value: String): DoubleOrString49 = value.unsafeCast<DoubleOrString49>()
+
+/**
+ * 上游联合类型：`number` | `string` | `(…) => …`。
+ */
+external interface DoubleOrStringOrStringDoubleOrString49
+
+inline fun DoubleOrStringOrStringDoubleOrString49(value: Double): DoubleOrStringOrStringDoubleOrString49 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString49>()
+inline fun DoubleOrStringOrStringDoubleOrString49(value: String): DoubleOrStringOrStringDoubleOrString49 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString49>()
+inline fun DoubleOrStringOrStringDoubleOrString49(noinline value: (String) -> DoubleOrString49): DoubleOrStringOrStringDoubleOrString49 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString49>()
+
+/**
+ * 上游联合类型：`string` | `(…) => …`。
+ */
+external interface StringOrStringString8
+
+inline fun StringOrStringString8(value: String): StringOrStringString8 = value.unsafeCast<StringOrStringString8>()
+inline fun StringOrStringString8(noinline value: (String) -> String): StringOrStringString8 = value.unsafeCast<StringOrStringString8>()
+
+/**
+ * 上游联合类型：`string` | `(…) => …`。
+ */
+external interface StringOrStringString9
+
+inline fun StringOrStringString9(value: String): StringOrStringString9 = value.unsafeCast<StringOrStringString9>()
+inline fun StringOrStringString9(noinline value: (String) -> String): StringOrStringString9 = value.unsafeCast<StringOrStringString9>()
+
+/**
+ * 上游联合类型：`number` | `string`。
+ */
+external interface DoubleOrString50
+
+inline fun DoubleOrString50(value: Double): DoubleOrString50 = value.unsafeCast<DoubleOrString50>()
+inline fun DoubleOrString50(value: String): DoubleOrString50 = value.unsafeCast<DoubleOrString50>()
+
+/**
+ * 上游联合类型：`number` | `string` | `(…) => …`。
+ */
+external interface DoubleOrStringOrStringDoubleOrString50
+
+inline fun DoubleOrStringOrStringDoubleOrString50(value: Double): DoubleOrStringOrStringDoubleOrString50 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString50>()
+inline fun DoubleOrStringOrStringDoubleOrString50(value: String): DoubleOrStringOrStringDoubleOrString50 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString50>()
+inline fun DoubleOrStringOrStringDoubleOrString50(noinline value: (String) -> DoubleOrString50): DoubleOrStringOrStringDoubleOrString50 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString50>()
 
 /**
  * 上游联合类型：`string` | `(…) => …`。
@@ -1238,19 +1267,19 @@ inline fun StringOrStringString14(noinline value: (String) -> String): StringOrS
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble60
+external interface StringOrDouble78
 
-inline fun StringOrDouble60(value: String): StringOrDouble60 = value.unsafeCast<StringOrDouble60>()
-inline fun StringOrDouble60(value: Double): StringOrDouble60 = value.unsafeCast<StringOrDouble60>()
+inline fun StringOrDouble78(value: String): StringOrDouble78 = value.unsafeCast<StringOrDouble78>()
+inline fun StringOrDouble78(value: Double): StringOrDouble78 = value.unsafeCast<StringOrDouble78>()
 
 /**
  * 上游联合类型：`string` | `number` | `(…) => …`。
  */
-external interface StringOrDoubleOrStringStringOrDouble60
+external interface StringOrDoubleOrStringStringOrDouble78
 
-inline fun StringOrDoubleOrStringStringOrDouble60(value: String): StringOrDoubleOrStringStringOrDouble60 = value.unsafeCast<StringOrDoubleOrStringStringOrDouble60>()
-inline fun StringOrDoubleOrStringStringOrDouble60(value: Double): StringOrDoubleOrStringStringOrDouble60 = value.unsafeCast<StringOrDoubleOrStringStringOrDouble60>()
-inline fun StringOrDoubleOrStringStringOrDouble60(noinline value: (String) -> StringOrDouble60): StringOrDoubleOrStringStringOrDouble60 = value.unsafeCast<StringOrDoubleOrStringStringOrDouble60>()
+inline fun StringOrDoubleOrStringStringOrDouble78(value: String): StringOrDoubleOrStringStringOrDouble78 = value.unsafeCast<StringOrDoubleOrStringStringOrDouble78>()
+inline fun StringOrDoubleOrStringStringOrDouble78(value: Double): StringOrDoubleOrStringStringOrDouble78 = value.unsafeCast<StringOrDoubleOrStringStringOrDouble78>()
+inline fun StringOrDoubleOrStringStringOrDouble78(noinline value: (String) -> StringOrDouble78): StringOrDoubleOrStringStringOrDouble78 = value.unsafeCast<StringOrDoubleOrStringStringOrDouble78>()
 
 /**
  * 上游联合类型：`boolean` | `string`。
@@ -1263,44 +1292,44 @@ inline fun BooleanOrString15(value: String): BooleanOrString15 = value.unsafeCas
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString47
+external interface DoubleOrString51
 
-inline fun DoubleOrString47(value: Double): DoubleOrString47 = value.unsafeCast<DoubleOrString47>()
-inline fun DoubleOrString47(value: String): DoubleOrString47 = value.unsafeCast<DoubleOrString47>()
+inline fun DoubleOrString51(value: Double): DoubleOrString51 = value.unsafeCast<DoubleOrString51>()
+inline fun DoubleOrString51(value: String): DoubleOrString51 = value.unsafeCast<DoubleOrString51>()
 
 /**
  * 上游联合类型：`number` | `string` | `(…) => …`。
  */
-external interface DoubleOrStringOrStringDoubleOrString47
+external interface DoubleOrStringOrStringDoubleOrString51
 
-inline fun DoubleOrStringOrStringDoubleOrString47(value: Double): DoubleOrStringOrStringDoubleOrString47 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString47>()
-inline fun DoubleOrStringOrStringDoubleOrString47(value: String): DoubleOrStringOrStringDoubleOrString47 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString47>()
-inline fun DoubleOrStringOrStringDoubleOrString47(noinline value: (String) -> DoubleOrString47): DoubleOrStringOrStringDoubleOrString47 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString47>()
+inline fun DoubleOrStringOrStringDoubleOrString51(value: Double): DoubleOrStringOrStringDoubleOrString51 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString51>()
+inline fun DoubleOrStringOrStringDoubleOrString51(value: String): DoubleOrStringOrStringDoubleOrString51 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString51>()
+inline fun DoubleOrStringOrStringDoubleOrString51(noinline value: (String) -> DoubleOrString51): DoubleOrStringOrStringDoubleOrString51 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString51>()
 
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString48
+external interface DoubleOrString52
 
-inline fun DoubleOrString48(value: Double): DoubleOrString48 = value.unsafeCast<DoubleOrString48>()
-inline fun DoubleOrString48(value: String): DoubleOrString48 = value.unsafeCast<DoubleOrString48>()
+inline fun DoubleOrString52(value: Double): DoubleOrString52 = value.unsafeCast<DoubleOrString52>()
+inline fun DoubleOrString52(value: String): DoubleOrString52 = value.unsafeCast<DoubleOrString52>()
 
 /**
  * 上游联合类型：`number` | `string` | `(…) => …`。
  */
-external interface DoubleOrStringOrStringDoubleOrString48
+external interface DoubleOrStringOrStringDoubleOrString52
 
-inline fun DoubleOrStringOrStringDoubleOrString48(value: Double): DoubleOrStringOrStringDoubleOrString48 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString48>()
-inline fun DoubleOrStringOrStringDoubleOrString48(value: String): DoubleOrStringOrStringDoubleOrString48 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString48>()
-inline fun DoubleOrStringOrStringDoubleOrString48(noinline value: (String) -> DoubleOrString48): DoubleOrStringOrStringDoubleOrString48 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString48>()
+inline fun DoubleOrStringOrStringDoubleOrString52(value: Double): DoubleOrStringOrStringDoubleOrString52 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString52>()
+inline fun DoubleOrStringOrStringDoubleOrString52(value: String): DoubleOrStringOrStringDoubleOrString52 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString52>()
+inline fun DoubleOrStringOrStringDoubleOrString52(noinline value: (String) -> DoubleOrString52): DoubleOrStringOrStringDoubleOrString52 = value.unsafeCast<DoubleOrStringOrStringDoubleOrString52>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble61
+external interface StringOrDouble79
 
-inline fun StringOrDouble61(value: String): StringOrDouble61 = value.unsafeCast<StringOrDouble61>()
-inline fun StringOrDouble61(value: Double): StringOrDouble61 = value.unsafeCast<StringOrDouble61>()
+inline fun StringOrDouble79(value: String): StringOrDouble79 = value.unsafeCast<StringOrDouble79>()
+inline fun StringOrDouble79(value: Double): StringOrDouble79 = value.unsafeCast<StringOrDouble79>()
 
 /**
  * 上游联合类型：`IconFuncTypeEnum` | `string`。
@@ -1313,50 +1342,50 @@ inline fun IconFuncTypeEnumOrString(value: String): IconFuncTypeEnumOrString = v
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble55
+external interface DoubleOrArrayDouble82
 
-inline fun DoubleOrArrayDouble55(value: Double): DoubleOrArrayDouble55 = value.unsafeCast<DoubleOrArrayDouble55>()
-inline fun DoubleOrArrayDouble55(value: Array<Double>): DoubleOrArrayDouble55 = value.unsafeCast<DoubleOrArrayDouble55>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
-external interface StringOrDouble62
-
-inline fun StringOrDouble62(value: String): StringOrDouble62 = value.unsafeCast<StringOrDouble62>()
-inline fun StringOrDouble62(value: Double): StringOrDouble62 = value.unsafeCast<StringOrDouble62>()
+inline fun DoubleOrArrayDouble82(value: Double): DoubleOrArrayDouble82 = value.unsafeCast<DoubleOrArrayDouble82>()
+inline fun DoubleOrArrayDouble82(value: Array<Double>): DoubleOrArrayDouble82 = value.unsafeCast<DoubleOrArrayDouble82>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble63
+external interface StringOrDouble80
 
-inline fun StringOrDouble63(value: String): StringOrDouble63 = value.unsafeCast<StringOrDouble63>()
-inline fun StringOrDouble63(value: Double): StringOrDouble63 = value.unsafeCast<StringOrDouble63>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
-external interface StringOrDouble64
-
-inline fun StringOrDouble64(value: String): StringOrDouble64 = value.unsafeCast<StringOrDouble64>()
-inline fun StringOrDouble64(value: Double): StringOrDouble64 = value.unsafeCast<StringOrDouble64>()
+inline fun StringOrDouble80(value: String): StringOrDouble80 = value.unsafeCast<StringOrDouble80>()
+inline fun StringOrDouble80(value: Double): StringOrDouble80 = value.unsafeCast<StringOrDouble80>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble65
+external interface StringOrDouble81
 
-inline fun StringOrDouble65(value: String): StringOrDouble65 = value.unsafeCast<StringOrDouble65>()
-inline fun StringOrDouble65(value: Double): StringOrDouble65 = value.unsafeCast<StringOrDouble65>()
+inline fun StringOrDouble81(value: String): StringOrDouble81 = value.unsafeCast<StringOrDouble81>()
+inline fun StringOrDouble81(value: Double): StringOrDouble81 = value.unsafeCast<StringOrDouble81>()
+
+/**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble82
+
+inline fun StringOrDouble82(value: String): StringOrDouble82 = value.unsafeCast<StringOrDouble82>()
+inline fun StringOrDouble82(value: Double): StringOrDouble82 = value.unsafeCast<StringOrDouble82>()
+
+/**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble83
+
+inline fun StringOrDouble83(value: String): StringOrDouble83 = value.unsafeCast<StringOrDouble83>()
+inline fun StringOrDouble83(value: Double): StringOrDouble83 = value.unsafeCast<StringOrDouble83>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble56
+external interface DoubleOrArrayDouble83
 
-inline fun DoubleOrArrayDouble56(value: Double): DoubleOrArrayDouble56 = value.unsafeCast<DoubleOrArrayDouble56>()
-inline fun DoubleOrArrayDouble56(value: Array<Double>): DoubleOrArrayDouble56 = value.unsafeCast<DoubleOrArrayDouble56>()
+inline fun DoubleOrArrayDouble83(value: Double): DoubleOrArrayDouble83 = value.unsafeCast<DoubleOrArrayDouble83>()
+inline fun DoubleOrArrayDouble83(value: Array<Double>): DoubleOrArrayDouble83 = value.unsafeCast<DoubleOrArrayDouble83>()
 
 /**
  * 上游联合类型：`array<ref:number>` | `array<array<ref:number>>`。
@@ -1369,10 +1398,10 @@ inline fun ArrayDoubleOrArrayArrayDouble2(value: Array<Array<Double>>): ArrayDou
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble57
+external interface DoubleOrArrayDouble84
 
-inline fun DoubleOrArrayDouble57(value: Double): DoubleOrArrayDouble57 = value.unsafeCast<DoubleOrArrayDouble57>()
-inline fun DoubleOrArrayDouble57(value: Array<Double>): DoubleOrArrayDouble57 = value.unsafeCast<DoubleOrArrayDouble57>()
+inline fun DoubleOrArrayDouble84(value: Double): DoubleOrArrayDouble84 = value.unsafeCast<DoubleOrArrayDouble84>()
+inline fun DoubleOrArrayDouble84(value: Array<Double>): DoubleOrArrayDouble84 = value.unsafeCast<DoubleOrArrayDouble84>()
 
 /**
  * 上游联合类型：`void` | `boolean`。
@@ -1441,34 +1470,34 @@ inline fun ArrayStringOrString9(value: String): ArrayStringOrString9 = value.uns
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString49
+external interface DoubleOrString53
 
-inline fun DoubleOrString49(value: Double): DoubleOrString49 = value.unsafeCast<DoubleOrString49>()
-inline fun DoubleOrString49(value: String): DoubleOrString49 = value.unsafeCast<DoubleOrString49>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
-external interface StringOrDouble66
-
-inline fun StringOrDouble66(value: String): StringOrDouble66 = value.unsafeCast<StringOrDouble66>()
-inline fun StringOrDouble66(value: Double): StringOrDouble66 = value.unsafeCast<StringOrDouble66>()
+inline fun DoubleOrString53(value: Double): DoubleOrString53 = value.unsafeCast<DoubleOrString53>()
+inline fun DoubleOrString53(value: String): DoubleOrString53 = value.unsafeCast<DoubleOrString53>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble67
+external interface StringOrDouble84
 
-inline fun StringOrDouble67(value: String): StringOrDouble67 = value.unsafeCast<StringOrDouble67>()
-inline fun StringOrDouble67(value: Double): StringOrDouble67 = value.unsafeCast<StringOrDouble67>()
+inline fun StringOrDouble84(value: String): StringOrDouble84 = value.unsafeCast<StringOrDouble84>()
+inline fun StringOrDouble84(value: Double): StringOrDouble84 = value.unsafeCast<StringOrDouble84>()
+
+/**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble85
+
+inline fun StringOrDouble85(value: String): StringOrDouble85 = value.unsafeCast<StringOrDouble85>()
+inline fun StringOrDouble85(value: Double): StringOrDouble85 = value.unsafeCast<StringOrDouble85>()
 
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString50
+external interface DoubleOrString54
 
-inline fun DoubleOrString50(value: Double): DoubleOrString50 = value.unsafeCast<DoubleOrString50>()
-inline fun DoubleOrString50(value: String): DoubleOrString50 = value.unsafeCast<DoubleOrString50>()
+inline fun DoubleOrString54(value: Double): DoubleOrString54 = value.unsafeCast<DoubleOrString54>()
+inline fun DoubleOrString54(value: String): DoubleOrString54 = value.unsafeCast<DoubleOrString54>()
 
 /**
  * 上游联合类型：`string` | `{ … }`。
@@ -1513,10 +1542,10 @@ inline fun RectOrRectProps2(value: RectProps): RectOrRectProps2 = value.unsafeCa
 /**
  * 上游联合类型：`number` | `dependOnNear`。
  */
-external interface DoubleOrString51
+external interface DoubleOrString55
 
-inline fun DoubleOrString51(value: Double): DoubleOrString51 = value.unsafeCast<DoubleOrString51>()
-inline fun DoubleOrString51(value: String): DoubleOrString51 = value.unsafeCast<DoubleOrString51>()
+inline fun DoubleOrString55(value: Double): DoubleOrString55 = value.unsafeCast<DoubleOrString55>()
+inline fun DoubleOrString55(value: String): DoubleOrString55 = value.unsafeCast<DoubleOrString55>()
 
 /**
  * 上游联合类型：`ITextStyleOption` | `(…) => …`。
@@ -1568,23 +1597,23 @@ external interface ColumnSeriesNumberIcon
 inline fun ColumnSeriesNumberIcon(value: String): ColumnSeriesNumberIcon = value.unsafeCast<ColumnSeriesNumberIcon>()
 inline fun ColumnSeriesNumberIcon(value: ColumnIconOption): ColumnSeriesNumberIcon = value.unsafeCast<ColumnSeriesNumberIcon>()
 inline fun ColumnSeriesNumberIcon(value: Array<StringOrColumnIconOption4>): ColumnSeriesNumberIcon = value.unsafeCast<ColumnSeriesNumberIcon>()
-inline fun ColumnSeriesNumberIcon(noinline value: (CellInfo) -> StringOrColumnIconOptionOrArrayStringOrColumnIconOption5?): ColumnSeriesNumberIcon = value.unsafeCast<ColumnSeriesNumberIcon>()
+inline fun ColumnSeriesNumberIcon(noinline value: (CellInfoBase) -> StringOrColumnIconOptionOrArrayStringOrColumnIconOption5?): ColumnSeriesNumberIcon = value.unsafeCast<ColumnSeriesNumberIcon>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble58
+external interface DoubleOrArrayDouble85
 
-inline fun DoubleOrArrayDouble58(value: Double): DoubleOrArrayDouble58 = value.unsafeCast<DoubleOrArrayDouble58>()
-inline fun DoubleOrArrayDouble58(value: Array<Double>): DoubleOrArrayDouble58 = value.unsafeCast<DoubleOrArrayDouble58>()
+inline fun DoubleOrArrayDouble85(value: Double): DoubleOrArrayDouble85 = value.unsafeCast<DoubleOrArrayDouble85>()
+inline fun DoubleOrArrayDouble85(value: Array<Double>): DoubleOrArrayDouble85 = value.unsafeCast<DoubleOrArrayDouble85>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble68
+external interface StringOrDouble86
 
-inline fun StringOrDouble68(value: String): StringOrDouble68 = value.unsafeCast<StringOrDouble68>()
-inline fun StringOrDouble68(value: Double): StringOrDouble68 = value.unsafeCast<StringOrDouble68>()
+inline fun StringOrDouble86(value: String): StringOrDouble86 = value.unsafeCast<StringOrDouble86>()
+inline fun StringOrDouble86(value: Double): StringOrDouble86 = value.unsafeCast<StringOrDouble86>()
 
 /**
  * 上游联合类型：`array<ref:IHeaderTreeDefine>` | `true`。
@@ -1595,12 +1624,20 @@ inline fun ArrayIHeaderTreeDefineOrBoolean(value: Array<IHeaderTreeDefine>): Arr
 inline fun ArrayIHeaderTreeDefineOrBoolean(value: Boolean): ArrayIHeaderTreeDefineOrBoolean = value.unsafeCast<ArrayIHeaderTreeDefineOrBoolean>()
 
 /**
+ * 上游联合类型：`IRowDimension` | `string`。
+ */
+external interface IRowDimensionOrString4
+
+inline fun IRowDimensionOrString4(value: IRowDimension): IRowDimensionOrString4 = value.unsafeCast<IRowDimensionOrString4>()
+inline fun IRowDimensionOrString4(value: String): IRowDimensionOrString4 = value.unsafeCast<IRowDimensionOrString4>()
+
+/**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble69
+external interface StringOrDouble87
 
-inline fun StringOrDouble69(value: String): StringOrDouble69 = value.unsafeCast<StringOrDouble69>()
-inline fun StringOrDouble69(value: Double): StringOrDouble69 = value.unsafeCast<StringOrDouble69>()
+inline fun StringOrDouble87(value: String): StringOrDouble87 = value.unsafeCast<StringOrDouble87>()
+inline fun StringOrDouble87(value: Double): StringOrDouble87 = value.unsafeCast<StringOrDouble87>()
 
 /**
  * 上游联合类型：`array<ref:IHeaderTreeDefine>` | `(…) => …`。
@@ -1613,26 +1650,26 @@ inline fun ArrayIHeaderTreeDefineOrArrayIExtensionRowDefineRowTreeOptionsArrayIH
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble70
+external interface StringOrDouble88
 
-inline fun StringOrDouble70(value: String): StringOrDouble70 = value.unsafeCast<StringOrDouble70>()
-inline fun StringOrDouble70(value: Double): StringOrDouble70 = value.unsafeCast<StringOrDouble70>()
+inline fun StringOrDouble88(value: String): StringOrDouble88 = value.unsafeCast<StringOrDouble88>()
+inline fun StringOrDouble88(value: Double): StringOrDouble88 = value.unsafeCast<StringOrDouble88>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString52
+external interface DoubleOrString56
 
-inline fun DoubleOrString52(value: Double): DoubleOrString52 = value.unsafeCast<DoubleOrString52>()
-inline fun DoubleOrString52(value: String): DoubleOrString52 = value.unsafeCast<DoubleOrString52>()
+inline fun DoubleOrString56(value: Double): DoubleOrString56 = value.unsafeCast<DoubleOrString56>()
+inline fun DoubleOrString56(value: String): DoubleOrString56 = value.unsafeCast<DoubleOrString56>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble71
+external interface StringOrDouble89
 
-inline fun StringOrDouble71(value: String): StringOrDouble71 = value.unsafeCast<StringOrDouble71>()
-inline fun StringOrDouble71(value: Double): StringOrDouble71 = value.unsafeCast<StringOrDouble71>()
+inline fun StringOrDouble89(value: String): StringOrDouble89 = value.unsafeCast<StringOrDouble89>()
+inline fun StringOrDouble89(value: Double): StringOrDouble89 = value.unsafeCast<StringOrDouble89>()
 
 /**
  * 上游联合类型：`ITextStyleOption` | `(…) => …`。
@@ -1696,46 +1733,46 @@ inline fun StringOrColumnIconOptionOrArrayStringOrColumnIconOption8(value: Array
  * 上游联合类型：`string` | `ColumnIconOption` | `array<union(ref:ColumnIconOption|ref:string)>` | `(…) =>
  * …`。
  */
-external interface IRowSeriesNumberIcon
+external interface IRowSeriesNumberBaseIcon
 
-inline fun IRowSeriesNumberIcon(value: String): IRowSeriesNumberIcon = value.unsafeCast<IRowSeriesNumberIcon>()
-inline fun IRowSeriesNumberIcon(value: ColumnIconOption): IRowSeriesNumberIcon = value.unsafeCast<IRowSeriesNumberIcon>()
-inline fun IRowSeriesNumberIcon(value: Array<StringOrColumnIconOption7>): IRowSeriesNumberIcon = value.unsafeCast<IRowSeriesNumberIcon>()
-inline fun IRowSeriesNumberIcon(noinline value: (CellInfo) -> StringOrColumnIconOptionOrArrayStringOrColumnIconOption8?): IRowSeriesNumberIcon = value.unsafeCast<IRowSeriesNumberIcon>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
-external interface DoubleOrString53
-
-inline fun DoubleOrString53(value: Double): DoubleOrString53 = value.unsafeCast<DoubleOrString53>()
-inline fun DoubleOrString53(value: String): DoubleOrString53 = value.unsafeCast<DoubleOrString53>()
-
-/**
- * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
- */
-external interface DoubleOrStringOrArrayDoubleOrString53
-
-inline fun DoubleOrStringOrArrayDoubleOrString53(value: Double): DoubleOrStringOrArrayDoubleOrString53 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString53>()
-inline fun DoubleOrStringOrArrayDoubleOrString53(value: String): DoubleOrStringOrArrayDoubleOrString53 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString53>()
-inline fun DoubleOrStringOrArrayDoubleOrString53(value: Array<DoubleOrString53>): DoubleOrStringOrArrayDoubleOrString53 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString53>()
+inline fun IRowSeriesNumberBaseIcon(value: String): IRowSeriesNumberBaseIcon = value.unsafeCast<IRowSeriesNumberBaseIcon>()
+inline fun IRowSeriesNumberBaseIcon(value: ColumnIconOption): IRowSeriesNumberBaseIcon = value.unsafeCast<IRowSeriesNumberBaseIcon>()
+inline fun IRowSeriesNumberBaseIcon(value: Array<StringOrColumnIconOption7>): IRowSeriesNumberBaseIcon = value.unsafeCast<IRowSeriesNumberBaseIcon>()
+inline fun IRowSeriesNumberBaseIcon(noinline value: (CellInfoBase) -> StringOrColumnIconOptionOrArrayStringOrColumnIconOption8?): IRowSeriesNumberBaseIcon = value.unsafeCast<IRowSeriesNumberBaseIcon>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString54
+external interface DoubleOrString57
 
-inline fun DoubleOrString54(value: Double): DoubleOrString54 = value.unsafeCast<DoubleOrString54>()
-inline fun DoubleOrString54(value: String): DoubleOrString54 = value.unsafeCast<DoubleOrString54>()
+inline fun DoubleOrString57(value: Double): DoubleOrString57 = value.unsafeCast<DoubleOrString57>()
+inline fun DoubleOrString57(value: String): DoubleOrString57 = value.unsafeCast<DoubleOrString57>()
 
 /**
  * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
  */
-external interface DoubleOrStringOrArrayDoubleOrString54
+external interface DoubleOrStringOrArrayDoubleOrString57
 
-inline fun DoubleOrStringOrArrayDoubleOrString54(value: Double): DoubleOrStringOrArrayDoubleOrString54 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString54>()
-inline fun DoubleOrStringOrArrayDoubleOrString54(value: String): DoubleOrStringOrArrayDoubleOrString54 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString54>()
-inline fun DoubleOrStringOrArrayDoubleOrString54(value: Array<DoubleOrString54>): DoubleOrStringOrArrayDoubleOrString54 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString54>()
+inline fun DoubleOrStringOrArrayDoubleOrString57(value: Double): DoubleOrStringOrArrayDoubleOrString57 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString57>()
+inline fun DoubleOrStringOrArrayDoubleOrString57(value: String): DoubleOrStringOrArrayDoubleOrString57 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString57>()
+inline fun DoubleOrStringOrArrayDoubleOrString57(value: Array<DoubleOrString57>): DoubleOrStringOrArrayDoubleOrString57 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString57>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString58
+
+inline fun DoubleOrString58(value: Double): DoubleOrString58 = value.unsafeCast<DoubleOrString58>()
+inline fun DoubleOrString58(value: String): DoubleOrString58 = value.unsafeCast<DoubleOrString58>()
+
+/**
+ * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
+ */
+external interface DoubleOrStringOrArrayDoubleOrString58
+
+inline fun DoubleOrStringOrArrayDoubleOrString58(value: Double): DoubleOrStringOrArrayDoubleOrString58 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString58>()
+inline fun DoubleOrStringOrArrayDoubleOrString58(value: String): DoubleOrStringOrArrayDoubleOrString58 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString58>()
+inline fun DoubleOrStringOrArrayDoubleOrString58(value: Array<DoubleOrString58>): DoubleOrStringOrArrayDoubleOrString58 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString58>()
 
 /**
  * 上游联合类型：`array<ref:MenuListItem>` | `(…) => …`。
@@ -1756,98 +1793,98 @@ inline fun TouchEventOrMouseEvent3(value: MouseEvent): TouchEventOrMouseEvent3 =
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString55
+external interface DoubleOrString59
 
-inline fun DoubleOrString55(value: Double): DoubleOrString55 = value.unsafeCast<DoubleOrString55>()
-inline fun DoubleOrString55(value: String): DoubleOrString55 = value.unsafeCast<DoubleOrString55>()
+inline fun DoubleOrString59(value: Double): DoubleOrString59 = value.unsafeCast<DoubleOrString59>()
+inline fun DoubleOrString59(value: String): DoubleOrString59 = value.unsafeCast<DoubleOrString59>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString56
+external interface DoubleOrString60
 
-inline fun DoubleOrString56(value: Double): DoubleOrString56 = value.unsafeCast<DoubleOrString56>()
-inline fun DoubleOrString56(value: String): DoubleOrString56 = value.unsafeCast<DoubleOrString56>()
+inline fun DoubleOrString60(value: Double): DoubleOrString60 = value.unsafeCast<DoubleOrString60>()
+inline fun DoubleOrString60(value: String): DoubleOrString60 = value.unsafeCast<DoubleOrString60>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble72
+external interface StringOrDouble90
 
-inline fun StringOrDouble72(value: String): StringOrDouble72 = value.unsafeCast<StringOrDouble72>()
-inline fun StringOrDouble72(value: Double): StringOrDouble72 = value.unsafeCast<StringOrDouble72>()
+inline fun StringOrDouble90(value: String): StringOrDouble90 = value.unsafeCast<StringOrDouble90>()
+inline fun StringOrDouble90(value: Double): StringOrDouble90 = value.unsafeCast<StringOrDouble90>()
 
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString57
+external interface DoubleOrString61
 
-inline fun DoubleOrString57(value: Double): DoubleOrString57 = value.unsafeCast<DoubleOrString57>()
-inline fun DoubleOrString57(value: String): DoubleOrString57 = value.unsafeCast<DoubleOrString57>()
+inline fun DoubleOrString61(value: Double): DoubleOrString61 = value.unsafeCast<DoubleOrString61>()
+inline fun DoubleOrString61(value: String): DoubleOrString61 = value.unsafeCast<DoubleOrString61>()
 
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString58
+external interface DoubleOrString62
 
-inline fun DoubleOrString58(value: Double): DoubleOrString58 = value.unsafeCast<DoubleOrString58>()
-inline fun DoubleOrString58(value: String): DoubleOrString58 = value.unsafeCast<DoubleOrString58>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
-external interface StringOrDouble73
-
-inline fun StringOrDouble73(value: String): StringOrDouble73 = value.unsafeCast<StringOrDouble73>()
-inline fun StringOrDouble73(value: Double): StringOrDouble73 = value.unsafeCast<StringOrDouble73>()
+inline fun DoubleOrString62(value: Double): DoubleOrString62 = value.unsafeCast<DoubleOrString62>()
+inline fun DoubleOrString62(value: String): DoubleOrString62 = value.unsafeCast<DoubleOrString62>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble74
+external interface StringOrDouble91
 
-inline fun StringOrDouble74(value: String): StringOrDouble74 = value.unsafeCast<StringOrDouble74>()
-inline fun StringOrDouble74(value: Double): StringOrDouble74 = value.unsafeCast<StringOrDouble74>()
+inline fun StringOrDouble91(value: String): StringOrDouble91 = value.unsafeCast<StringOrDouble91>()
+inline fun StringOrDouble91(value: Double): StringOrDouble91 = value.unsafeCast<StringOrDouble91>()
+
+/**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble92
+
+inline fun StringOrDouble92(value: String): StringOrDouble92 = value.unsafeCast<StringOrDouble92>()
+inline fun StringOrDouble92(value: Double): StringOrDouble92 = value.unsafeCast<StringOrDouble92>()
 
 /**
  * 上游联合类型：`CellRange` | `CellAddress`。
  */
-external interface CellRangeOrCellAddress8
+external interface CellRangeOrCellAddressBase8
 
-inline fun CellRangeOrCellAddress8(value: CellRange): CellRangeOrCellAddress8 = value.unsafeCast<CellRangeOrCellAddress8>()
-inline fun CellRangeOrCellAddress8(value: CellAddress): CellRangeOrCellAddress8 = value.unsafeCast<CellRangeOrCellAddress8>()
-
-/**
- * 上游联合类型：`CellRange` | `CellAddress`。
- */
-external interface CellRangeOrCellAddress9
-
-inline fun CellRangeOrCellAddress9(value: CellRange): CellRangeOrCellAddress9 = value.unsafeCast<CellRangeOrCellAddress9>()
-inline fun CellRangeOrCellAddress9(value: CellAddress): CellRangeOrCellAddress9 = value.unsafeCast<CellRangeOrCellAddress9>()
+inline fun CellRangeOrCellAddressBase8(value: CellRange): CellRangeOrCellAddressBase8 = value.unsafeCast<CellRangeOrCellAddressBase8>()
+inline fun CellRangeOrCellAddressBase8(value: CellAddressBase): CellRangeOrCellAddressBase8 = value.unsafeCast<CellRangeOrCellAddressBase8>()
 
 /**
  * 上游联合类型：`CellRange` | `CellAddress`。
  */
-external interface CellRangeOrCellAddress10
+external interface CellRangeOrCellAddressBase9
 
-inline fun CellRangeOrCellAddress10(value: CellRange): CellRangeOrCellAddress10 = value.unsafeCast<CellRangeOrCellAddress10>()
-inline fun CellRangeOrCellAddress10(value: CellAddress): CellRangeOrCellAddress10 = value.unsafeCast<CellRangeOrCellAddress10>()
+inline fun CellRangeOrCellAddressBase9(value: CellRange): CellRangeOrCellAddressBase9 = value.unsafeCast<CellRangeOrCellAddressBase9>()
+inline fun CellRangeOrCellAddressBase9(value: CellAddressBase): CellRangeOrCellAddressBase9 = value.unsafeCast<CellRangeOrCellAddressBase9>()
+
+/**
+ * 上游联合类型：`CellRange` | `CellAddress`。
+ */
+external interface CellRangeOrCellAddressBase10
+
+inline fun CellRangeOrCellAddressBase10(value: CellRange): CellRangeOrCellAddressBase10 = value.unsafeCast<CellRangeOrCellAddressBase10>()
+inline fun CellRangeOrCellAddressBase10(value: CellAddressBase): CellRangeOrCellAddressBase10 = value.unsafeCast<CellRangeOrCellAddressBase10>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble59
+external interface DoubleOrArrayDouble86
 
-inline fun DoubleOrArrayDouble59(value: Double): DoubleOrArrayDouble59 = value.unsafeCast<DoubleOrArrayDouble59>()
-inline fun DoubleOrArrayDouble59(value: Array<Double>): DoubleOrArrayDouble59 = value.unsafeCast<DoubleOrArrayDouble59>()
+inline fun DoubleOrArrayDouble86(value: Double): DoubleOrArrayDouble86 = value.unsafeCast<DoubleOrArrayDouble86>()
+inline fun DoubleOrArrayDouble86(value: Array<Double>): DoubleOrArrayDouble86 = value.unsafeCast<DoubleOrArrayDouble86>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble60
+external interface DoubleOrArrayDouble87
 
-inline fun DoubleOrArrayDouble60(value: Double): DoubleOrArrayDouble60 = value.unsafeCast<DoubleOrArrayDouble60>()
-inline fun DoubleOrArrayDouble60(value: Array<Double>): DoubleOrArrayDouble60 = value.unsafeCast<DoubleOrArrayDouble60>()
+inline fun DoubleOrArrayDouble87(value: Double): DoubleOrArrayDouble87 = value.unsafeCast<DoubleOrArrayDouble87>()
+inline fun DoubleOrArrayDouble87(value: Array<Double>): DoubleOrArrayDouble87 = value.unsafeCast<DoubleOrArrayDouble87>()
 
 /**
  * 上游联合类型：`HeaderData` | `SeriesNumberColumnData`。
@@ -1869,10 +1906,10 @@ inline fun ColumnDataOrIndicatorDataOrSeriesNumberColumnData3(value: SeriesNumbe
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble75
+external interface StringOrDouble93
 
-inline fun StringOrDouble75(value: String): StringOrDouble75 = value.unsafeCast<StringOrDouble75>()
-inline fun StringOrDouble75(value: Double): StringOrDouble75 = value.unsafeCast<StringOrDouble75>()
+inline fun StringOrDouble93(value: String): StringOrDouble93 = value.unsafeCast<StringOrDouble93>()
+inline fun StringOrDouble93(value: Double): StringOrDouble93 = value.unsafeCast<StringOrDouble93>()
 
 /**
  * 上游联合类型：`ITableAnimationOption` | `boolean`。
@@ -1901,42 +1938,42 @@ inline fun ITableAnimationOptionOrBoolean10(value: Boolean): ITableAnimationOpti
 /**
  * 上游联合类型：`array<ref:SortState>` | `SortState`。
  */
-external interface ArraySortStateOrSortState2
+external interface ArraySortStateOrSortState3
 
-inline fun ArraySortStateOrSortState2(value: Array<SortState>): ArraySortStateOrSortState2 = value.unsafeCast<ArraySortStateOrSortState2>()
-inline fun ArraySortStateOrSortState2(value: SortState): ArraySortStateOrSortState2 = value.unsafeCast<ArraySortStateOrSortState2>()
+inline fun ArraySortStateOrSortState3(value: Array<SortState>): ArraySortStateOrSortState3 = value.unsafeCast<ArraySortStateOrSortState3>()
+inline fun ArraySortStateOrSortState3(value: SortState): ArraySortStateOrSortState3 = value.unsafeCast<ArraySortStateOrSortState3>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble61
+external interface DoubleOrArrayDouble88
 
-inline fun DoubleOrArrayDouble61(value: Double): DoubleOrArrayDouble61 = value.unsafeCast<DoubleOrArrayDouble61>()
-inline fun DoubleOrArrayDouble61(value: Array<Double>): DoubleOrArrayDouble61 = value.unsafeCast<DoubleOrArrayDouble61>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
-external interface StringOrDouble76
-
-inline fun StringOrDouble76(value: String): StringOrDouble76 = value.unsafeCast<StringOrDouble76>()
-inline fun StringOrDouble76(value: Double): StringOrDouble76 = value.unsafeCast<StringOrDouble76>()
+inline fun DoubleOrArrayDouble88(value: Double): DoubleOrArrayDouble88 = value.unsafeCast<DoubleOrArrayDouble88>()
+inline fun DoubleOrArrayDouble88(value: Array<Double>): DoubleOrArrayDouble88 = value.unsafeCast<DoubleOrArrayDouble88>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble77
+external interface StringOrDouble94
 
-inline fun StringOrDouble77(value: String): StringOrDouble77 = value.unsafeCast<StringOrDouble77>()
-inline fun StringOrDouble77(value: Double): StringOrDouble77 = value.unsafeCast<StringOrDouble77>()
+inline fun StringOrDouble94(value: String): StringOrDouble94 = value.unsafeCast<StringOrDouble94>()
+inline fun StringOrDouble94(value: Double): StringOrDouble94 = value.unsafeCast<StringOrDouble94>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble78
+external interface StringOrDouble95
 
-inline fun StringOrDouble78(value: String): StringOrDouble78 = value.unsafeCast<StringOrDouble78>()
-inline fun StringOrDouble78(value: Double): StringOrDouble78 = value.unsafeCast<StringOrDouble78>()
+inline fun StringOrDouble95(value: String): StringOrDouble95 = value.unsafeCast<StringOrDouble95>()
+inline fun StringOrDouble95(value: Double): StringOrDouble95 = value.unsafeCast<StringOrDouble95>()
+
+/**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble96
+
+inline fun StringOrDouble96(value: String): StringOrDouble96 = value.unsafeCast<StringOrDouble96>()
+inline fun StringOrDouble96(value: Double): StringOrDouble96 = value.unsafeCast<StringOrDouble96>()
 
 /**
  * 上游联合类型：`Promise` | `array<array<ref:boolean>>`。
@@ -1949,42 +1986,42 @@ inline fun PromiseArrayArrayBooleanOrArrayArrayBoolean(value: Array<Array<Boolea
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble62
+external interface DoubleOrArrayDouble89
 
-inline fun DoubleOrArrayDouble62(value: Double): DoubleOrArrayDouble62 = value.unsafeCast<DoubleOrArrayDouble62>()
-inline fun DoubleOrArrayDouble62(value: Array<Double>): DoubleOrArrayDouble62 = value.unsafeCast<DoubleOrArrayDouble62>()
+inline fun DoubleOrArrayDouble89(value: Double): DoubleOrArrayDouble89 = value.unsafeCast<DoubleOrArrayDouble89>()
+inline fun DoubleOrArrayDouble89(value: Array<Double>): DoubleOrArrayDouble89 = value.unsafeCast<DoubleOrArrayDouble89>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble79
+external interface StringOrDouble97
 
-inline fun StringOrDouble79(value: String): StringOrDouble79 = value.unsafeCast<StringOrDouble79>()
-inline fun StringOrDouble79(value: Double): StringOrDouble79 = value.unsafeCast<StringOrDouble79>()
+inline fun StringOrDouble97(value: String): StringOrDouble97 = value.unsafeCast<StringOrDouble97>()
+inline fun StringOrDouble97(value: Double): StringOrDouble97 = value.unsafeCast<StringOrDouble97>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble63
+external interface DoubleOrArrayDouble90
 
-inline fun DoubleOrArrayDouble63(value: Double): DoubleOrArrayDouble63 = value.unsafeCast<DoubleOrArrayDouble63>()
-inline fun DoubleOrArrayDouble63(value: Array<Double>): DoubleOrArrayDouble63 = value.unsafeCast<DoubleOrArrayDouble63>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
-external interface StringOrDouble80
-
-inline fun StringOrDouble80(value: String): StringOrDouble80 = value.unsafeCast<StringOrDouble80>()
-inline fun StringOrDouble80(value: Double): StringOrDouble80 = value.unsafeCast<StringOrDouble80>()
+inline fun DoubleOrArrayDouble90(value: Double): DoubleOrArrayDouble90 = value.unsafeCast<DoubleOrArrayDouble90>()
+inline fun DoubleOrArrayDouble90(value: Array<Double>): DoubleOrArrayDouble90 = value.unsafeCast<DoubleOrArrayDouble90>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble81
+external interface StringOrDouble98
 
-inline fun StringOrDouble81(value: String): StringOrDouble81 = value.unsafeCast<StringOrDouble81>()
-inline fun StringOrDouble81(value: Double): StringOrDouble81 = value.unsafeCast<StringOrDouble81>()
+inline fun StringOrDouble98(value: String): StringOrDouble98 = value.unsafeCast<StringOrDouble98>()
+inline fun StringOrDouble98(value: Double): StringOrDouble98 = value.unsafeCast<StringOrDouble98>()
+
+/**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble99
+
+inline fun StringOrDouble99(value: String): StringOrDouble99 = value.unsafeCast<StringOrDouble99>()
+inline fun StringOrDouble99(value: Double): StringOrDouble99 = value.unsafeCast<StringOrDouble99>()
 
 /**
  * 上游联合类型：`boolean` | `indeterminate`。
@@ -2005,10 +2042,10 @@ inline fun BooleanOrString17(value: String): BooleanOrString17 = value.unsafeCas
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble64
+external interface DoubleOrArrayDouble91
 
-inline fun DoubleOrArrayDouble64(value: Double): DoubleOrArrayDouble64 = value.unsafeCast<DoubleOrArrayDouble64>()
-inline fun DoubleOrArrayDouble64(value: Array<Double>): DoubleOrArrayDouble64 = value.unsafeCast<DoubleOrArrayDouble64>()
+inline fun DoubleOrArrayDouble91(value: Double): DoubleOrArrayDouble91 = value.unsafeCast<DoubleOrArrayDouble91>()
+inline fun DoubleOrArrayDouble91(value: Array<Double>): DoubleOrArrayDouble91 = value.unsafeCast<DoubleOrArrayDouble91>()
 
 /**
  * 上游联合类型：`boolean` | `indeterminate`。
@@ -2029,26 +2066,26 @@ inline fun FieldDefOrFieldFormat3(value: FieldFormat): FieldDefOrFieldFormat3 = 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble82
+external interface StringOrDouble100
 
-inline fun StringOrDouble82(value: String): StringOrDouble82 = value.unsafeCast<StringOrDouble82>()
-inline fun StringOrDouble82(value: Double): StringOrDouble82 = value.unsafeCast<StringOrDouble82>()
-
-/**
- * 上游联合类型：`number` | `array<ref:number>`。
- */
-external interface DoubleOrArrayDouble65
-
-inline fun DoubleOrArrayDouble65(value: Double): DoubleOrArrayDouble65 = value.unsafeCast<DoubleOrArrayDouble65>()
-inline fun DoubleOrArrayDouble65(value: Array<Double>): DoubleOrArrayDouble65 = value.unsafeCast<DoubleOrArrayDouble65>()
+inline fun StringOrDouble100(value: String): StringOrDouble100 = value.unsafeCast<StringOrDouble100>()
+inline fun StringOrDouble100(value: Double): StringOrDouble100 = value.unsafeCast<StringOrDouble100>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble66
+external interface DoubleOrArrayDouble92
 
-inline fun DoubleOrArrayDouble66(value: Double): DoubleOrArrayDouble66 = value.unsafeCast<DoubleOrArrayDouble66>()
-inline fun DoubleOrArrayDouble66(value: Array<Double>): DoubleOrArrayDouble66 = value.unsafeCast<DoubleOrArrayDouble66>()
+inline fun DoubleOrArrayDouble92(value: Double): DoubleOrArrayDouble92 = value.unsafeCast<DoubleOrArrayDouble92>()
+inline fun DoubleOrArrayDouble92(value: Array<Double>): DoubleOrArrayDouble92 = value.unsafeCast<DoubleOrArrayDouble92>()
+
+/**
+ * 上游联合类型：`number` | `array<ref:number>`。
+ */
+external interface DoubleOrArrayDouble93
+
+inline fun DoubleOrArrayDouble93(value: Double): DoubleOrArrayDouble93 = value.unsafeCast<DoubleOrArrayDouble93>()
+inline fun DoubleOrArrayDouble93(value: Array<Double>): DoubleOrArrayDouble93 = value.unsafeCast<DoubleOrArrayDouble93>()
 
 /**
  * 上游联合类型：`array<ref:number>` | `array<array<ref:number>>`。
@@ -2061,70 +2098,29 @@ inline fun ArrayDoubleOrArrayArrayDouble3(value: Array<Array<Double>>): ArrayDou
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble67
+external interface DoubleOrArrayDouble94
 
-inline fun DoubleOrArrayDouble67(value: Double): DoubleOrArrayDouble67 = value.unsafeCast<DoubleOrArrayDouble67>()
-inline fun DoubleOrArrayDouble67(value: Array<Double>): DoubleOrArrayDouble67 = value.unsafeCast<DoubleOrArrayDouble67>()
+inline fun DoubleOrArrayDouble94(value: Double): DoubleOrArrayDouble94 = value.unsafeCast<DoubleOrArrayDouble94>()
+inline fun DoubleOrArrayDouble94(value: Array<Double>): DoubleOrArrayDouble94 = value.unsafeCast<DoubleOrArrayDouble94>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble83
+external interface StringOrDouble101
 
-inline fun StringOrDouble83(value: String): StringOrDouble83 = value.unsafeCast<StringOrDouble83>()
-inline fun StringOrDouble83(value: Double): StringOrDouble83 = value.unsafeCast<StringOrDouble83>()
+inline fun StringOrDouble101(value: String): StringOrDouble101 = value.unsafeCast<StringOrDouble101>()
+inline fun StringOrDouble101(value: Double): StringOrDouble101 = value.unsafeCast<StringOrDouble101>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble68
+external interface DoubleOrArrayDouble95
 
-inline fun DoubleOrArrayDouble68(value: Double): DoubleOrArrayDouble68 = value.unsafeCast<DoubleOrArrayDouble68>()
-inline fun DoubleOrArrayDouble68(value: Array<Double>): DoubleOrArrayDouble68 = value.unsafeCast<DoubleOrArrayDouble68>()
-
-/**
- * 上游联合类型：`number` | `string`。
- */
-external interface DoubleOrString59
-
-inline fun DoubleOrString59(value: Double): DoubleOrString59 = value.unsafeCast<DoubleOrString59>()
-inline fun DoubleOrString59(value: String): DoubleOrString59 = value.unsafeCast<DoubleOrString59>()
+inline fun DoubleOrArrayDouble95(value: Double): DoubleOrArrayDouble95 = value.unsafeCast<DoubleOrArrayDouble95>()
+inline fun DoubleOrArrayDouble95(value: Array<Double>): DoubleOrArrayDouble95 = value.unsafeCast<DoubleOrArrayDouble95>()
 
 /**
  * 上游联合类型：`number` | `string`。
- */
-external interface DoubleOrString60
-
-inline fun DoubleOrString60(value: Double): DoubleOrString60 = value.unsafeCast<DoubleOrString60>()
-inline fun DoubleOrString60(value: String): DoubleOrString60 = value.unsafeCast<DoubleOrString60>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
-external interface DoubleOrString61
-
-inline fun DoubleOrString61(value: Double): DoubleOrString61 = value.unsafeCast<DoubleOrString61>()
-inline fun DoubleOrString61(value: String): DoubleOrString61 = value.unsafeCast<DoubleOrString61>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
-external interface DoubleOrString62
-
-inline fun DoubleOrString62(value: Double): DoubleOrString62 = value.unsafeCast<DoubleOrString62>()
-inline fun DoubleOrString62(value: String): DoubleOrString62 = value.unsafeCast<DoubleOrString62>()
-
-/**
- * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
- */
-external interface DoubleOrStringOrArrayDoubleOrString62
-
-inline fun DoubleOrStringOrArrayDoubleOrString62(value: Double): DoubleOrStringOrArrayDoubleOrString62 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString62>()
-inline fun DoubleOrStringOrArrayDoubleOrString62(value: String): DoubleOrStringOrArrayDoubleOrString62 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString62>()
-inline fun DoubleOrStringOrArrayDoubleOrString62(value: Array<DoubleOrString62>): DoubleOrStringOrArrayDoubleOrString62 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString62>()
-
-/**
- * 上游联合类型：`number` | `auto`。
  */
 external interface DoubleOrString63
 
@@ -2132,13 +2128,54 @@ inline fun DoubleOrString63(value: Double): DoubleOrString63 = value.unsafeCast<
 inline fun DoubleOrString63(value: String): DoubleOrString63 = value.unsafeCast<DoubleOrString63>()
 
 /**
+ * 上游联合类型：`number` | `string`。
+ */
+external interface DoubleOrString64
+
+inline fun DoubleOrString64(value: Double): DoubleOrString64 = value.unsafeCast<DoubleOrString64>()
+inline fun DoubleOrString64(value: String): DoubleOrString64 = value.unsafeCast<DoubleOrString64>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString65
+
+inline fun DoubleOrString65(value: Double): DoubleOrString65 = value.unsafeCast<DoubleOrString65>()
+inline fun DoubleOrString65(value: String): DoubleOrString65 = value.unsafeCast<DoubleOrString65>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString66
+
+inline fun DoubleOrString66(value: Double): DoubleOrString66 = value.unsafeCast<DoubleOrString66>()
+inline fun DoubleOrString66(value: String): DoubleOrString66 = value.unsafeCast<DoubleOrString66>()
+
+/**
  * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
  */
-external interface DoubleOrStringOrArrayDoubleOrString63
+external interface DoubleOrStringOrArrayDoubleOrString66
 
-inline fun DoubleOrStringOrArrayDoubleOrString63(value: Double): DoubleOrStringOrArrayDoubleOrString63 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString63>()
-inline fun DoubleOrStringOrArrayDoubleOrString63(value: String): DoubleOrStringOrArrayDoubleOrString63 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString63>()
-inline fun DoubleOrStringOrArrayDoubleOrString63(value: Array<DoubleOrString63>): DoubleOrStringOrArrayDoubleOrString63 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString63>()
+inline fun DoubleOrStringOrArrayDoubleOrString66(value: Double): DoubleOrStringOrArrayDoubleOrString66 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString66>()
+inline fun DoubleOrStringOrArrayDoubleOrString66(value: String): DoubleOrStringOrArrayDoubleOrString66 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString66>()
+inline fun DoubleOrStringOrArrayDoubleOrString66(value: Array<DoubleOrString66>): DoubleOrStringOrArrayDoubleOrString66 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString66>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString67
+
+inline fun DoubleOrString67(value: Double): DoubleOrString67 = value.unsafeCast<DoubleOrString67>()
+inline fun DoubleOrString67(value: String): DoubleOrString67 = value.unsafeCast<DoubleOrString67>()
+
+/**
+ * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
+ */
+external interface DoubleOrStringOrArrayDoubleOrString67
+
+inline fun DoubleOrStringOrArrayDoubleOrString67(value: Double): DoubleOrStringOrArrayDoubleOrString67 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString67>()
+inline fun DoubleOrStringOrArrayDoubleOrString67(value: String): DoubleOrStringOrArrayDoubleOrString67 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString67>()
+inline fun DoubleOrStringOrArrayDoubleOrString67(value: Array<DoubleOrString67>): DoubleOrStringOrArrayDoubleOrString67 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString67>()
 
 /**
  * 上游联合类型：`{ … }` | `number`。
@@ -2191,18 +2228,18 @@ inline fun BooleanOrIEmptyTip2(value: IEmptyTip): BooleanOrIEmptyTip2 = value.un
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString64
+external interface DoubleOrString68
 
-inline fun DoubleOrString64(value: Double): DoubleOrString64 = value.unsafeCast<DoubleOrString64>()
-inline fun DoubleOrString64(value: String): DoubleOrString64 = value.unsafeCast<DoubleOrString64>()
+inline fun DoubleOrString68(value: Double): DoubleOrString68 = value.unsafeCast<DoubleOrString68>()
+inline fun DoubleOrString68(value: String): DoubleOrString68 = value.unsafeCast<DoubleOrString68>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString65
+external interface DoubleOrString69
 
-inline fun DoubleOrString65(value: Double): DoubleOrString65 = value.unsafeCast<DoubleOrString65>()
-inline fun DoubleOrString65(value: String): DoubleOrString65 = value.unsafeCast<DoubleOrString65>()
+inline fun DoubleOrString69(value: Double): DoubleOrString69 = value.unsafeCast<DoubleOrString69>()
+inline fun DoubleOrString69(value: String): DoubleOrString69 = value.unsafeCast<DoubleOrString69>()
 
 /**
  * 上游联合类型：`boolean` | `IAnimationAppear`。
@@ -2215,18 +2252,18 @@ inline fun BooleanOrIAnimationAppear2(value: IAnimationAppear): BooleanOrIAnimat
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString66
+external interface DoubleOrString70
 
-inline fun DoubleOrString66(value: Double): DoubleOrString66 = value.unsafeCast<DoubleOrString66>()
-inline fun DoubleOrString66(value: String): DoubleOrString66 = value.unsafeCast<DoubleOrString66>()
+inline fun DoubleOrString70(value: Double): DoubleOrString70 = value.unsafeCast<DoubleOrString70>()
+inline fun DoubleOrString70(value: String): DoubleOrString70 = value.unsafeCast<DoubleOrString70>()
 
 /**
  * 上游联合类型：`CachedDataSource` | `DataSource`。
  */
-external interface CachedDataSourceOrDataSource2
+external interface CachedDataSourceOrDataSourceBase2
 
-inline fun CachedDataSourceOrDataSource2(value: CachedDataSource): CachedDataSourceOrDataSource2 = value.unsafeCast<CachedDataSourceOrDataSource2>()
-inline fun CachedDataSourceOrDataSource2(value: DataSource): CachedDataSourceOrDataSource2 = value.unsafeCast<CachedDataSourceOrDataSource2>()
+inline fun CachedDataSourceOrDataSourceBase2(value: CachedDataSource): CachedDataSourceOrDataSourceBase2 = value.unsafeCast<CachedDataSourceOrDataSourceBase2>()
+inline fun CachedDataSourceOrDataSourceBase2(value: DataSourceBase): CachedDataSourceOrDataSourceBase2 = value.unsafeCast<CachedDataSourceOrDataSourceBase2>()
 
 /**
  * 上游联合类型：`SortState` | `array<ref:SortState>`。
@@ -2315,36 +2352,36 @@ inline fun ListTableConstructorOptions2(noinline value: (ListTableConstructorOpt
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString67
+external interface DoubleOrString71
 
-inline fun DoubleOrString67(value: Double): DoubleOrString67 = value.unsafeCast<DoubleOrString67>()
-inline fun DoubleOrString67(value: String): DoubleOrString67 = value.unsafeCast<DoubleOrString67>()
+inline fun DoubleOrString71(value: Double): DoubleOrString71 = value.unsafeCast<DoubleOrString71>()
+inline fun DoubleOrString71(value: String): DoubleOrString71 = value.unsafeCast<DoubleOrString71>()
 
 /**
  * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
  */
-external interface DoubleOrStringOrArrayDoubleOrString67
+external interface DoubleOrStringOrArrayDoubleOrString71
 
-inline fun DoubleOrStringOrArrayDoubleOrString67(value: Double): DoubleOrStringOrArrayDoubleOrString67 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString67>()
-inline fun DoubleOrStringOrArrayDoubleOrString67(value: String): DoubleOrStringOrArrayDoubleOrString67 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString67>()
-inline fun DoubleOrStringOrArrayDoubleOrString67(value: Array<DoubleOrString67>): DoubleOrStringOrArrayDoubleOrString67 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString67>()
+inline fun DoubleOrStringOrArrayDoubleOrString71(value: Double): DoubleOrStringOrArrayDoubleOrString71 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString71>()
+inline fun DoubleOrStringOrArrayDoubleOrString71(value: String): DoubleOrStringOrArrayDoubleOrString71 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString71>()
+inline fun DoubleOrStringOrArrayDoubleOrString71(value: Array<DoubleOrString71>): DoubleOrStringOrArrayDoubleOrString71 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString71>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString68
+external interface DoubleOrString72
 
-inline fun DoubleOrString68(value: Double): DoubleOrString68 = value.unsafeCast<DoubleOrString68>()
-inline fun DoubleOrString68(value: String): DoubleOrString68 = value.unsafeCast<DoubleOrString68>()
+inline fun DoubleOrString72(value: Double): DoubleOrString72 = value.unsafeCast<DoubleOrString72>()
+inline fun DoubleOrString72(value: String): DoubleOrString72 = value.unsafeCast<DoubleOrString72>()
 
 /**
  * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
  */
-external interface DoubleOrStringOrArrayDoubleOrString68
+external interface DoubleOrStringOrArrayDoubleOrString72
 
-inline fun DoubleOrStringOrArrayDoubleOrString68(value: Double): DoubleOrStringOrArrayDoubleOrString68 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString68>()
-inline fun DoubleOrStringOrArrayDoubleOrString68(value: String): DoubleOrStringOrArrayDoubleOrString68 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString68>()
-inline fun DoubleOrStringOrArrayDoubleOrString68(value: Array<DoubleOrString68>): DoubleOrStringOrArrayDoubleOrString68 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString68>()
+inline fun DoubleOrStringOrArrayDoubleOrString72(value: Double): DoubleOrStringOrArrayDoubleOrString72 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString72>()
+inline fun DoubleOrStringOrArrayDoubleOrString72(value: String): DoubleOrStringOrArrayDoubleOrString72 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString72>()
+inline fun DoubleOrStringOrArrayDoubleOrString72(value: Array<DoubleOrString72>): DoubleOrStringOrArrayDoubleOrString72 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString72>()
 
 /**
  * 上游联合类型：`array<ref:MenuListItem>` | `(…) => …`。
@@ -2365,98 +2402,98 @@ inline fun TouchEventOrMouseEvent4(value: MouseEvent): TouchEventOrMouseEvent4 =
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString69
+external interface DoubleOrString73
 
-inline fun DoubleOrString69(value: Double): DoubleOrString69 = value.unsafeCast<DoubleOrString69>()
-inline fun DoubleOrString69(value: String): DoubleOrString69 = value.unsafeCast<DoubleOrString69>()
+inline fun DoubleOrString73(value: Double): DoubleOrString73 = value.unsafeCast<DoubleOrString73>()
+inline fun DoubleOrString73(value: String): DoubleOrString73 = value.unsafeCast<DoubleOrString73>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString70
+external interface DoubleOrString74
 
-inline fun DoubleOrString70(value: Double): DoubleOrString70 = value.unsafeCast<DoubleOrString70>()
-inline fun DoubleOrString70(value: String): DoubleOrString70 = value.unsafeCast<DoubleOrString70>()
+inline fun DoubleOrString74(value: Double): DoubleOrString74 = value.unsafeCast<DoubleOrString74>()
+inline fun DoubleOrString74(value: String): DoubleOrString74 = value.unsafeCast<DoubleOrString74>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble84
+external interface StringOrDouble102
 
-inline fun StringOrDouble84(value: String): StringOrDouble84 = value.unsafeCast<StringOrDouble84>()
-inline fun StringOrDouble84(value: Double): StringOrDouble84 = value.unsafeCast<StringOrDouble84>()
+inline fun StringOrDouble102(value: String): StringOrDouble102 = value.unsafeCast<StringOrDouble102>()
+inline fun StringOrDouble102(value: Double): StringOrDouble102 = value.unsafeCast<StringOrDouble102>()
 
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString71
+external interface DoubleOrString75
 
-inline fun DoubleOrString71(value: Double): DoubleOrString71 = value.unsafeCast<DoubleOrString71>()
-inline fun DoubleOrString71(value: String): DoubleOrString71 = value.unsafeCast<DoubleOrString71>()
+inline fun DoubleOrString75(value: Double): DoubleOrString75 = value.unsafeCast<DoubleOrString75>()
+inline fun DoubleOrString75(value: String): DoubleOrString75 = value.unsafeCast<DoubleOrString75>()
 
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString72
+external interface DoubleOrString76
 
-inline fun DoubleOrString72(value: Double): DoubleOrString72 = value.unsafeCast<DoubleOrString72>()
-inline fun DoubleOrString72(value: String): DoubleOrString72 = value.unsafeCast<DoubleOrString72>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
-external interface StringOrDouble85
-
-inline fun StringOrDouble85(value: String): StringOrDouble85 = value.unsafeCast<StringOrDouble85>()
-inline fun StringOrDouble85(value: Double): StringOrDouble85 = value.unsafeCast<StringOrDouble85>()
+inline fun DoubleOrString76(value: Double): DoubleOrString76 = value.unsafeCast<DoubleOrString76>()
+inline fun DoubleOrString76(value: String): DoubleOrString76 = value.unsafeCast<DoubleOrString76>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble86
+external interface StringOrDouble103
 
-inline fun StringOrDouble86(value: String): StringOrDouble86 = value.unsafeCast<StringOrDouble86>()
-inline fun StringOrDouble86(value: Double): StringOrDouble86 = value.unsafeCast<StringOrDouble86>()
+inline fun StringOrDouble103(value: String): StringOrDouble103 = value.unsafeCast<StringOrDouble103>()
+inline fun StringOrDouble103(value: Double): StringOrDouble103 = value.unsafeCast<StringOrDouble103>()
+
+/**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble104
+
+inline fun StringOrDouble104(value: String): StringOrDouble104 = value.unsafeCast<StringOrDouble104>()
+inline fun StringOrDouble104(value: Double): StringOrDouble104 = value.unsafeCast<StringOrDouble104>()
 
 /**
  * 上游联合类型：`CellRange` | `CellAddress`。
  */
-external interface CellRangeOrCellAddress11
+external interface CellRangeOrCellAddressBase11
 
-inline fun CellRangeOrCellAddress11(value: CellRange): CellRangeOrCellAddress11 = value.unsafeCast<CellRangeOrCellAddress11>()
-inline fun CellRangeOrCellAddress11(value: CellAddress): CellRangeOrCellAddress11 = value.unsafeCast<CellRangeOrCellAddress11>()
-
-/**
- * 上游联合类型：`CellRange` | `CellAddress`。
- */
-external interface CellRangeOrCellAddress12
-
-inline fun CellRangeOrCellAddress12(value: CellRange): CellRangeOrCellAddress12 = value.unsafeCast<CellRangeOrCellAddress12>()
-inline fun CellRangeOrCellAddress12(value: CellAddress): CellRangeOrCellAddress12 = value.unsafeCast<CellRangeOrCellAddress12>()
+inline fun CellRangeOrCellAddressBase11(value: CellRange): CellRangeOrCellAddressBase11 = value.unsafeCast<CellRangeOrCellAddressBase11>()
+inline fun CellRangeOrCellAddressBase11(value: CellAddressBase): CellRangeOrCellAddressBase11 = value.unsafeCast<CellRangeOrCellAddressBase11>()
 
 /**
  * 上游联合类型：`CellRange` | `CellAddress`。
  */
-external interface CellRangeOrCellAddress13
+external interface CellRangeOrCellAddressBase12
 
-inline fun CellRangeOrCellAddress13(value: CellRange): CellRangeOrCellAddress13 = value.unsafeCast<CellRangeOrCellAddress13>()
-inline fun CellRangeOrCellAddress13(value: CellAddress): CellRangeOrCellAddress13 = value.unsafeCast<CellRangeOrCellAddress13>()
+inline fun CellRangeOrCellAddressBase12(value: CellRange): CellRangeOrCellAddressBase12 = value.unsafeCast<CellRangeOrCellAddressBase12>()
+inline fun CellRangeOrCellAddressBase12(value: CellAddressBase): CellRangeOrCellAddressBase12 = value.unsafeCast<CellRangeOrCellAddressBase12>()
+
+/**
+ * 上游联合类型：`CellRange` | `CellAddress`。
+ */
+external interface CellRangeOrCellAddressBase13
+
+inline fun CellRangeOrCellAddressBase13(value: CellRange): CellRangeOrCellAddressBase13 = value.unsafeCast<CellRangeOrCellAddressBase13>()
+inline fun CellRangeOrCellAddressBase13(value: CellAddressBase): CellRangeOrCellAddressBase13 = value.unsafeCast<CellRangeOrCellAddressBase13>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble69
+external interface DoubleOrArrayDouble96
 
-inline fun DoubleOrArrayDouble69(value: Double): DoubleOrArrayDouble69 = value.unsafeCast<DoubleOrArrayDouble69>()
-inline fun DoubleOrArrayDouble69(value: Array<Double>): DoubleOrArrayDouble69 = value.unsafeCast<DoubleOrArrayDouble69>()
+inline fun DoubleOrArrayDouble96(value: Double): DoubleOrArrayDouble96 = value.unsafeCast<DoubleOrArrayDouble96>()
+inline fun DoubleOrArrayDouble96(value: Array<Double>): DoubleOrArrayDouble96 = value.unsafeCast<DoubleOrArrayDouble96>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble70
+external interface DoubleOrArrayDouble97
 
-inline fun DoubleOrArrayDouble70(value: Double): DoubleOrArrayDouble70 = value.unsafeCast<DoubleOrArrayDouble70>()
-inline fun DoubleOrArrayDouble70(value: Array<Double>): DoubleOrArrayDouble70 = value.unsafeCast<DoubleOrArrayDouble70>()
+inline fun DoubleOrArrayDouble97(value: Double): DoubleOrArrayDouble97 = value.unsafeCast<DoubleOrArrayDouble97>()
+inline fun DoubleOrArrayDouble97(value: Array<Double>): DoubleOrArrayDouble97 = value.unsafeCast<DoubleOrArrayDouble97>()
 
 /**
  * 上游联合类型：`HeaderData` | `SeriesNumberColumnData`。
@@ -2478,10 +2515,10 @@ inline fun ColumnDataOrIndicatorDataOrSeriesNumberColumnData4(value: SeriesNumbe
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble87
+external interface StringOrDouble105
 
-inline fun StringOrDouble87(value: String): StringOrDouble87 = value.unsafeCast<StringOrDouble87>()
-inline fun StringOrDouble87(value: Double): StringOrDouble87 = value.unsafeCast<StringOrDouble87>()
+inline fun StringOrDouble105(value: String): StringOrDouble105 = value.unsafeCast<StringOrDouble105>()
+inline fun StringOrDouble105(value: Double): StringOrDouble105 = value.unsafeCast<StringOrDouble105>()
 
 /**
  * 上游联合类型：`ITableAnimationOption` | `boolean`。
@@ -2518,60 +2555,60 @@ inline fun PivotTableBaseGetCellAddressByHeaderPathsOptionsOrArrayIDimensionInfo
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString73
-
-inline fun DoubleOrString73(value: Double): DoubleOrString73 = value.unsafeCast<DoubleOrString73>()
-inline fun DoubleOrString73(value: String): DoubleOrString73 = value.unsafeCast<DoubleOrString73>()
-
-/**
- * 上游联合类型：`number` | `string`。
- */
-external interface DoubleOrString74
-
-inline fun DoubleOrString74(value: Double): DoubleOrString74 = value.unsafeCast<DoubleOrString74>()
-inline fun DoubleOrString74(value: String): DoubleOrString74 = value.unsafeCast<DoubleOrString74>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
-external interface DoubleOrString75
-
-inline fun DoubleOrString75(value: Double): DoubleOrString75 = value.unsafeCast<DoubleOrString75>()
-inline fun DoubleOrString75(value: String): DoubleOrString75 = value.unsafeCast<DoubleOrString75>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
-external interface DoubleOrString76
-
-inline fun DoubleOrString76(value: Double): DoubleOrString76 = value.unsafeCast<DoubleOrString76>()
-inline fun DoubleOrString76(value: String): DoubleOrString76 = value.unsafeCast<DoubleOrString76>()
-
-/**
- * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
- */
-external interface DoubleOrStringOrArrayDoubleOrString76
-
-inline fun DoubleOrStringOrArrayDoubleOrString76(value: Double): DoubleOrStringOrArrayDoubleOrString76 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString76>()
-inline fun DoubleOrStringOrArrayDoubleOrString76(value: String): DoubleOrStringOrArrayDoubleOrString76 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString76>()
-inline fun DoubleOrStringOrArrayDoubleOrString76(value: Array<DoubleOrString76>): DoubleOrStringOrArrayDoubleOrString76 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString76>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
 external interface DoubleOrString77
 
 inline fun DoubleOrString77(value: Double): DoubleOrString77 = value.unsafeCast<DoubleOrString77>()
 inline fun DoubleOrString77(value: String): DoubleOrString77 = value.unsafeCast<DoubleOrString77>()
 
 /**
+ * 上游联合类型：`number` | `string`。
+ */
+external interface DoubleOrString78
+
+inline fun DoubleOrString78(value: Double): DoubleOrString78 = value.unsafeCast<DoubleOrString78>()
+inline fun DoubleOrString78(value: String): DoubleOrString78 = value.unsafeCast<DoubleOrString78>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString79
+
+inline fun DoubleOrString79(value: Double): DoubleOrString79 = value.unsafeCast<DoubleOrString79>()
+inline fun DoubleOrString79(value: String): DoubleOrString79 = value.unsafeCast<DoubleOrString79>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString80
+
+inline fun DoubleOrString80(value: Double): DoubleOrString80 = value.unsafeCast<DoubleOrString80>()
+inline fun DoubleOrString80(value: String): DoubleOrString80 = value.unsafeCast<DoubleOrString80>()
+
+/**
  * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
  */
-external interface DoubleOrStringOrArrayDoubleOrString77
+external interface DoubleOrStringOrArrayDoubleOrString80
 
-inline fun DoubleOrStringOrArrayDoubleOrString77(value: Double): DoubleOrStringOrArrayDoubleOrString77 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString77>()
-inline fun DoubleOrStringOrArrayDoubleOrString77(value: String): DoubleOrStringOrArrayDoubleOrString77 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString77>()
-inline fun DoubleOrStringOrArrayDoubleOrString77(value: Array<DoubleOrString77>): DoubleOrStringOrArrayDoubleOrString77 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString77>()
+inline fun DoubleOrStringOrArrayDoubleOrString80(value: Double): DoubleOrStringOrArrayDoubleOrString80 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString80>()
+inline fun DoubleOrStringOrArrayDoubleOrString80(value: String): DoubleOrStringOrArrayDoubleOrString80 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString80>()
+inline fun DoubleOrStringOrArrayDoubleOrString80(value: Array<DoubleOrString80>): DoubleOrStringOrArrayDoubleOrString80 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString80>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString81
+
+inline fun DoubleOrString81(value: Double): DoubleOrString81 = value.unsafeCast<DoubleOrString81>()
+inline fun DoubleOrString81(value: String): DoubleOrString81 = value.unsafeCast<DoubleOrString81>()
+
+/**
+ * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
+ */
+external interface DoubleOrStringOrArrayDoubleOrString81
+
+inline fun DoubleOrStringOrArrayDoubleOrString81(value: Double): DoubleOrStringOrArrayDoubleOrString81 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString81>()
+inline fun DoubleOrStringOrArrayDoubleOrString81(value: String): DoubleOrStringOrArrayDoubleOrString81 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString81>()
+inline fun DoubleOrStringOrArrayDoubleOrString81(value: Array<DoubleOrString81>): DoubleOrStringOrArrayDoubleOrString81 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString81>()
 
 /**
  * 上游联合类型：`{ … }` | `number`。
@@ -2624,18 +2661,18 @@ inline fun BooleanOrIEmptyTip3(value: IEmptyTip): BooleanOrIEmptyTip3 = value.un
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString78
+external interface DoubleOrString82
 
-inline fun DoubleOrString78(value: Double): DoubleOrString78 = value.unsafeCast<DoubleOrString78>()
-inline fun DoubleOrString78(value: String): DoubleOrString78 = value.unsafeCast<DoubleOrString78>()
+inline fun DoubleOrString82(value: Double): DoubleOrString82 = value.unsafeCast<DoubleOrString82>()
+inline fun DoubleOrString82(value: String): DoubleOrString82 = value.unsafeCast<DoubleOrString82>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString79
+external interface DoubleOrString83
 
-inline fun DoubleOrString79(value: Double): DoubleOrString79 = value.unsafeCast<DoubleOrString79>()
-inline fun DoubleOrString79(value: String): DoubleOrString79 = value.unsafeCast<DoubleOrString79>()
+inline fun DoubleOrString83(value: Double): DoubleOrString83 = value.unsafeCast<DoubleOrString83>()
+inline fun DoubleOrString83(value: String): DoubleOrString83 = value.unsafeCast<DoubleOrString83>()
 
 /**
  * 上游联合类型：`boolean` | `IAnimationAppear`。
@@ -2648,10 +2685,10 @@ inline fun BooleanOrIAnimationAppear3(value: IAnimationAppear): BooleanOrIAnimat
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString80
+external interface DoubleOrString84
 
-inline fun DoubleOrString80(value: Double): DoubleOrString80 = value.unsafeCast<DoubleOrString80>()
-inline fun DoubleOrString80(value: String): DoubleOrString80 = value.unsafeCast<DoubleOrString80>()
+inline fun DoubleOrString84(value: Double): DoubleOrString84 = value.unsafeCast<DoubleOrString84>()
+inline fun DoubleOrString84(value: String): DoubleOrString84 = value.unsafeCast<DoubleOrString84>()
 
 /**
  * 上游联合类型：`array<ref:any>` | `Record`。
@@ -2662,38 +2699,54 @@ inline fun ArrayJsAnyOrRecordStringArrayJsAny7(value: Array<JsAny>): ArrayJsAnyO
 inline fun ArrayJsAnyOrRecordStringArrayJsAny7(value: Record<String, Array<JsAny>>): ArrayJsAnyOrRecordStringArrayJsAny7 = value.unsafeCast<ArrayJsAnyOrRecordStringArrayJsAny7>()
 
 /**
+ * 上游联合类型：`IRowDimension` | `string`。
+ */
+external interface IRowDimensionOrString5
+
+inline fun IRowDimensionOrString5(value: IRowDimension): IRowDimensionOrString5 = value.unsafeCast<IRowDimensionOrString5>()
+inline fun IRowDimensionOrString5(value: String): IRowDimensionOrString5 = value.unsafeCast<IRowDimensionOrString5>()
+
+/**
+ * 上游联合类型：`IChartIndicator` | `string`。
+ */
+external interface IChartIndicatorOrString
+
+inline fun IChartIndicatorOrString(value: IChartIndicator): IChartIndicatorOrString = value.unsafeCast<IChartIndicatorOrString>()
+inline fun IChartIndicatorOrString(value: String): IChartIndicatorOrString = value.unsafeCast<IChartIndicatorOrString>()
+
+/**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString81
+external interface DoubleOrString85
 
-inline fun DoubleOrString81(value: Double): DoubleOrString81 = value.unsafeCast<DoubleOrString81>()
-inline fun DoubleOrString81(value: String): DoubleOrString81 = value.unsafeCast<DoubleOrString81>()
+inline fun DoubleOrString85(value: Double): DoubleOrString85 = value.unsafeCast<DoubleOrString85>()
+inline fun DoubleOrString85(value: String): DoubleOrString85 = value.unsafeCast<DoubleOrString85>()
 
 /**
  * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
  */
-external interface DoubleOrStringOrArrayDoubleOrString81
+external interface DoubleOrStringOrArrayDoubleOrString85
 
-inline fun DoubleOrStringOrArrayDoubleOrString81(value: Double): DoubleOrStringOrArrayDoubleOrString81 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString81>()
-inline fun DoubleOrStringOrArrayDoubleOrString81(value: String): DoubleOrStringOrArrayDoubleOrString81 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString81>()
-inline fun DoubleOrStringOrArrayDoubleOrString81(value: Array<DoubleOrString81>): DoubleOrStringOrArrayDoubleOrString81 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString81>()
+inline fun DoubleOrStringOrArrayDoubleOrString85(value: Double): DoubleOrStringOrArrayDoubleOrString85 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString85>()
+inline fun DoubleOrStringOrArrayDoubleOrString85(value: String): DoubleOrStringOrArrayDoubleOrString85 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString85>()
+inline fun DoubleOrStringOrArrayDoubleOrString85(value: Array<DoubleOrString85>): DoubleOrStringOrArrayDoubleOrString85 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString85>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString82
+external interface DoubleOrString86
 
-inline fun DoubleOrString82(value: Double): DoubleOrString82 = value.unsafeCast<DoubleOrString82>()
-inline fun DoubleOrString82(value: String): DoubleOrString82 = value.unsafeCast<DoubleOrString82>()
+inline fun DoubleOrString86(value: Double): DoubleOrString86 = value.unsafeCast<DoubleOrString86>()
+inline fun DoubleOrString86(value: String): DoubleOrString86 = value.unsafeCast<DoubleOrString86>()
 
 /**
  * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
  */
-external interface DoubleOrStringOrArrayDoubleOrString82
+external interface DoubleOrStringOrArrayDoubleOrString86
 
-inline fun DoubleOrStringOrArrayDoubleOrString82(value: Double): DoubleOrStringOrArrayDoubleOrString82 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString82>()
-inline fun DoubleOrStringOrArrayDoubleOrString82(value: String): DoubleOrStringOrArrayDoubleOrString82 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString82>()
-inline fun DoubleOrStringOrArrayDoubleOrString82(value: Array<DoubleOrString82>): DoubleOrStringOrArrayDoubleOrString82 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString82>()
+inline fun DoubleOrStringOrArrayDoubleOrString86(value: Double): DoubleOrStringOrArrayDoubleOrString86 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString86>()
+inline fun DoubleOrStringOrArrayDoubleOrString86(value: String): DoubleOrStringOrArrayDoubleOrString86 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString86>()
+inline fun DoubleOrStringOrArrayDoubleOrString86(value: Array<DoubleOrString86>): DoubleOrStringOrArrayDoubleOrString86 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString86>()
 
 /**
  * 上游联合类型：`array<ref:MenuListItem>` | `(…) => …`。
@@ -2714,98 +2767,98 @@ inline fun TouchEventOrMouseEvent5(value: MouseEvent): TouchEventOrMouseEvent5 =
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString83
+external interface DoubleOrString87
 
-inline fun DoubleOrString83(value: Double): DoubleOrString83 = value.unsafeCast<DoubleOrString83>()
-inline fun DoubleOrString83(value: String): DoubleOrString83 = value.unsafeCast<DoubleOrString83>()
+inline fun DoubleOrString87(value: Double): DoubleOrString87 = value.unsafeCast<DoubleOrString87>()
+inline fun DoubleOrString87(value: String): DoubleOrString87 = value.unsafeCast<DoubleOrString87>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString84
+external interface DoubleOrString88
 
-inline fun DoubleOrString84(value: Double): DoubleOrString84 = value.unsafeCast<DoubleOrString84>()
-inline fun DoubleOrString84(value: String): DoubleOrString84 = value.unsafeCast<DoubleOrString84>()
+inline fun DoubleOrString88(value: Double): DoubleOrString88 = value.unsafeCast<DoubleOrString88>()
+inline fun DoubleOrString88(value: String): DoubleOrString88 = value.unsafeCast<DoubleOrString88>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble88
+external interface StringOrDouble106
 
-inline fun StringOrDouble88(value: String): StringOrDouble88 = value.unsafeCast<StringOrDouble88>()
-inline fun StringOrDouble88(value: Double): StringOrDouble88 = value.unsafeCast<StringOrDouble88>()
+inline fun StringOrDouble106(value: String): StringOrDouble106 = value.unsafeCast<StringOrDouble106>()
+inline fun StringOrDouble106(value: Double): StringOrDouble106 = value.unsafeCast<StringOrDouble106>()
 
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString85
+external interface DoubleOrString89
 
-inline fun DoubleOrString85(value: Double): DoubleOrString85 = value.unsafeCast<DoubleOrString85>()
-inline fun DoubleOrString85(value: String): DoubleOrString85 = value.unsafeCast<DoubleOrString85>()
+inline fun DoubleOrString89(value: Double): DoubleOrString89 = value.unsafeCast<DoubleOrString89>()
+inline fun DoubleOrString89(value: String): DoubleOrString89 = value.unsafeCast<DoubleOrString89>()
 
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString86
+external interface DoubleOrString90
 
-inline fun DoubleOrString86(value: Double): DoubleOrString86 = value.unsafeCast<DoubleOrString86>()
-inline fun DoubleOrString86(value: String): DoubleOrString86 = value.unsafeCast<DoubleOrString86>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
-external interface StringOrDouble89
-
-inline fun StringOrDouble89(value: String): StringOrDouble89 = value.unsafeCast<StringOrDouble89>()
-inline fun StringOrDouble89(value: Double): StringOrDouble89 = value.unsafeCast<StringOrDouble89>()
+inline fun DoubleOrString90(value: Double): DoubleOrString90 = value.unsafeCast<DoubleOrString90>()
+inline fun DoubleOrString90(value: String): DoubleOrString90 = value.unsafeCast<DoubleOrString90>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble90
+external interface StringOrDouble107
 
-inline fun StringOrDouble90(value: String): StringOrDouble90 = value.unsafeCast<StringOrDouble90>()
-inline fun StringOrDouble90(value: Double): StringOrDouble90 = value.unsafeCast<StringOrDouble90>()
+inline fun StringOrDouble107(value: String): StringOrDouble107 = value.unsafeCast<StringOrDouble107>()
+inline fun StringOrDouble107(value: Double): StringOrDouble107 = value.unsafeCast<StringOrDouble107>()
+
+/**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble108
+
+inline fun StringOrDouble108(value: String): StringOrDouble108 = value.unsafeCast<StringOrDouble108>()
+inline fun StringOrDouble108(value: Double): StringOrDouble108 = value.unsafeCast<StringOrDouble108>()
 
 /**
  * 上游联合类型：`CellRange` | `CellAddress`。
  */
-external interface CellRangeOrCellAddress14
+external interface CellRangeOrCellAddressBase14
 
-inline fun CellRangeOrCellAddress14(value: CellRange): CellRangeOrCellAddress14 = value.unsafeCast<CellRangeOrCellAddress14>()
-inline fun CellRangeOrCellAddress14(value: CellAddress): CellRangeOrCellAddress14 = value.unsafeCast<CellRangeOrCellAddress14>()
-
-/**
- * 上游联合类型：`CellRange` | `CellAddress`。
- */
-external interface CellRangeOrCellAddress15
-
-inline fun CellRangeOrCellAddress15(value: CellRange): CellRangeOrCellAddress15 = value.unsafeCast<CellRangeOrCellAddress15>()
-inline fun CellRangeOrCellAddress15(value: CellAddress): CellRangeOrCellAddress15 = value.unsafeCast<CellRangeOrCellAddress15>()
+inline fun CellRangeOrCellAddressBase14(value: CellRange): CellRangeOrCellAddressBase14 = value.unsafeCast<CellRangeOrCellAddressBase14>()
+inline fun CellRangeOrCellAddressBase14(value: CellAddressBase): CellRangeOrCellAddressBase14 = value.unsafeCast<CellRangeOrCellAddressBase14>()
 
 /**
  * 上游联合类型：`CellRange` | `CellAddress`。
  */
-external interface CellRangeOrCellAddress16
+external interface CellRangeOrCellAddressBase15
 
-inline fun CellRangeOrCellAddress16(value: CellRange): CellRangeOrCellAddress16 = value.unsafeCast<CellRangeOrCellAddress16>()
-inline fun CellRangeOrCellAddress16(value: CellAddress): CellRangeOrCellAddress16 = value.unsafeCast<CellRangeOrCellAddress16>()
+inline fun CellRangeOrCellAddressBase15(value: CellRange): CellRangeOrCellAddressBase15 = value.unsafeCast<CellRangeOrCellAddressBase15>()
+inline fun CellRangeOrCellAddressBase15(value: CellAddressBase): CellRangeOrCellAddressBase15 = value.unsafeCast<CellRangeOrCellAddressBase15>()
+
+/**
+ * 上游联合类型：`CellRange` | `CellAddress`。
+ */
+external interface CellRangeOrCellAddressBase16
+
+inline fun CellRangeOrCellAddressBase16(value: CellRange): CellRangeOrCellAddressBase16 = value.unsafeCast<CellRangeOrCellAddressBase16>()
+inline fun CellRangeOrCellAddressBase16(value: CellAddressBase): CellRangeOrCellAddressBase16 = value.unsafeCast<CellRangeOrCellAddressBase16>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble71
+external interface DoubleOrArrayDouble98
 
-inline fun DoubleOrArrayDouble71(value: Double): DoubleOrArrayDouble71 = value.unsafeCast<DoubleOrArrayDouble71>()
-inline fun DoubleOrArrayDouble71(value: Array<Double>): DoubleOrArrayDouble71 = value.unsafeCast<DoubleOrArrayDouble71>()
+inline fun DoubleOrArrayDouble98(value: Double): DoubleOrArrayDouble98 = value.unsafeCast<DoubleOrArrayDouble98>()
+inline fun DoubleOrArrayDouble98(value: Array<Double>): DoubleOrArrayDouble98 = value.unsafeCast<DoubleOrArrayDouble98>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble72
+external interface DoubleOrArrayDouble99
 
-inline fun DoubleOrArrayDouble72(value: Double): DoubleOrArrayDouble72 = value.unsafeCast<DoubleOrArrayDouble72>()
-inline fun DoubleOrArrayDouble72(value: Array<Double>): DoubleOrArrayDouble72 = value.unsafeCast<DoubleOrArrayDouble72>()
+inline fun DoubleOrArrayDouble99(value: Double): DoubleOrArrayDouble99 = value.unsafeCast<DoubleOrArrayDouble99>()
+inline fun DoubleOrArrayDouble99(value: Array<Double>): DoubleOrArrayDouble99 = value.unsafeCast<DoubleOrArrayDouble99>()
 
 /**
  * 上游联合类型：`HeaderData` | `SeriesNumberColumnData`。
@@ -2827,10 +2880,10 @@ inline fun ColumnDataOrIndicatorDataOrSeriesNumberColumnData5(value: SeriesNumbe
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble91
+external interface StringOrDouble109
 
-inline fun StringOrDouble91(value: String): StringOrDouble91 = value.unsafeCast<StringOrDouble91>()
-inline fun StringOrDouble91(value: Double): StringOrDouble91 = value.unsafeCast<StringOrDouble91>()
+inline fun StringOrDouble109(value: String): StringOrDouble109 = value.unsafeCast<StringOrDouble109>()
+inline fun StringOrDouble109(value: Double): StringOrDouble109 = value.unsafeCast<StringOrDouble109>()
 
 /**
  * 上游联合类型：`ITableAnimationOption` | `boolean`。
@@ -2859,18 +2912,18 @@ inline fun ITableAnimationOptionOrBoolean16(value: Boolean): ITableAnimationOpti
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble92
+external interface StringOrDouble110
 
-inline fun StringOrDouble92(value: String): StringOrDouble92 = value.unsafeCast<StringOrDouble92>()
-inline fun StringOrDouble92(value: Double): StringOrDouble92 = value.unsafeCast<StringOrDouble92>()
+inline fun StringOrDouble110(value: String): StringOrDouble110 = value.unsafeCast<StringOrDouble110>()
+inline fun StringOrDouble110(value: Double): StringOrDouble110 = value.unsafeCast<StringOrDouble110>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble93
+external interface StringOrDouble111
 
-inline fun StringOrDouble93(value: String): StringOrDouble93 = value.unsafeCast<StringOrDouble93>()
-inline fun StringOrDouble93(value: Double): StringOrDouble93 = value.unsafeCast<StringOrDouble93>()
+inline fun StringOrDouble111(value: String): StringOrDouble111 = value.unsafeCast<StringOrDouble111>()
+inline fun StringOrDouble111(value: Double): StringOrDouble111 = value.unsafeCast<StringOrDouble111>()
 
 /**
  * 上游联合类型：`{ … }` | `array<ref:IDimensionInfo>`。
@@ -2883,60 +2936,60 @@ inline fun PivotTableBaseGetCellAddressByHeaderPathsOptionsOrArrayIDimensionInfo
 /**
  * 上游联合类型：`number` | `string`。
  */
-external interface DoubleOrString87
-
-inline fun DoubleOrString87(value: Double): DoubleOrString87 = value.unsafeCast<DoubleOrString87>()
-inline fun DoubleOrString87(value: String): DoubleOrString87 = value.unsafeCast<DoubleOrString87>()
-
-/**
- * 上游联合类型：`number` | `string`。
- */
-external interface DoubleOrString88
-
-inline fun DoubleOrString88(value: Double): DoubleOrString88 = value.unsafeCast<DoubleOrString88>()
-inline fun DoubleOrString88(value: String): DoubleOrString88 = value.unsafeCast<DoubleOrString88>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
-external interface DoubleOrString89
-
-inline fun DoubleOrString89(value: Double): DoubleOrString89 = value.unsafeCast<DoubleOrString89>()
-inline fun DoubleOrString89(value: String): DoubleOrString89 = value.unsafeCast<DoubleOrString89>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
-external interface DoubleOrString90
-
-inline fun DoubleOrString90(value: Double): DoubleOrString90 = value.unsafeCast<DoubleOrString90>()
-inline fun DoubleOrString90(value: String): DoubleOrString90 = value.unsafeCast<DoubleOrString90>()
-
-/**
- * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
- */
-external interface DoubleOrStringOrArrayDoubleOrString90
-
-inline fun DoubleOrStringOrArrayDoubleOrString90(value: Double): DoubleOrStringOrArrayDoubleOrString90 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString90>()
-inline fun DoubleOrStringOrArrayDoubleOrString90(value: String): DoubleOrStringOrArrayDoubleOrString90 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString90>()
-inline fun DoubleOrStringOrArrayDoubleOrString90(value: Array<DoubleOrString90>): DoubleOrStringOrArrayDoubleOrString90 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString90>()
-
-/**
- * 上游联合类型：`number` | `auto`。
- */
 external interface DoubleOrString91
 
 inline fun DoubleOrString91(value: Double): DoubleOrString91 = value.unsafeCast<DoubleOrString91>()
 inline fun DoubleOrString91(value: String): DoubleOrString91 = value.unsafeCast<DoubleOrString91>()
 
 /**
+ * 上游联合类型：`number` | `string`。
+ */
+external interface DoubleOrString92
+
+inline fun DoubleOrString92(value: Double): DoubleOrString92 = value.unsafeCast<DoubleOrString92>()
+inline fun DoubleOrString92(value: String): DoubleOrString92 = value.unsafeCast<DoubleOrString92>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString93
+
+inline fun DoubleOrString93(value: Double): DoubleOrString93 = value.unsafeCast<DoubleOrString93>()
+inline fun DoubleOrString93(value: String): DoubleOrString93 = value.unsafeCast<DoubleOrString93>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString94
+
+inline fun DoubleOrString94(value: Double): DoubleOrString94 = value.unsafeCast<DoubleOrString94>()
+inline fun DoubleOrString94(value: String): DoubleOrString94 = value.unsafeCast<DoubleOrString94>()
+
+/**
  * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
  */
-external interface DoubleOrStringOrArrayDoubleOrString91
+external interface DoubleOrStringOrArrayDoubleOrString94
 
-inline fun DoubleOrStringOrArrayDoubleOrString91(value: Double): DoubleOrStringOrArrayDoubleOrString91 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString91>()
-inline fun DoubleOrStringOrArrayDoubleOrString91(value: String): DoubleOrStringOrArrayDoubleOrString91 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString91>()
-inline fun DoubleOrStringOrArrayDoubleOrString91(value: Array<DoubleOrString91>): DoubleOrStringOrArrayDoubleOrString91 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString91>()
+inline fun DoubleOrStringOrArrayDoubleOrString94(value: Double): DoubleOrStringOrArrayDoubleOrString94 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString94>()
+inline fun DoubleOrStringOrArrayDoubleOrString94(value: String): DoubleOrStringOrArrayDoubleOrString94 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString94>()
+inline fun DoubleOrStringOrArrayDoubleOrString94(value: Array<DoubleOrString94>): DoubleOrStringOrArrayDoubleOrString94 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString94>()
+
+/**
+ * 上游联合类型：`number` | `auto`。
+ */
+external interface DoubleOrString95
+
+inline fun DoubleOrString95(value: Double): DoubleOrString95 = value.unsafeCast<DoubleOrString95>()
+inline fun DoubleOrString95(value: String): DoubleOrString95 = value.unsafeCast<DoubleOrString95>()
+
+/**
+ * 上游联合类型：`number` | `auto` | `array<union(lit:'auto'|ref:number)>`。
+ */
+external interface DoubleOrStringOrArrayDoubleOrString95
+
+inline fun DoubleOrStringOrArrayDoubleOrString95(value: Double): DoubleOrStringOrArrayDoubleOrString95 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString95>()
+inline fun DoubleOrStringOrArrayDoubleOrString95(value: String): DoubleOrStringOrArrayDoubleOrString95 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString95>()
+inline fun DoubleOrStringOrArrayDoubleOrString95(value: Array<DoubleOrString95>): DoubleOrStringOrArrayDoubleOrString95 = value.unsafeCast<DoubleOrStringOrArrayDoubleOrString95>()
 
 /**
  * 上游联合类型：`{ … }` | `number`。
@@ -2989,18 +3042,18 @@ inline fun BooleanOrIEmptyTip4(value: IEmptyTip): BooleanOrIEmptyTip4 = value.un
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString92
+external interface DoubleOrString96
 
-inline fun DoubleOrString92(value: Double): DoubleOrString92 = value.unsafeCast<DoubleOrString92>()
-inline fun DoubleOrString92(value: String): DoubleOrString92 = value.unsafeCast<DoubleOrString92>()
+inline fun DoubleOrString96(value: Double): DoubleOrString96 = value.unsafeCast<DoubleOrString96>()
+inline fun DoubleOrString96(value: String): DoubleOrString96 = value.unsafeCast<DoubleOrString96>()
 
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString93
+external interface DoubleOrString97
 
-inline fun DoubleOrString93(value: Double): DoubleOrString93 = value.unsafeCast<DoubleOrString93>()
-inline fun DoubleOrString93(value: String): DoubleOrString93 = value.unsafeCast<DoubleOrString93>()
+inline fun DoubleOrString97(value: Double): DoubleOrString97 = value.unsafeCast<DoubleOrString97>()
+inline fun DoubleOrString97(value: String): DoubleOrString97 = value.unsafeCast<DoubleOrString97>()
 
 /**
  * 上游联合类型：`boolean` | `IAnimationAppear`。
@@ -3013,10 +3066,26 @@ inline fun BooleanOrIAnimationAppear4(value: IAnimationAppear): BooleanOrIAnimat
 /**
  * 上游联合类型：`number` | `auto`。
  */
-external interface DoubleOrString94
+external interface DoubleOrString98
 
-inline fun DoubleOrString94(value: Double): DoubleOrString94 = value.unsafeCast<DoubleOrString94>()
-inline fun DoubleOrString94(value: String): DoubleOrString94 = value.unsafeCast<DoubleOrString94>()
+inline fun DoubleOrString98(value: Double): DoubleOrString98 = value.unsafeCast<DoubleOrString98>()
+inline fun DoubleOrString98(value: String): DoubleOrString98 = value.unsafeCast<DoubleOrString98>()
+
+/**
+ * 上游联合类型：`IRowDimension` | `string`。
+ */
+external interface IRowDimensionOrString6
+
+inline fun IRowDimensionOrString6(value: IRowDimension): IRowDimensionOrString6 = value.unsafeCast<IRowDimensionOrString6>()
+inline fun IRowDimensionOrString6(value: String): IRowDimensionOrString6 = value.unsafeCast<IRowDimensionOrString6>()
+
+/**
+ * 上游联合类型：`IIndicator` | `string`。
+ */
+external interface IIndicatorOrString3
+
+inline fun IIndicatorOrString3(value: IIndicator): IIndicatorOrString3 = value.unsafeCast<IIndicatorOrString3>()
+inline fun IIndicatorOrString3(value: String): IIndicatorOrString3 = value.unsafeCast<IIndicatorOrString3>()
 
 /**
  * 上游联合类型：`string` | `IEditor`。
@@ -3072,23 +3141,23 @@ inline fun BooleanOrSelectAllOnCtrlAOption(value: SelectAllOnCtrlAOption): Boole
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble94
+external interface StringOrDouble112
 
-inline fun StringOrDouble94(value: String): StringOrDouble94 = value.unsafeCast<StringOrDouble94>()
-inline fun StringOrDouble94(value: Double): StringOrDouble94 = value.unsafeCast<StringOrDouble94>()
-
-/**
- * 上游联合类型：`string` | `number`。
- */
-external interface StringOrDouble95
-
-inline fun StringOrDouble95(value: String): StringOrDouble95 = value.unsafeCast<StringOrDouble95>()
-inline fun StringOrDouble95(value: Double): StringOrDouble95 = value.unsafeCast<StringOrDouble95>()
+inline fun StringOrDouble112(value: String): StringOrDouble112 = value.unsafeCast<StringOrDouble112>()
+inline fun StringOrDouble112(value: Double): StringOrDouble112 = value.unsafeCast<StringOrDouble112>()
 
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble96
+external interface StringOrDouble113
 
-inline fun StringOrDouble96(value: String): StringOrDouble96 = value.unsafeCast<StringOrDouble96>()
-inline fun StringOrDouble96(value: Double): StringOrDouble96 = value.unsafeCast<StringOrDouble96>()
+inline fun StringOrDouble113(value: String): StringOrDouble113 = value.unsafeCast<StringOrDouble113>()
+inline fun StringOrDouble113(value: Double): StringOrDouble113 = value.unsafeCast<StringOrDouble113>()
+
+/**
+ * 上游联合类型：`string` | `number`。
+ */
+external interface StringOrDouble114
+
+inline fun StringOrDouble114(value: String): StringOrDouble114 = value.unsafeCast<StringOrDouble114>()
+inline fun StringOrDouble114(value: Double): StringOrDouble114 = value.unsafeCast<StringOrDouble114>()

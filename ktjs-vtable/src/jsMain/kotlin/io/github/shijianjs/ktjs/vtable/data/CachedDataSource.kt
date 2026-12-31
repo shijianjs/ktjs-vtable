@@ -6,6 +6,7 @@
 
 package io.github.shijianjs.ktjs.vtable.data
 
+import io.github.shijianjs.ktjs.vtable.gantt.DataSourceBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
 import io.github.shijianjs.ktjs.vtable.tsTypes.IListTableDataConfig
 import io.github.shijianjs.ktjs.vtable.tsTypes.IPagination
@@ -13,26 +14,25 @@ import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.define.ColumnsDefine
 import kotlin.js.JsAny
 import kotlin.js.JsName
 
-open external class CachedDataSource : DataSource {
+open external class CachedDataSource : DataSourceBase {
     var groupAggregator: JsAny
     constructor(opt: DataSourceParam?, dataConfig: IListTableDataConfig?, pagination: IPagination?, columns: ColumnsDefine?, rowHierarchyType: GridOrTree?, hierarchyExpandLevel: Double?)
     fun clearCache()
+    fun release()
+    fun _generateFieldAggragations()
     @JsName("processRecords")
     fun typedProcessRecords(records: Array<JsAny>): JsAny
-    @JsName("getGroupLength")
-    fun typedGetGroupLength(): Double
+    fun getGroupLength(): Double
     fun updateGroup()
-    fun getOriginRecordIndexForGroup(recordIndex: DoubleOrArrayDouble17): Double
-    fun addRecordsForGroup(recordArr: Array<JsAny>, recordIndex: DoubleOrArrayDouble18?)
-    fun deleteRecordsForGroup(recordIndexs: Array<DoubleOrArrayDouble19>)
-    fun updateRecordsForGroup(records: Array<JsAny>, recordIndexs: Array<DoubleOrArrayDouble20>)
-    fun addRecordsForTree(recordArr: Array<JsAny>, recordIndex: DoubleOrArrayDouble21?)
-    fun deleteRecordsForTree(recordIndexs: Array<DoubleOrArrayDouble22>): Array<DoubleOrArrayDouble23>
-    fun updateRecordsForTree(records: Array<JsAny>, recordIndexs: Array<DoubleOrArrayDouble24>)
-    @JsName("adjustBeforeChangedRecordsMap")
-    fun typedAdjustBeforeChangedRecordsMap(insertIndex: DoubleOrArrayDouble26, insertCount: Double, type: AddOrDelete?)
-    @JsName("cacheBeforeChangedRecord")
-    fun typedCacheBeforeChangedRecord(dataIndex: DoubleOrArrayDouble29, table: BaseTableAPI?)
+    fun getOriginRecordIndexForGroup(recordIndex: DoubleOrArrayDouble18): Double
+    fun addRecordsForGroup(recordArr: Array<JsAny>, recordIndex: DoubleOrArrayDouble19?)
+    fun deleteRecordsForGroup(recordIndexs: Array<DoubleOrArrayDouble20>)
+    fun updateRecordsForGroup(records: Array<JsAny>, recordIndexs: Array<DoubleOrArrayDouble21>)
+    fun addRecordsForTree(recordArr: Array<JsAny>, recordIndex: DoubleOrArrayDouble22?)
+    fun deleteRecordsForTree(recordIndexs: Array<DoubleOrArrayDouble23>): Array<DoubleOrArrayDouble24>
+    fun updateRecordsForTree(records: Array<JsAny>, recordIndexs: Array<DoubleOrArrayDouble25>)
+    fun adjustBeforeChangedRecordsMap(insertIndex: DoubleOrArrayDouble26, insertCount: Double, type: AddOrDelete?)
+    fun cacheBeforeChangedRecord(dataIndex: DoubleOrArrayDouble27, table: BaseTableAPI?)
     fun getGroupSeriesNumber(showIndex: Double): Double
 }
 

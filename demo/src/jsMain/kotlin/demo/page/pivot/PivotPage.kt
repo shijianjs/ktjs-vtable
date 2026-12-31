@@ -15,7 +15,9 @@ import io.github.shijianjs.ktjs.vtable.tsTypes.StandardOrAdaptiveOrAutoWidths
 import io.github.shijianjs.ktjs.vtable.dsl.pivotTableOptions
 import io.github.shijianjs.ktjs.vtable.dsl.records
 import io.github.shijianjs.ktjs.vtable.dsl.row
+import io.github.shijianjs.ktjs.vtable.tsTypes.IIndicatorOrString3
 import io.github.shijianjs.ktjs.vtable.tsTypes.IPivotTableDataConfig
+import io.github.shijianjs.ktjs.vtable.tsTypes.IRowDimensionOrString6
 import kotlin.js.unsafeCast
 import js.objects.unsafeJso
 import kotlin.js.JsAny
@@ -102,7 +104,7 @@ internal class PivotPage : DemoPage() {
                 dimensionKey = "region"
                 title = pivotTexts.current.dimRegion
             },
-        )
+        ).unsafeCast<Array<IRowDimensionOrString6>>()
         columns = arrayOf<JsAny>(
             unsafeJso<PivotDimension> {
                 dimensionKey = "category"
@@ -118,7 +120,7 @@ internal class PivotPage : DemoPage() {
                 indicatorKey = "profit"
                 title = pivotTexts.current.indProfit
             },
-        )
+        ).unsafeCast<Array<IIndicatorOrString3>>()
         dataConfig = unsafeJso<PivotDataConfig> {
             aggregationRules = arrayOf(
                 unsafeJso<PivotAggregationRule> {

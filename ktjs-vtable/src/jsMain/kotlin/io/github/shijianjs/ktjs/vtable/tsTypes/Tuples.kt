@@ -18,13 +18,6 @@ inline fun ScrollStyleHorizontalPaddingTuple(value0: Double, value1: Double, val
 /**
  * 上游元组类型（真数组）。
  */
-external interface TableEventHandlersEventArgumentMapHideMenuTuple
+external interface TableEventHandlersEventArgumentMapBaseHideMenuTuple
 
-inline fun TableEventHandlersEventArgumentMapHideMenuTuple(): TableEventHandlersEventArgumentMapHideMenuTuple = arrayOf<JsAny>().unsafeCast<TableEventHandlersEventArgumentMapHideMenuTuple>()
-
-/**
- * 上游元组类型（真数组）。
- */
-external interface SparklineSpecDomainTuple
-
-inline fun SparklineSpecDomainTuple(value0: Double, value1: Double): SparklineSpecDomainTuple = arrayOf<JsAny>(value0, value1).unsafeCast<SparklineSpecDomainTuple>()
+inline fun TableEventHandlersEventArgumentMapBaseHideMenuTuple(): TableEventHandlersEventArgumentMapBaseHideMenuTuple = arrayOf<JsAny>().unsafeCast<TableEventHandlersEventArgumentMapBaseHideMenuTuple>()

@@ -12,6 +12,7 @@ import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColumnIconOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.SortOrder
 import io.github.shijianjs.ktjs.vtable.tsTypes.SvgIcon
+import io.github.shijianjs.ktjs.vtable.tsTypes.column.HeaderTypeOption
 import kotlin.js.JsAny
 
 open external class HeaderHelper {
@@ -34,6 +35,6 @@ open external class HeaderHelper {
     fun getDropDownIconRect(cellRect: RectProps, marginTop: Double, baseline: String?): RectProps
     fun getHierarchyIcon(col: Double, row: Double): SvgIcon
     fun getHierarchyIconWidth(): Double
-    fun getStyleClass(headerType: JsAny): JsAny
+    fun getStyleClass(headerType: HeaderTypeOption): JsAny
     fun setTableColumnsEditor()
 }

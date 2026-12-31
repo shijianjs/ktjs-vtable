@@ -32,15 +32,3 @@ object UpOrDowns {
     inline val up: UpOrDown get() = UpOrDown("up")
     inline val down: UpOrDown get() = UpOrDown("down")
 }
-
-/**
- * 上游字符串字面量联合：`left`、`right`。
- */
-sealed external interface LeftOrRight
-
-inline fun LeftOrRight(value: String): LeftOrRight = value.unsafeCast<LeftOrRight>()
-
-object LeftOrRights {
-    inline val left: LeftOrRight get() = LeftOrRight("left")
-    inline val right: LeftOrRight get() = LeftOrRight("right")
-}

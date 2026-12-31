@@ -9,7 +9,8 @@ hand-written.
 Usage::
 
     python3 scripts/generate-api.py --types build/js/node_modules/@visactor/vtable/es \
-        --editors-types build/js/node_modules/@visactor/vtable-editors/es --emit
+        --editors-types build/js/node_modules/@visactor/vtable-editors/es \
+        --extra-types gantt=build/js/node_modules/@visactor/vtable-gantt/es --emit
     python3 scripts/generate-api.py --types ... --stats
 
 ``--stats`` prints the size of the public surface without writing anything; ``--emit`` writes the
@@ -895,6 +896,8 @@ class ParsedFile:
     # `export { A, B as C }` without `from`: the names come from this file (via its imports or its
     # own declarations). Upstream's `index.d.ts` exports most of its surface this way.
     local_exports: dict[str, str] = field(default_factory=dict)  # public name -> local name
+    # Name of the declaration exported with `export default`, if the file has one.
+    default_export: str | None = None
     star_reexports: list[str] = field(default_factory=list)
 
 
@@ -995,6 +998,8 @@ def parse_file(path: str, rel: str) -> ParsedFile:
             decl = parse_declaration(statement, rel, _doc_before(src, match.start()))
             if decl is not None:
                 parsed.decls[decl.name] = decl
+                if statement.lstrip().startswith(("export default", "export declare default")):
+                    parsed.default_export = decl.name
         pos = end
 
     return parsed
@@ -1383,9 +1388,12 @@ class Universe:
             return {}
         out: dict[str, tuple[str, str]] = {}
         for rel_target in parsed.star_reexports:
-            if rel_target in self.skip_star:
+            # `export * from './search-component'` names a directory: resolve it to its `index.d.ts`
+            # before recursing, the same way `file_key` resolves named imports.
+            resolved = self.file_key(rel_target) or rel_target
+            if rel_target in self.skip_star or resolved in self.skip_star:
                 continue
-            out.update(self.exports_of(rel_target, seen))
+            out.update(self.exports_of(resolved, seen))
         for name, target in parsed.reexports.items():
             target_file, original = target
             entry = self.module_entry(target_file)
@@ -1418,6 +1426,12 @@ class Universe:
                 # the members of that module, not one opaque namespace value.
                 out.update(self.exports_of(resolved_file, set()))
                 continue
+            if original == "default":
+                # `import VTableSheet from './components/vtable-sheet'; export { VTableSheet }`.
+                default_name = self.files[resolved_file].default_export
+                if default_name is not None:
+                    out[public] = (resolved_file, default_name)
+                    continue
             exported = self.exports_of(resolved_file, set())
             if original in exported:
                 out[public] = exported[original]
@@ -1652,6 +1666,12 @@ KOTLIN_PACKAGE = "io.github.shijianjs.ktjs.vtable"
 ROOT_MODULES = {
     "vtable": "@visactor/vtable",
     "editors": "@visactor/vtable-editors",
+    "export": "@visactor/vtable-export",
+    "search": "@visactor/vtable-search",
+    "plugins": "@visactor/vtable-plugins",
+    "gantt": "@visactor/vtable-gantt",
+    "sheet": "@visactor/vtable-sheet",
+    "calendar": "@visactor/vtable-calendar",
 }
 
 #: Upstream declarations that exist but must not become Kotlin names of their own.
@@ -1662,12 +1682,14 @@ def build_universe(args) -> Universe:
     roots = {"vtable": args.types}
     if args.editors_types:
         roots["editors"] = args.editors_types
+    for item in args.extra_types or []:
+        name, _, path = item.partition("=")
+        if not name or not path or name not in ROOT_MODULES:
+            raise SystemExit(f"--extra-types expects <root>=<dir> with root in {sorted(ROOT_MODULES)}: {item}")
+        roots[name] = path
     return Universe(
         roots,
-        modules={
-            "@visactor/vtable": "vtable",
-            "@visactor/vtable-editors": "editors",
-        },
+        modules={module: root for root, module in ROOT_MODULES.items()},
     )
 
 
@@ -1727,11 +1749,11 @@ def module_for(rel: str) -> str:
     * `@visactor/vtable` has no `exports` map, so a `.d.ts` path is imported directly — but the
       Kotlin/JS webpack config treats the generated bundle as strict ESM, so the specifier needs the
       runtime `.js` suffix even though the declaration file is `.d.ts`.
-    * `@visactor/vtable-editors` exposes only `"."` in its `exports` map; deep imports are rejected
+    * Every other wrapped package exposes only `"."` in its `exports` map; deep imports are rejected
       by the resolver, so every declaration comes from the package root.
     """
     prefix, _, path = rel.partition("/")
-    if prefix == "editors":
+    if prefix != "vtable":
         return ROOT_MODULES[prefix]
     path = path[: -len(".d.ts")] if path.endswith(".d.ts") else path
     return "%s/es/%s.js" % (ROOT_MODULES[prefix], path)
@@ -1750,9 +1772,9 @@ def surface_report(decls, public, unresolved, fallbacks, version: str) -> str:
         "",
         "Generated by `scripts/generate-api.py`; do not edit by hand.",
         "",
-        "- Upstream: `@visactor/vtable` %s and `@visactor/vtable-editors` %s (`es/*.d.ts`)"
-        % (version, version),
-        "- Public names exported by the two `index.d.ts`: %d" % len(public),
+        "- Upstream: `@visactor/vtable` and its open-source subpackages (`-editors`, `-export`, `-search`, `-plugins`, `-gantt`, `-sheet`, `-calendar`) %s (`es/*.d.ts`)"
+        % version,
+        "- Public names exported by the `index.d.ts` files: %d" % len(public),
         "- Reachable declarations: %d" % len(decls),
         "",
         "## Declaration kinds",
@@ -1811,6 +1833,31 @@ def emit(args, universe, public, decls, kotlin_names) -> int:
     emitted_names: set[str] = set()
     per_file: dict[tuple[str, str], list[tuple[str, tuple[str, str]]]] = {}
     module_of: dict[tuple[str, str], str] = {}
+
+    # Sub-packages flatten to one folder per npm package, so two upstream files with the same base
+    # name (`index.d.ts` in different directories) would collide; prefix the directory segments of
+    # only the colliding files.
+    from collections import Counter
+    base_names = {rel: ktjs_emitter.kotlin_file_name(rel) for rel in {key[0] for key in decls}}
+    counts = Counter((ktjs_emitter.kotlin_package(rel), name) for rel, name in base_names.items())
+    used_files: set[tuple[str, str]] = set()
+    file_for: dict[str, str] = {}
+    for rel in sorted(base_names):
+        package = ktjs_emitter.kotlin_package(rel)
+        name = base_names[rel]
+        if counts[(package, name)] > 1:
+            dirs = rel.split("/")[1:-1]
+            prefix = "".join(ktjs_emitter.pascal(part) for part in dirs)
+            name = prefix + name
+        candidate = name
+        counter = 2
+        while (package, candidate) in used_files:
+            stem = candidate[:-3] if candidate.endswith(".kt") else candidate
+            candidate = f"{stem}{counter}.kt"
+            counter += 1
+        used_files.add((package, candidate))
+        file_for[rel] = candidate
+
     for key in sorted(decls):
         if key[1] in SKIPPED_NAMES:
             continue
@@ -1824,7 +1871,7 @@ def emit(args, universe, public, decls, kotlin_names) -> int:
             continue
         emitted_names.add(name)
         package = ktjs_emitter.kotlin_package(key[0])
-        file_name = ktjs_emitter.kotlin_file_name(key[0])
+        file_name = file_for[key[0]]
         entry_key = (package, file_name)
         modules_for_key = module_for(key[0])
         module_of[entry_key] = modules_for_key
@@ -1917,6 +1964,12 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--types", required=True, help="@visactor/vtable/es")
     parser.add_argument("--editors-types", help="@visactor/vtable-editors/es")
+    parser.add_argument(
+        "--extra-types",
+        action="append",
+        metavar="ROOT=DIR",
+        help="another wrapped package's es/ directory, e.g. gantt=node_modules/@visactor/vtable-gantt/es",
+    )
     parser.add_argument("--entry", default="index.d.ts")
     parser.add_argument("--stats", action="store_true")
     parser.add_argument("--emit", action="store_true", help="write the Kotlin declarations")

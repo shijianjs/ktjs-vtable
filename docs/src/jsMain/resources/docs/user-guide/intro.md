@@ -21,17 +21,17 @@ and rows.
 | --- | --- | --- |
 | `@visactor/vtable` | `ListTable`, `PivotTable`, `PivotChart`, events, themes, `register` namespace | wrapped |
 | `@visactor/vtable-editors` | input, text area and date input cell editors | wrapped |
-| `@visactor/vtable-export` | CSV / Excel export | not started |
-| `@visactor/vtable-search` | in-table search | not started |
-| `@visactor/vtable-plugins` | selection, context menu and other plugins | not started |
-| `@visactor/vtable-gantt` | Gantt view | not started |
-| `@visactor/vtable-sheet` | spreadsheet view | not started |
-| `@visactor/vtable-calendar` | calendar view | not started |
+| `@visactor/vtable-export` | CSV / Excel export | wrapped |
+| `@visactor/vtable-search` | in-table search | wrapped |
+| `@visactor/vtable-plugins` | selection, context menu and other plugins | wrapped |
+| `@visactor/vtable-gantt` | Gantt view | wrapped |
+| `@visactor/vtable-sheet` | spreadsheet view | wrapped |
+| `@visactor/vtable-calendar` | calendar view | wrapped |
 | `@visactor/react-vtable`, `-vue-vtable`, `-openinula-vtable` | framework bindings | deliberately excluded |
 
 The framework bindings are excluded because Kotlin/JS applications construct tables directly and have
-no use for React / Vue / OpenInula components. The pending packages are tracked in
-[Package coverage](scope.md), which is the authoritative checklist.
+no use for React / Vue / OpenInula components. Per-package details are in
+[Package coverage](scope.md).
 
 Everything published is MIT-licensed: VTable itself is MIT, and the wrapper only adds declarations and
 a thin DSL — the runtime code comes from the upstream packages.
@@ -46,7 +46,8 @@ a thin DSL — the runtime code comes from the upstream packages.
 
 `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` is generated and must not be edited by
 hand. The directory tree of upstream `@visactor/vtable/es` becomes sub-packages
-(`core`, `components`, `tsTypes`, …), and `@visactor/vtable-editors` has its own `editors` package. The
+(`core`, `components`, `tsTypes`, …); the other packages each get one flat sub-package
+(`editors`, `export`, `search`, `plugins`, `gantt`, `sheet`, `calendar`). The
 sibling `dsl` package is hand-written and the generator leaves it alone. How to regenerate the
 declarations is described in [Generator and generated declarations](../development/generator.md).
 

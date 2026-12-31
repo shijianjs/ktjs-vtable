@@ -5,18 +5,11 @@
 
 package io.github.shijianjs.ktjs.vtable.data
 
+import io.github.shijianjs.ktjs.vtable.gantt.DataSourceBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldDef
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldFormat
 import kotlin.js.JsAny
 import kotlin.js.unsafeCast
-
-/**
- * 上游联合类型：`number` | `array<ref:number>`。
- */
-external interface DoubleOrArrayDouble17
-
-inline fun DoubleOrArrayDouble17(value: Double): DoubleOrArrayDouble17 = value.unsafeCast<DoubleOrArrayDouble17>()
-inline fun DoubleOrArrayDouble17(value: Array<Double>): DoubleOrArrayDouble17 = value.unsafeCast<DoubleOrArrayDouble17>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
@@ -99,6 +92,14 @@ inline fun DoubleOrArrayDouble27(value: Double): DoubleOrArrayDouble27 = value.u
 inline fun DoubleOrArrayDouble27(value: Array<Double>): DoubleOrArrayDouble27 = value.unsafeCast<DoubleOrArrayDouble27>()
 
 /**
+ * 上游联合类型：`DataSourceParam` | `DataSource`。
+ */
+external interface DataSourceParamOrDataSourceBase
+
+inline fun DataSourceParamOrDataSourceBase(value: DataSourceParam): DataSourceParamOrDataSourceBase = value.unsafeCast<DataSourceParamOrDataSourceBase>()
+inline fun DataSourceParamOrDataSourceBase(value: DataSourceBase): DataSourceParamOrDataSourceBase = value.unsafeCast<DataSourceParamOrDataSourceBase>()
+
+/**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
 external interface DoubleOrArrayDouble28
@@ -113,14 +114,6 @@ external interface DoubleOrArrayDouble29
 
 inline fun DoubleOrArrayDouble29(value: Double): DoubleOrArrayDouble29 = value.unsafeCast<DoubleOrArrayDouble29>()
 inline fun DoubleOrArrayDouble29(value: Array<Double>): DoubleOrArrayDouble29 = value.unsafeCast<DoubleOrArrayDouble29>()
-
-/**
- * 上游联合类型：`DataSourceParam` | `DataSource`。
- */
-external interface DataSourceParamOrDataSource
-
-inline fun DataSourceParamOrDataSource(value: DataSourceParam): DataSourceParamOrDataSource = value.unsafeCast<DataSourceParamOrDataSource>()
-inline fun DataSourceParamOrDataSource(value: DataSource): DataSourceParamOrDataSource = value.unsafeCast<DataSourceParamOrDataSource>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
@@ -139,6 +132,15 @@ inline fun DoubleOrArrayDouble31(value: Double): DoubleOrArrayDouble31 = value.u
 inline fun DoubleOrArrayDouble31(value: Array<Double>): DoubleOrArrayDouble31 = value.unsafeCast<DoubleOrArrayDouble31>()
 
 /**
+ * 上游联合类型：`array<ref:any>` | `DataSourceParam` | `DataSource`。
+ */
+external interface ArrayJsAnyOrDataSourceParamOrDataSourceBase
+
+inline fun ArrayJsAnyOrDataSourceParamOrDataSourceBase(value: Array<JsAny>): ArrayJsAnyOrDataSourceParamOrDataSourceBase = value.unsafeCast<ArrayJsAnyOrDataSourceParamOrDataSourceBase>()
+inline fun ArrayJsAnyOrDataSourceParamOrDataSourceBase(value: DataSourceParam): ArrayJsAnyOrDataSourceParamOrDataSourceBase = value.unsafeCast<ArrayJsAnyOrDataSourceParamOrDataSourceBase>()
+inline fun ArrayJsAnyOrDataSourceParamOrDataSourceBase(value: DataSourceBase): ArrayJsAnyOrDataSourceParamOrDataSourceBase = value.unsafeCast<ArrayJsAnyOrDataSourceParamOrDataSourceBase>()
+
+/**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
 external interface DoubleOrArrayDouble32
@@ -153,31 +155,6 @@ external interface DoubleOrArrayDouble33
 
 inline fun DoubleOrArrayDouble33(value: Double): DoubleOrArrayDouble33 = value.unsafeCast<DoubleOrArrayDouble33>()
 inline fun DoubleOrArrayDouble33(value: Array<Double>): DoubleOrArrayDouble33 = value.unsafeCast<DoubleOrArrayDouble33>()
-
-/**
- * 上游联合类型：`array<ref:any>` | `DataSourceParam` | `DataSource`。
- */
-external interface ArrayJsAnyOrDataSourceParamOrDataSource
-
-inline fun ArrayJsAnyOrDataSourceParamOrDataSource(value: Array<JsAny>): ArrayJsAnyOrDataSourceParamOrDataSource = value.unsafeCast<ArrayJsAnyOrDataSourceParamOrDataSource>()
-inline fun ArrayJsAnyOrDataSourceParamOrDataSource(value: DataSourceParam): ArrayJsAnyOrDataSourceParamOrDataSource = value.unsafeCast<ArrayJsAnyOrDataSourceParamOrDataSource>()
-inline fun ArrayJsAnyOrDataSourceParamOrDataSource(value: DataSource): ArrayJsAnyOrDataSourceParamOrDataSource = value.unsafeCast<ArrayJsAnyOrDataSourceParamOrDataSource>()
-
-/**
- * 上游联合类型：`number` | `array<ref:number>`。
- */
-external interface DoubleOrArrayDouble34
-
-inline fun DoubleOrArrayDouble34(value: Double): DoubleOrArrayDouble34 = value.unsafeCast<DoubleOrArrayDouble34>()
-inline fun DoubleOrArrayDouble34(value: Array<Double>): DoubleOrArrayDouble34 = value.unsafeCast<DoubleOrArrayDouble34>()
-
-/**
- * 上游联合类型：`number` | `array<ref:number>`。
- */
-external interface DoubleOrArrayDouble35
-
-inline fun DoubleOrArrayDouble35(value: Double): DoubleOrArrayDouble35 = value.unsafeCast<DoubleOrArrayDouble35>()
-inline fun DoubleOrArrayDouble35(value: Array<Double>): DoubleOrArrayDouble35 = value.unsafeCast<DoubleOrArrayDouble35>()
 
 /**
  * 上游联合类型：`FieldDef` | `FieldFormat` | `number`。
@@ -196,6 +173,22 @@ external interface FieldDefOrFieldFormatOrDouble2
 inline fun FieldDefOrFieldFormatOrDouble2(value: FieldDef): FieldDefOrFieldFormatOrDouble2 = value.unsafeCast<FieldDefOrFieldFormatOrDouble2>()
 inline fun FieldDefOrFieldFormatOrDouble2(value: FieldFormat): FieldDefOrFieldFormatOrDouble2 = value.unsafeCast<FieldDefOrFieldFormatOrDouble2>()
 inline fun FieldDefOrFieldFormatOrDouble2(value: Double): FieldDefOrFieldFormatOrDouble2 = value.unsafeCast<FieldDefOrFieldFormatOrDouble2>()
+
+/**
+ * 上游联合类型：`number` | `array<ref:number>`。
+ */
+external interface DoubleOrArrayDouble34
+
+inline fun DoubleOrArrayDouble34(value: Double): DoubleOrArrayDouble34 = value.unsafeCast<DoubleOrArrayDouble34>()
+inline fun DoubleOrArrayDouble34(value: Array<Double>): DoubleOrArrayDouble34 = value.unsafeCast<DoubleOrArrayDouble34>()
+
+/**
+ * 上游联合类型：`number` | `array<ref:number>`。
+ */
+external interface DoubleOrArrayDouble35
+
+inline fun DoubleOrArrayDouble35(value: Double): DoubleOrArrayDouble35 = value.unsafeCast<DoubleOrArrayDouble35>()
+inline fun DoubleOrArrayDouble35(value: Array<Double>): DoubleOrArrayDouble35 = value.unsafeCast<DoubleOrArrayDouble35>()
 
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
@@ -260,19 +253,3 @@ external interface DoubleOrArrayDouble43
 
 inline fun DoubleOrArrayDouble43(value: Double): DoubleOrArrayDouble43 = value.unsafeCast<DoubleOrArrayDouble43>()
 inline fun DoubleOrArrayDouble43(value: Array<Double>): DoubleOrArrayDouble43 = value.unsafeCast<DoubleOrArrayDouble43>()
-
-/**
- * 上游联合类型：`number` | `array<ref:number>`。
- */
-external interface DoubleOrArrayDouble44
-
-inline fun DoubleOrArrayDouble44(value: Double): DoubleOrArrayDouble44 = value.unsafeCast<DoubleOrArrayDouble44>()
-inline fun DoubleOrArrayDouble44(value: Array<Double>): DoubleOrArrayDouble44 = value.unsafeCast<DoubleOrArrayDouble44>()
-
-/**
- * 上游联合类型：`number` | `array<ref:number>`。
- */
-external interface DoubleOrArrayDouble45
-
-inline fun DoubleOrArrayDouble45(value: Double): DoubleOrArrayDouble45 = value.unsafeCast<DoubleOrArrayDouble45>()
-inline fun DoubleOrArrayDouble45(value: Array<Double>): DoubleOrArrayDouble45 = value.unsafeCast<DoubleOrArrayDouble45>()

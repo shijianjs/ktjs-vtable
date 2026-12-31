@@ -7,15 +7,22 @@ title: Generator and generated declarations
 
 ## Generated declarations
 
-`ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` is generated from the two npm
+`ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable/` is generated from the eight npm
 packages and must not be edited. `scripts/generate-api.py` reads the `.d.ts` tree of each package and
-emits one Kotlin file per upstream module (under the sub-package that mirrors its directory)
-plus shared files for unions, literal constants and the API surface report:
+emits one Kotlin file per upstream module (in the sub-package that mirrors the core's directory, or in
+the package's own flat sub-package) plus shared files for unions, literal constants and the API
+surface report:
 
 ```bash
 python scripts/generate-api.py \
     --types node_modules/@visactor/vtable/es \
     --editors-types node_modules/@visactor/vtable-editors/es \
+    --extra-types export=node_modules/@visactor/vtable-export/es \
+    --extra-types search=node_modules/@visactor/vtable-search/es \
+    --extra-types plugins=node_modules/@visactor/vtable-plugins/es \
+    --extra-types gantt=node_modules/@visactor/vtable-gantt/es \
+    --extra-types sheet=node_modules/@visactor/vtable-sheet/es \
+    --extra-types calendar=node_modules/@visactor/vtable-calendar/es \
     --emit
 ```
 
@@ -23,11 +30,12 @@ python scripts/generate-api.py \
 | --- | --- |
 | `--types` | the `.d.ts` directory of `@visactor/vtable` |
 | `--editors-types` | the `.d.ts` directory of `@visactor/vtable-editors` |
+| `--extra-types ROOT=DIR` | another wrapped package: the root name (which names its flat sub-package) and its `.d.ts` directory; repeatable |
 | `--emit` | write the Kotlin files (without it the script only reports) |
 | `--out` | output directory, default `ktjs-vtable/src/jsMain/kotlin/io/github/shijianjs/ktjs/vtable` |
 | `--report` | where the surface report goes, default `docs/development/api-surface-report.md` |
 
-Current output: 444 reachable declarations, 277 exported names, 206 Kotlin files. The report lists the
+Current output: 878 reachable declarations, 631 exported names, 356 Kotlin files. The report lists the
 declarations that could not be expressed directly (index signatures, intersections, unresolved
 references) so the gap is visible instead of hidden.
 
@@ -46,13 +54,18 @@ flowchart LR
 
 ## Rules the generator follows
 
-- The upstream directory tree becomes sub-packages (`core`, `components`, `tsTypes`, `bodyHelper`,
-  `headerHelper`, …), with `@visactor/vtable-editors` in its own `editors` package; hyphenated
-  directories become lower-camel segments. Declarations in different packages import each other by
+- The upstream directory tree of the core becomes sub-packages (`core`, `components`, `tsTypes`,
+  `bodyHelper`, `headerHelper`, …), with hyphenated directories becoming lower-camel segments. Every
+  sibling package (`editors`, `export`, `search`, `plugins`, `gantt`, `sheet`, `calendar`) gets one
+  flat sub-package; colliding file names inside one are disambiguated by the upstream directory prefix
+  (`export/csv/index.d.ts` → `CsvIndex.kt`). Declarations in different packages import each other by
   simple name.
 - One Kotlin file per upstream module, each with `@file:JsModule` pointing at the runtime `.js` path
-  (`@visactor/vtable/es/...js`). `@visactor/vtable-editors` exposes only its root in `exports`, so all
-  of its declarations import the package root.
+  (`@visactor/vtable/es/...js`). The sibling packages expose only their root in `exports`, so all of
+  their declarations import `@visactor/vtable-<name>`.
+- `export * from './dir'` resolves the directory to `dir/index.d.ts`, and a default export re-exported
+  by name (`export default class X` + `import X from` + `export { X }`) resolves through the module's
+  default export; without those two rules whole packages emit an empty surface.
 - A public alias wins the short Kotlin name (`ListTableAll` becomes `ListTable`), and the upstream
   export keeps its own spelling through `@JsName`.
 - External classes are `open` (upstream subclasses its own types) and cannot implement interfaces, so

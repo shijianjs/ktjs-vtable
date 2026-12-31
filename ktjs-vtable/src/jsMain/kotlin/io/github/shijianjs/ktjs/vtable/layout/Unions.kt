@@ -7,7 +7,7 @@ package io.github.shijianjs.ktjs.vtable.layout
 
 import io.github.shijianjs.ktjs.vtable.PivotChart
 import io.github.shijianjs.ktjs.vtable.PivotTableBase
-import io.github.shijianjs.ktjs.vtable.tsTypes.CellInfo
+import io.github.shijianjs.ktjs.vtable.export.CellInfoBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.ColumnIconOption
 import io.github.shijianjs.ktjs.vtable.tsTypes.IDimensionInfo
 import io.github.shijianjs.ktjs.vtable.tsTypes.IPivotTableCellHeaderPaths
@@ -15,7 +15,27 @@ import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.ColumnData
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.HeaderData
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.IndicatorData
 import io.github.shijianjs.ktjs.vtable.tsTypes.listTable.layoutMap.SeriesNumberColumnData
+import io.github.shijianjs.ktjs.vtable.tsTypes.pivotTable.dimension.IRowDimension
+import io.github.shijianjs.ktjs.vtable.tsTypes.pivotTable.indicator.IChartIndicator
+import io.github.shijianjs.ktjs.vtable.tsTypes.pivotTable.indicator.IIndicator
 import kotlin.js.unsafeCast
+
+/**
+ * 上游联合类型：`IRowDimension` | `string`。
+ */
+external interface IRowDimensionOrString
+
+inline fun IRowDimensionOrString(value: IRowDimension): IRowDimensionOrString = value.unsafeCast<IRowDimensionOrString>()
+inline fun IRowDimensionOrString(value: String): IRowDimensionOrString = value.unsafeCast<IRowDimensionOrString>()
+
+/**
+ * 上游联合类型：`IIndicator` | `IChartIndicator` | `string`。
+ */
+external interface IIndicatorOrIChartIndicatorOrString
+
+inline fun IIndicatorOrIChartIndicatorOrString(value: IIndicator): IIndicatorOrIChartIndicatorOrString = value.unsafeCast<IIndicatorOrIChartIndicatorOrString>()
+inline fun IIndicatorOrIChartIndicatorOrString(value: IChartIndicator): IIndicatorOrIChartIndicatorOrString = value.unsafeCast<IIndicatorOrIChartIndicatorOrString>()
+inline fun IIndicatorOrIChartIndicatorOrString(value: String): IIndicatorOrIChartIndicatorOrString = value.unsafeCast<IIndicatorOrIChartIndicatorOrString>()
 
 /**
  * 上游联合类型：`PivotTable` | `PivotChart`。
@@ -28,10 +48,10 @@ inline fun PivotTableBaseOrPivotChart(value: PivotChart): PivotTableBaseOrPivotC
 /**
  * 上游联合类型：`number` | `array<ref:number>`。
  */
-external interface DoubleOrArrayDouble46
+external interface DoubleOrArrayDouble69
 
-inline fun DoubleOrArrayDouble46(value: Double): DoubleOrArrayDouble46 = value.unsafeCast<DoubleOrArrayDouble46>()
-inline fun DoubleOrArrayDouble46(value: Array<Double>): DoubleOrArrayDouble46 = value.unsafeCast<DoubleOrArrayDouble46>()
+inline fun DoubleOrArrayDouble69(value: Double): DoubleOrArrayDouble69 = value.unsafeCast<DoubleOrArrayDouble69>()
+inline fun DoubleOrArrayDouble69(value: Array<Double>): DoubleOrArrayDouble69 = value.unsafeCast<DoubleOrArrayDouble69>()
 
 /**
  * 上游联合类型：`IndicatorData` | `SeriesNumberColumnData`。
@@ -116,10 +136,10 @@ inline fun ColumnDataOrSeriesNumberColumnData(value: SeriesNumberColumnData): Co
 /**
  * 上游联合类型：`string` | `number`。
  */
-external interface StringOrDouble45
+external interface StringOrDouble47
 
-inline fun StringOrDouble45(value: String): StringOrDouble45 = value.unsafeCast<StringOrDouble45>()
-inline fun StringOrDouble45(value: Double): StringOrDouble45 = value.unsafeCast<StringOrDouble45>()
+inline fun StringOrDouble47(value: String): StringOrDouble47 = value.unsafeCast<StringOrDouble47>()
+inline fun StringOrDouble47(value: Double): StringOrDouble47 = value.unsafeCast<StringOrDouble47>()
 
 /**
  * 上游联合类型：`string` | `ColumnIconOption`。
@@ -140,7 +160,7 @@ inline fun StringOrColumnIconOption3(value: ColumnIconOption): StringOrColumnIco
 /**
  * 上游联合类型：`array<union(ref:ColumnIconOption|ref:string)>` | `(…) => …`。
  */
-external interface ArrayStringOrColumnIconOption2OrCellInfoArrayStringOrColumnIconOption3
+external interface ArrayStringOrColumnIconOption2OrCellInfoBaseArrayStringOrColumnIconOption3
 
-inline fun ArrayStringOrColumnIconOption2OrCellInfoArrayStringOrColumnIconOption3(value: Array<StringOrColumnIconOption2>): ArrayStringOrColumnIconOption2OrCellInfoArrayStringOrColumnIconOption3 = value.unsafeCast<ArrayStringOrColumnIconOption2OrCellInfoArrayStringOrColumnIconOption3>()
-inline fun ArrayStringOrColumnIconOption2OrCellInfoArrayStringOrColumnIconOption3(noinline value: (CellInfo) -> Array<StringOrColumnIconOption3>): ArrayStringOrColumnIconOption2OrCellInfoArrayStringOrColumnIconOption3 = value.unsafeCast<ArrayStringOrColumnIconOption2OrCellInfoArrayStringOrColumnIconOption3>()
+inline fun ArrayStringOrColumnIconOption2OrCellInfoBaseArrayStringOrColumnIconOption3(value: Array<StringOrColumnIconOption2>): ArrayStringOrColumnIconOption2OrCellInfoBaseArrayStringOrColumnIconOption3 = value.unsafeCast<ArrayStringOrColumnIconOption2OrCellInfoBaseArrayStringOrColumnIconOption3>()
+inline fun ArrayStringOrColumnIconOption2OrCellInfoBaseArrayStringOrColumnIconOption3(noinline value: (CellInfoBase) -> Array<StringOrColumnIconOption3>): ArrayStringOrColumnIconOption2OrCellInfoBaseArrayStringOrColumnIconOption3 = value.unsafeCast<ArrayStringOrColumnIconOption2OrCellInfoBaseArrayStringOrColumnIconOption3>()

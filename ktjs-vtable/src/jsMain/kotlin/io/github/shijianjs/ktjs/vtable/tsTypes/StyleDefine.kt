@@ -18,7 +18,7 @@ external interface CellStyle {
     var bgColor: JsAny
     var fontSize: Double
     var fontFamily: String
-    var fontWeight: StringOrDouble4
+    var fontWeight: StringOrDouble6
     var fontVariant: String
     var fontStyle: String
     var lineHeight: Double
@@ -87,7 +87,7 @@ external interface FontWeightPropertyDefine
 
 inline fun FontWeightPropertyDefine(value: String): FontWeightPropertyDefine = value.unsafeCast<FontWeightPropertyDefine>()
 inline fun FontWeightPropertyDefine(value: Double): FontWeightPropertyDefine = value.unsafeCast<FontWeightPropertyDefine>()
-inline fun FontWeightPropertyDefine(noinline value: (StylePropertyFunctionArg) -> StringOrDouble5): FontWeightPropertyDefine = value.unsafeCast<FontWeightPropertyDefine>()
+inline fun FontWeightPropertyDefine(noinline value: (StylePropertyFunctionArg) -> StringOrDouble7): FontWeightPropertyDefine = value.unsafeCast<FontWeightPropertyDefine>()
 
 external interface IconPropertyDefine
 

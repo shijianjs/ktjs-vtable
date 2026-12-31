@@ -7,7 +7,9 @@
 package io.github.shijianjs.ktjs.vtable.tsTypes.dataset
 
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
+import io.github.shijianjs.ktjs.vtable.tsTypes.SortType
 import kotlin.js.JsAny
+import kotlin.js.JsName
 
 open external class Aggregator {
     var isAggregator: Boolean?
@@ -31,6 +33,37 @@ open external class Aggregator {
     fun reset()
 }
 
+open external class AvgAggregator : Aggregator {
+    var sum: Double
+    var count: Double
+    @JsName("field")
+    var typedField: String?
+    @JsName("recalculate")
+    fun typedRecalculate()
+    constructor(config: AggregatorOptions2)
+}
+
+open external class CountAggregator : Aggregator {
+    var count: Double
+    @JsName("field")
+    var typedField: String?
+    @JsName("recalculate")
+    fun typedRecalculate()
+    constructor(config: AggregatorOptions2)
+}
+
+open external class CustomAggregator : Aggregator {
+    var recalculateFromChildren: Boolean?
+    @JsName("field")
+    var typedField: String?
+    var aggregationFun: Function<*>?
+    var values: Array<StringOrDouble115>
+    var fieldValue: JsAny?
+    constructor(config: CustomAggregatorOptions)
+    @JsName("recalculate")
+    fun typedRecalculate()
+}
+
 external interface IAggregator {
     var records: Array<JsAny>
     var value: () -> JsAny
@@ -43,3 +76,72 @@ external interface IAggregator {
     var clearCacheValue: () -> JsAny
     var reset: () -> Unit
 }
+
+open external class MaxAggregator : Aggregator {
+    var max: Double
+    @JsName("field")
+    var typedField: String?
+    @JsName("recalculate")
+    fun typedRecalculate()
+    constructor(config: AggregatorOptions2)
+}
+
+open external class MinAggregator : Aggregator {
+    var min: Double
+    @JsName("field")
+    var typedField: String?
+    @JsName("recalculate")
+    fun typedRecalculate()
+    constructor(config: AggregatorOptions2)
+}
+
+open external class NoneAggregator : Aggregator {
+    @JsName("field")
+    var typedField: String?
+    var fieldValue: JsAny?
+    @JsName("recalculate")
+    fun typedRecalculate()
+    constructor(config: AggregatorOptions2)
+}
+
+open external class RecalculateAggregator : Aggregator {
+    @JsName("field")
+    var typedField: String?
+    var calculateFun: Function<*>
+    var fieldValue: JsAny?
+    var dependAggregators: Array<Aggregator>
+    var dependIndicatorKeys: Array<String>
+    constructor(config: RecalculateAggregatorOptions)
+    @JsName("recalculate")
+    fun typedRecalculate()
+}
+
+open external class RecordAggregator : Aggregator {
+    @JsName("recalculate")
+    fun typedRecalculate()
+    constructor(config: AggregatorOptions2)
+}
+
+open external class SumAggregator : Aggregator {
+    var sum: Double
+    var positiveSum: Double
+    var nagetiveSum: Double
+    @JsName("field")
+    var typedField: String?
+    var needSplitPositiveAndNegativeForSum: Boolean?
+    constructor(config: SumAggregatorOptions)
+    fun positiveValue(): Double
+    fun negativeValue(): Double
+    @JsName("recalculate")
+    fun typedRecalculate()
+}
+
+external fun indicatorSort(a: JsAny, b: JsAny): JsAny
+
+external fun naturalSort(`as`: JsAny, bs: JsAny, sortType: SortType): Double
+
+external val registeredAggregators: RegisteredAggregatorsOptions
+
+external fun sortBy(order: Array<String>): (JsAny, JsAny, SortType) -> Double
+
+external fun typeSort(a: JsAny, b: JsAny, sortType: SortType): Double

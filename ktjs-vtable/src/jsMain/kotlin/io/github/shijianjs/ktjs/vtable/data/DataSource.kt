@@ -8,7 +8,8 @@ package io.github.shijianjs.ktjs.vtable.data
 
 import io.github.shijianjs.ktjs.vtable.GridOrTreeOrGridTree
 import io.github.shijianjs.ktjs.vtable.aggregator
-import io.github.shijianjs.ktjs.vtable.event.EventTarget
+import io.github.shijianjs.ktjs.vtable.gantt.DataSourceBase
+import io.github.shijianjs.ktjs.vtable.gantt.EventTargetBase
 import io.github.shijianjs.ktjs.vtable.tsTypes.BaseTableAPI
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldData
 import io.github.shijianjs.ktjs.vtable.tsTypes.FieldDef
@@ -24,12 +25,12 @@ import js.collections.JsMap
 import kotlin.js.JsAny
 import kotlin.js.JsName
 
-open external class DataSource : EventTarget {
+open external class DataSource : EventTargetBase {
     var addRecordRule: ArrayOrObject
     var dataConfig: IListTableDataConfig
-    var dataSourceObj: DataSourceParamOrDataSource
-    var currentIndexedData: Array<DoubleOrArrayDouble30>?
-    var _currentPagerIndexedData: Array<DoubleOrArrayDouble31>
+    var dataSourceObj: DataSourceParamOrDataSourceBase
+    var currentIndexedData: Array<DoubleOrArrayDouble28>?
+    var _currentPagerIndexedData: Array<DoubleOrArrayDouble29>
     var hierarchyExpandLevel: Double
     var hasHierarchyStateExpand: Boolean
     var beforeChangedRecordsMap: JsMap<String, JsAny>
@@ -48,23 +49,23 @@ open external class DataSource : EventTarget {
     fun processRecords(records: Array<JsAny>): Array<JsAny>
     fun filteredChildren(records: Array<JsAny>): Array<JsAny>
     fun processRecord(record: JsAny)
-    fun initChildrenNodeHierarchy(indexKey: DoubleOrArrayDouble32, hierarchyExpandLevel: Double, currentLevel: Double, nodeData: JsAny): Double
+    fun initChildrenNodeHierarchy(indexKey: DoubleOrArrayDouble30, hierarchyExpandLevel: Double, currentLevel: Double, nodeData: JsAny): Double
     fun updatePagination(pagination: IPagination?)
-    fun getRecordIndexPaths(bodyShowIndex: Double): DoubleOrArrayDouble33
+    fun getRecordIndexPaths(bodyShowIndex: Double): DoubleOrArrayDouble31
     val records: Array<JsAny>
-    val source: ArrayJsAnyOrDataSourceParamOrDataSource
+    val source: ArrayJsAnyOrDataSourceParamOrDataSourceBase
     fun getRaw(index: Double): MaybePromiseOrUndefined
-    fun getIndexKey(index: Double): DoubleOrArrayDouble34
-    fun getTableIndex(colOrRow: DoubleOrArrayDouble35): Double
+    fun getIndexKey(index: Double): DoubleOrArrayDouble32
+    fun getTableIndex(colOrRow: DoubleOrArrayDouble33): Double
     fun getField(index: Double, `field`: FieldDefOrFieldFormatOrDouble, col: Double, row: Double, table: BaseTableAPI): FieldData
     fun getRawField(index: Double, `field`: FieldDefOrFieldFormatOrDouble2, col: Double, row: Double, table: BaseTableAPI): FieldData
     fun hasField(index: Double, `field`: FieldDef): Boolean
     fun getHierarchyState(index: Double): HierarchyState
     fun toggleHierarchyState(index: Double, bodyStartIndex: Double, bodyEndIndex: Double): DataSourceToggleHierarchyStateOptions
-    fun pushChildrenNode(indexKey: DoubleOrArrayDouble36, hierarchyState: HierarchyState, nodeData: JsAny): Double
+    fun pushChildrenNode(indexKey: DoubleOrArrayDouble34, hierarchyState: HierarchyState, nodeData: JsAny): Double
     fun changeFieldValue(value: FieldData, index: Double, `field`: FieldDef, col: Double?, row: Double?, table: BaseTableAPI?): JsAny
-    fun changeFieldValueByRecordIndex(value: FieldData, recordIndex: DoubleOrArrayDouble37, `field`: FieldDef, table: BaseTableAPI?): FieldData
-    fun cacheBeforeChangedRecord(dataIndex: DoubleOrArrayDouble38, table: BaseTableAPI?)
+    fun changeFieldValueByRecordIndex(value: FieldData, recordIndex: DoubleOrArrayDouble35, `field`: FieldDef, table: BaseTableAPI?): FieldData
+    fun cacheBeforeChangedRecord(dataIndex: DoubleOrArrayDouble36, table: BaseTableAPI?)
     fun setRecord(record: JsAny, index: Double)
     fun addRecord(record: JsAny, index: Double, syncToOriginalRecords: Boolean?)
     fun addRecords(recordArr: JsAny, index: Double, syncToOriginalRecords: Boolean?)
@@ -73,7 +74,7 @@ open external class DataSource : EventTarget {
     fun adjustBeforeChangedRecordsMap(insertIndex: Double, insertCount: Double, type: AddOrDelete?)
     fun deleteRecords(recordIndexs: Array<Double>, syncToOriginalRecords: Boolean?): Array<Double>
     fun deleteRecordsForSorted(recordIndexs: Array<Double>)
-    fun updateRecords(records: Array<JsAny>, recordIndexs: Array<DoubleOrArrayDouble39>, syncToOriginalRecords: Boolean?): Array<DoubleOrArrayDouble40>
+    fun updateRecords(records: Array<JsAny>, recordIndexs: Array<DoubleOrArrayDouble37>, syncToOriginalRecords: Boolean?): Array<DoubleOrArrayDouble38>
     fun updateRecordsForSorted(records: Array<JsAny>, recordIndexs: Array<Double>)
     fun sort(states: Array<SortState>)
     fun setSortedIndexMap(`field`: FieldDef, filedMap: ISortedMapItem)
@@ -84,15 +85,15 @@ open external class DataSource : EventTarget {
     fun clearSortedIndexMap()
     var sourceLength: Double
     val length: Double
-    val dataSource: DataSource
-    val currentPagerIndexedData: Array<DoubleOrArrayDouble41>
+    val dataSource: DataSourceBase
+    val currentPagerIndexedData: Array<DoubleOrArrayDouble39>
     fun clearSortedMap()
     fun clearCurrentIndexedData()
     fun canChangeOrder(sourceIndex: Double, targetIndex: Double): Boolean
     fun changeOrder(sourceIndex: Double, targetIndex: Double)
     fun exchangeRecordData(sourceIndex: Double, targetIndex: Double)
     fun restoreTreeHierarchyState()
-    fun restoreChildrenNodeHierarchy(indexKey: DoubleOrArrayDouble42, nodeData: JsAny): Double
+    fun restoreChildrenNodeHierarchy(indexKey: DoubleOrArrayDouble40, nodeData: JsAny): Double
     fun expandAllNodes()
     fun collapseAllNodes()
     var getGroupLength: () -> Double?
@@ -101,7 +102,7 @@ open external class DataSource : EventTarget {
 /** [DataSource] 的静态成员；在 JavaScript 里就是构造函数对象本身。 */
 external interface DataSourceStatics {
     val EVENT_TYPE: DataSourceEVENTTYPEOptions
-    var EMPTY: DataSource
+    var EMPTY: DataSourceBase
 }
 
 @JsName("DataSource")
@@ -120,7 +121,7 @@ external interface DataSourceParam {
 external val EVENT_TYPEBase: DataSourceEVENTTYPEOptions
 
 external interface ISortedMapItem {
-    var asc: Array<DoubleOrArrayDouble43>?
-    var desc: Array<DoubleOrArrayDouble44>?
-    var normal: Array<DoubleOrArrayDouble45>?
+    var asc: Array<DoubleOrArrayDouble41>?
+    var desc: Array<DoubleOrArrayDouble42>?
+    var normal: Array<DoubleOrArrayDouble43>?
 }
